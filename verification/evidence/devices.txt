@@ -1,0 +1,14 @@
+API 26, Android 8.0.0, emulator with software CPU and graphics
+Android/sdk_phone_x86_64/generic_x86_64:8.0.0/OSR1.180418.004/4931640:userdebug/test-keys
+x86_64
+Physical size: 640x1240
+Physical density: 280
+
+API 35, Android 15, emulator with software CPU and graphics, adjusted virtual time
+Android/sdk_phone64_x86_64/emu64x:15/AE3A.240806.019/12368160:userdebug/test-keys
+x86_64
+Physical size: 720x1560
+Physical density: 300
+Page size: 4096 bytes
+
+No hardware latency claims. No ARM device or 16 KB runtime was used.

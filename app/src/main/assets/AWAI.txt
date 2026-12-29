@@ -1,0 +1,15 @@
+あわい / Awai 0.1.0
+2026-12-28
+
+これは非公式の派生版です。オリジナルのアプリとの互換性や開発元の承認を示すものではありません。
+新しいIMEサービス、キーボード、設定と検証画面を作成し、Meltypeの変換エンジン、Android連携部、辞書を組み合わせました。空白の後の言語判定、ソフトウェア名の表記、同点時の固有名詞の区切り、「ん」の読み、入力欄の扱いを変更しました。自動学習、入力ログ、更新通信などを無効にしました。
+
+Meltype, Copyright (C) 2026 雪代 / Yukishiro and Meltype Contributors
+Android code includes contributions from ninjin0802, KoheiTakada and others.
+Source revision 25f4a1f91c0fea1f25644b5b2d8d18b59966aae9
+https://github.com/meltype/Meltype
+Mozc (Android), revision a069a88d4cb5c011de0f9aebb6c149a1c808d904
+https://github.com/google/mozc
+Applications, artwork and optional integrations mentioned in the upstream notices are not necessarily included.
+
+This program is free software. You may redistribute and modify it under the terms of the GNU General Public License as published by the Free Software Foundation, version 3 or any later version. This software comes WITHOUT ANY WARRANTY. See LICENSE. The matching source archive is provided alongside the APK.

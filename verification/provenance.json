@@ -1,0 +1,33 @@
+{
+  "retrieved": "2026-12-28",
+  "repository": "https://github.com/meltype/Meltype",
+  "sourceRevision": "25f4a1f91c0fea1f25644b5b2d8d18b59966aae9",
+  "sourceRevisionTime": "2026-12-28T03:06:09Z",
+  "referenceRevision": "d5c8e4d89a65fce9c980dec235001e00fb7fbf30",
+  "referenceTag": "android-v0.1.0-preview.1",
+  "referencePublished": "2026-11-21T17:47:15Z",
+  "referencePackage": "app.meltype.keyboard",
+  "referenceVersionCode": 3511,
+  "referenceRelease": "https://github.com/meltype/Meltype/releases/tag/android-v0.1.0-preview.1",
+  "mozcRevision": "a069a88d4cb5c011de0f9aebb6c149a1c808d904",
+  "artifacts": {
+    "current": {
+      "filename": "current.zip",
+      "url": "https://codeload.github.com/meltype/Meltype/zip/25f4a1f91c0fea1f25644b5b2d8d18b59966aae9",
+      "sha256": "14d7a754743a38cf1c3332288e7483795b881327ce67272980d4c808f8151117",
+      "bytes": 13193731
+    },
+    "preview": {
+      "filename": "reference.zip",
+      "url": "https://codeload.github.com/meltype/Meltype/zip/d5c8e4d89a65fce9c980dec235001e00fb7fbf30",
+      "sha256": "a67879718d06a5a13ab56dadff236a528308a6254ff31fd3ca2ea305a43d8e0d",
+      "bytes": 7758461
+    },
+    "release": {
+      "filename": "reference.apk",
+      "url": "https://github.com/meltype/Meltype/releases/download/android-v0.1.0-preview.1/Meltype.apk",
+      "sha256": "a4e46a6cbae6d0e70cd1867e2964cee48876813e01d97b1c9b9a38ee6ee5fe73",
+      "bytes": 67325852
+    }
+  }
+}

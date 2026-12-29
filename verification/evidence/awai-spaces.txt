@@ -1,0 +1,74 @@
+打つキーを 1 行ずつ入れてください (変換エンジン: なし (判定だけ)。空の行で終わり)
+>   Enter: make a call
+>   Enter: take it easy
+>   Enter: time to go
+>   Enter: to go
+>   Enter: a good morning
+>   Enter: an orange
+>   Enter: in the morning
+>   Enter: no problem
+>   Enter: on my way
+>   Enter: are you sure
+>   Enter: is this true
+>   Enter: i am here
+>   Enter: it is hot
+>   Enter: use the app
+>   Enter: we are here
+>   Enter: he is here
+>   Enter: she is here
+>   Enter: you are right
+>   Enter: i need a hand
+>   Enter: do it now
+>   Enter: may i ask
+>   Enter: one two three
+>   Enter: go to bed
+>   Enter: give me a minute
+>   Enter: be right back
+>   Enter: get an email
+>   Enter: me too
+>   Enter: as you like
+>   Enter: hello there
+>   Enter: lets go home
+>   Enter: sleep well
+>   Enter: apple pie
+>   Enter: log in
+>   Enter: check in
+>   Enter: come in
+>   Enter: zoom out
+>   Enter: turn on the light
+>   Enter: sit down
+>   Enter: by the way
+>   Enter: for the best
+>   Enter: ねこを
+>   Enter: いぬの
+>   Enter: きのうの
+>   Enter: はなを
+>   Enter: これわ
+>   Enter: それを
+>   Enter: くもの
+>   Enter: やまに
+>   Enter: うみへ
+>   Enter: はしを
+>   Enter: かなで
+>   Enter: かんじを
+>   Enter: すしを
+>   Enter: つきが
+>   Enter: とりが
+>   Enter: あめが
+>   Enter: そらに
+>   Enter: あいを
+>   Enter: あかと
+>   Enter: あおの
+>   Enter: あさに
+>   Enter: みちを
+>   Enter: えきで
+>   Enter: きってを
+>   Enter: たけを
+>   Enter: みせに
+>   Enter: せきを
+>   Enter: さけを
+>   Enter: しおを
+>   Enter: こめを
+>   Enter: かぜが
+>   Enter: ときに
+> 

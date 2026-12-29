@@ -1,0 +1,37 @@
+id	group	field	keys	expected
+C01	追加・英文	text	take a break	take a break
+C02	追加・英文	text	draw a line	draw a line
+C03	追加・英文	text	we need some slack	we need some slack
+C04	追加・英文	text	I use python	I use python
+C05	追加・英文	text	open the windows	open the windows
+C06	追加・英文	text	zoom in	zoom in
+C07	追加・英文	text	she has a notion	she has a notion
+C08	追加・英文	text	hello android	hello android
+C09	追加・英文	text	an apple a day	an apple a day
+C10	追加・英文	text	coffee and tea	coffee and tea
+C11	追加・英文	text	let's go	let's go
+C12	追加・英文	text	I love sushi	I love sushi
+C13	追加・文字列	text	example.org/line	example.org/line
+C14	追加・文字列	text	python.org	python.org
+C15	追加・文字列	text	slack.com	slack.com
+C16	追加・文字列	text	dev@android.com	dev@android.com
+C17	追加・文字列	text	user_name	user_name
+C18	追加・文字列	text	android-app	android-app
+C19	追加・文字列	text	python3	python3
+C20	追加・文字列	text	foo.bar@example.net	foo.bar@example.net
+C21	追加・文字列	text	@discord	@discord
+C22	追加・文字列	text	notion.so	notion.so
+C23	追加・文字列	text	https://example.org	https://example.org
+C24	追加・文字列	text	v2.1.7	v2.1.7
+C25	追加・混在	text	chromedehiraku	Chromeで開く
+C26	追加・混在	text	teamsdekaigi	Teamsで会議
+C27	追加・混在	text	figmadedezain	Figmaでデザイン
+C28	追加・混在	text	exceldekeisann	Excelで計算
+C29	追加・混在	text	windowsnokanri	Windowsの管理
+C30	追加・混在	text	instagramwomiru	Instagramを見る
+C31	追加・混在	text	rustdekaku	Rustで書く
+C32	追加・混在	text	firefoxwotsukau	Firefoxを使う
+C33	追加・混在	text	spotifydeongaku	Spotifyで音楽
+C34	追加・混在	text	reactdekaisetu	Reactで解説
+C35	追加・混在	text	swiftdeapuri	Swiftでアプリ
+C36	追加・混在	text	kyounodinner	今日のdinner

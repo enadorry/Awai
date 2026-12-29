@@ -1,0 +1,594 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'; connect-src 'none'">
+<title>あわい｜日英自動入力の検証結果</title>
+<style>
+:root{color-scheme:light;--ink:#132f2c;--soft:#4f6964;--teal:#075e50;--deep:#154d46;--paper:#fff;--bg:#f5f6f1;--rule:#dbe6e0;--tint:#e2f3ec;--sun:#ffae70;--warm:#fff0dd;--warn:#8c3b13;--type:ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",monospace}
+*{box-sizing:border-box}
+body{color:var(--ink);background:var(--bg);margin:0;font:15px/1.65 -apple-system,BlinkMacSystemFont,"Hiragino Sans","Noto Sans JP","Yu Gothic UI",Meiryo,sans-serif;font-feature-settings:"palt";letter-spacing:.025em}
+button,input,select{font:inherit;color:inherit}button,select{cursor:pointer}
+button{border:1px solid transparent;background:transparent;font-weight:600;padding:.6rem .95rem;border-radius:12px;line-height:1.4}
+button:hover{background:var(--tint);color:var(--teal)}
+a{color:var(--teal);text-underline-offset:4px}
+button:focus-visible,summary:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid #cc682d;outline-offset:3px}
+h1,h2,h3,p{margin:0}h1,h2,h3{font-weight:700;letter-spacing:.01em;line-height:1.4}
+h1{font-size:clamp(25px,3.3vw,42px)}h2{font-size:clamp(20px,2.1vw,27px)}h3{font-size:17px}
+p+p{margin-top:.65rem}
+.small,small{font-size:13px;color:var(--soft)}.quiet{color:var(--soft)}b,strong{font-weight:700}
+code,.code,.english{font-family:var(--type);font-feature-settings:normal;letter-spacing:0;overflow-wrap:anywhere}
+.wrap{width:min(1140px,93%);margin:auto}
+header{border-bottom:1px solid var(--rule)}
+header>.wrap,.between,.brand,.opts,.list-head,.pillbar,.statline{display:flex;align-items:center;gap:.6rem;flex-wrap:wrap}
+header>.wrap,.between,.statline{justify-content:space-between}
+header>.wrap{padding:16px 0}.brand{font-size:22px;font-weight:700}.brand span{font-size:13px;font-weight:500;color:var(--soft);margin-left:6px}
+.brand svg{height:39px;width:39px}.brand path{pointer-events:none}
+header button{border-color:var(--rule);background:var(--paper);font-size:13px}
+nav{display:flex;gap:1.3rem;font-weight:600;font-size:14px}
+nav a{text-decoration:none;padding:5px 0}
+nav a:hover{text-decoration:underline}
+main{padding:32px 0 0}
+.eyebrow{font-size:13px;display:flex;align-items:center;gap:.54rem;font-weight:650;letter-spacing:.075em;color:var(--teal)}
+.eyebrow:before{content:"";display:inline-block;width:9px;height:9px;background:var(--sun);border-radius:100%}
+.intro{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:32px;align-items:stretch}
+.copy{padding:17px 0}.copy h1{margin:.5rem 0 1rem}
+.headScore{display:flex;align-items:baseline;gap:.45rem;color:var(--teal);line-height:1.05;font-variant-numeric:tabular-nums}
+.headScore b{font-size:clamp(55px,6.1vw,85px);letter-spacing:-.055em}
+.headScore span{font-size:26px}
+.headScore em{font-style:normal;font-size:14px;font-weight:600;margin-left:.8rem;background:var(--tint);padding:.44rem .8rem;border-radius:99px;align-self:center}
+.copy .quiet{margin-top:1rem;line-height:1.8;font-size:14px}
+.demo{background:var(--deep);padding:25px 27px;border-radius:24px;display:flex;flex-direction:column;justify-content:space-between;color:#fbfcf6;gap:15px}
+.demo .eyebrow{color:#d2ede5}.demo .between{gap:.6rem}.demo select{border:1px solid #ffffff55;border-radius:9px;background:#ffffff10;font-size:13px;padding:.5rem .65rem;max-width:60%}.demo option{background:white;color:var(--ink)}
+.demo .code{color:#fff1d5;font-size:clamp(15px,1.5vw,19px);line-height:1.45;min-height:1.45em;white-space:pre-wrap}
+.demo .rest{color:#a5beba}
+#render{font-size:clamp(22px,2.4vw,30px);font-weight:600;overflow-wrap:anywhere;white-space:pre-wrap;line-height:1.55;margin:4px 0;min-height:1.55em}
+.range{display:flex;gap:14px;align-items:center}
+#scrub{width:100%;accent-color:var(--sun);cursor:ew-resize}
+.demo .small{color:#cde4dc}.demo button{padding:.15rem .68rem;font-size:22px;color:white;border-color:#ffffff4a}
+.demo button:hover{background:#ffffff18}.demo button:disabled{opacity:.38;cursor:default}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px;margin:25px 0 0}
+.box,.stat{background:var(--paper);border:1px solid var(--rule);border-radius:18px;min-width:0}
+.stat{padding:18px 22px;display:flex;flex-direction:column;gap:.4rem}
+.stat h3{font-size:14px;color:var(--soft)}
+.stat b{font-size:25px;font-variant-numeric:tabular-nums;letter-spacing:0}
+.stat small{line-height:1.55}
+section{scroll-margin:18px;margin:44px 0}
+.sectionhead{display:flex;justify-content:space-between;gap:10px;align-items:baseline;flex-wrap:wrap;margin-bottom:14px}
+.sectionhead p{font-size:13px;color:var(--soft)}
+.tabs{display:flex;gap:3px;font-size:14px;align-items:stretch;background:#e6ebe7;padding:4px;border-radius:15px}
+.tabs button{flex:1}
+.tabs button[aria-pressed="true"]{background:white;color:var(--teal);box-shadow:0 1px 4px #122f2d14}
+.tabs button span{font-size:12px;margin-left:.3rem;font-weight:500}
+.detailsHint{color:var(--soft);padding:.8rem .1rem;font-size:14px}
+.controls{padding:18px;display:flex;gap:1rem;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.opts{gap:.65rem;flex:1}
+.opts input[type="search"],.opts select{background:#f9faf8;border:1px solid #ccdcd4;border-radius:10px;min-width:0;padding:.63rem .78rem;font-size:14px;max-width:100%}
+.opts input[type="search"]{width:min(300px,100%)}
+input[type="checkbox"]{width:17px;height:17px;accent-color:var(--teal)}
+.options{font-size:14px;display:flex;gap:6px;align-items:center;cursor:pointer}
+#matchCount{font-size:14px;color:var(--soft);font-variant-numeric:tabular-nums}
+table{border-collapse:collapse;width:100%;font-size:14px;text-align:start;table-layout:fixed}
+td,th{padding:12px 14px;border-top:1px solid var(--rule);vertical-align:middle;text-align:left;overflow-wrap:anywhere}
+th{font-size:12px;color:var(--soft);font-weight:700;background:#f4f8f5}
+tbody tr:first-child>td{border-top:0}
+th:first-child,td:first-child{padding-left:19px}
+.identifier{font-family:var(--type);font-size:12px;color:var(--soft)}
+.list td>small{display:block;font-size:11px;margin-top:4px}
+.className{color:var(--soft);font-size:11px;line-height:1.45}
+.list td .open{padding:3px 0;text-align:left;color:var(--teal);font-size:14px;font-weight:600;white-space:pre-wrap}
+.list tr:hover{background:#f8fbf8}.list tr{cursor:pointer}
+.badge{display:inline-block;padding:4px 9px;font-size:12px;color:var(--teal);background:var(--tint);border-radius:8px;font-weight:650}
+.badge.diff{color:var(--warn);background:var(--warm)}
+.actual{font-weight:600;color:var(--teal)}.actual.diff,dd.diff{color:var(--warn)}
+.list .order{width:11%}.list .typed{width:23%}.list .status{width:11%}
+.list .answer,.list .expect,.list .prior{width:18%}
+.pager{border-top:1px solid var(--rule);padding:14px 16px;font-size:13px;display:flex;gap:1rem;align-items:center;justify-content:center}
+.pager button{background:#f4f7f4;border-color:var(--rule);color:var(--teal)}
+.pager button:disabled{opacity:.47;cursor:default}
+#noRows{padding:30px 10px;text-align:center}
+[data-off="true"],[hidden]{display:none!important}
+.inside{padding:22px 24px}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.charts{display:grid;gap:17px;margin:1.1rem 0 .75rem}
+.graph .statline{font-size:14px;font-weight:500;gap:.4rem}
+.graph .statline b{font-variant-numeric:tabular-nums;white-space:nowrap;font-weight:600}
+.track{margin-top:7px;height:9px;border-radius:7px;background:#edf0ed;overflow:hidden}
+.fill{display:block;border-radius:7px;height:100%;background:#5b9888}
+.graph:last-child .fill{background:var(--teal)}
+#byClass .graph{cursor:pointer}
+#byClass .statline:hover{color:var(--teal);text-decoration:underline}
+#byClass .fill{background:#277e6f}
+#byClass{gap:11px}
+.notice{border-radius:12px;padding:16px 18px;margin-top:16px;font-size:14px;background:var(--tint);color:var(--deep)}
+.warning{background:var(--warm);color:var(--warn)}
+details{margin:12px 0}
+#latinMetric{margin-bottom:16px}
+#unseen .graph{cursor:pointer}
+.graph[role=button]:focus-visible{outline:3px solid #cc682d;outline-offset:3px}
+#unseen .statline:hover{color:var(--teal);text-decoration:underline}
+.traceMenu{border-top:1px solid var(--rule);padding-top:12px;margin-top:18px;gap:8px}
+.traceMenu label{font-weight:650;font-size:15px}.traceMenu select{padding:.4em .8em;max-width:100%;border-radius:8px;border:1px solid var(--rule);background:white;color:var(--teal);font-size:14px}
+#trialInfo{font-size:13px;color:var(--soft);margin-top:7px;overflow-wrap:anywhere}
+#rerunChanges p{overflow-wrap:anywhere}
+#rerunChanges button{font-weight:600;padding:3px 6px;max-width:100%;color:var(--teal);background:var(--tint)}
+#rowTitle{line-height:1.4}
+
+summary{cursor:pointer;padding:15px 18px;font-weight:600;color:var(--teal);font-size:15px}
+details[open]>summary{border-bottom:1px solid var(--rule)}
+details .inside{padding:16px 20px}
+.resultgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+dl{margin:0}dt{font-size:12px;color:var(--soft);margin-bottom:3px}dd{margin:0;font-weight:600;overflow-wrap:anywhere}
+.editor th:first-child{width:28%}
+#help .box h3{margin:.95rem 0 .25rem}#help .box h3:first-child{margin-top:0}
+#help p{font-size:14px;line-height:1.84}
+.foot{border-top:1px solid var(--rule);padding:1.3rem 0 2rem}
+.foot .code{display:block;font-size:12px}
+dialog{width:min(760px,94vw);max-height:89vh;border-radius:20px;border:0;padding:0;box-shadow:0 14px 75px #12322a38;background:white;color:var(--ink)}
+dialog::backdrop{background:#031d1bcc}
+.dialoghead{top:0;position:sticky;background:white;border-bottom:1px solid var(--rule);padding:15px 22px;flex-wrap:nowrap}
+#close{flex-shrink:0;font-size:13px;border-color:var(--rule)}
+#rowTitle{font-size:20px;overflow-wrap:anywhere;font-family:var(--type);margin-top:.2rem}
+dialog .inside{padding-top:18px}
+dialog .scroll{max-height:33vh;overflow:auto;border:1px solid var(--rule);border-radius:11px}
+.steps th{border:none;position:sticky;top:0}.steps th:first-child{width:4.1rem}
+.steps td{font-size:13px;padding:8px 12px;white-space:pre-wrap}
+#cand{display:flex;gap:.4rem;flex-wrap:wrap}.chip{display:inline-block;font-size:14px;background:#f3f6f3;border-radius:8px;padding:4px 9px}
+#cand .chip small{font-variant-numeric:tabular-nums;color:#65817b;margin-right:6px}
+dialog h3{margin:1.1rem 0 .55rem;font-size:15px}
+dialog details{border:1px solid var(--rule);border-radius:10px}
+dialog details .inside{font-size:14px;color:var(--soft)}
+.note{font-size:13px;color:var(--soft);margin:.6rem 0}
+@media (max-width:900px){
+  .intro{gap:20px}.stat{padding:14px 16px}
+  .opts{gap:.6rem}.opts input[type=search]{width:216px}
+  th,td{padding:10px}.list .status{width:13%}.list .order{width:13%}
+  .demo{padding:19px}.headScore em{margin-left:.25rem}
+  .split{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:720px){
+  .wrap{width:calc(100% - 32px)}
+  .brand{font-size:19px}.brand svg{width:34px;height:34px}
+  header>.wrap{padding:11px 0}nav{order:3;width:100%;justify-content:space-between;gap:.5rem;border-top:1px solid var(--rule);padding-top:.45rem;font-size:13px}
+  main{padding-top:18px}.intro{display:block}.copy{padding:0 0 18px}
+  .stats{grid-template-columns:1fr;gap:7px;margin-top:15px}
+  .stat{display:grid;grid-template-columns:auto 1fr;gap:1px .5rem;align-items:center;border-radius:14px;padding:11px 15px}
+  .stat small{grid-column:1/-1}.stat b{justify-self:end;font-size:20px}.stat h3{font-size:13px}
+  .eyebrow{font-size:12px}.headScore b{font-size:56px}
+  section{margin:32px 0}.sectionhead{gap:5px}.tabs{font-size:13px}.tabs button{padding:.45rem .05rem}
+  .tabs button span{display:block;font-size:11px;margin:1px 0}
+  .controls{padding:13px;gap:.45rem}.opts{flex:initial;width:100%;justify-content:space-between}
+  .opts input[type=search]{width:100%;font-size:16px}.opts select{max-width:52%;font-size:14px}
+  .options{font-size:13px;gap:.15rem}
+  .inside,.demo{padding:16px}
+  .list thead{display:none}.list, .list tbody{display:block;width:100%}
+  .list tr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);padding:.9rem 1rem;gap:7px 12px;border-top:1px solid var(--rule);position:relative}
+  .list td,.list td:first-child,.list .order,.list .typed,.list .status,.list .answer,.list .expect,.list .prior{border:0;display:block;padding:0;width:auto;overflow-wrap:anywhere}
+  .list td.status{position:absolute;right:14px;top:11px}
+  .list td.order,.list td.typed,.list td.prior{grid-column:1/-1}
+  .list .order .className{display:inline;margin-left:7px}
+  .list td[data-name]:before{display:block;font-size:11px;margin-bottom:2px;color:var(--soft);font-weight:500;content:attr(data-name)}
+  .list td .open{font-size:15px}.list td.prior{font-size:13px;color:var(--soft)}
+  .pager{gap:9px}.steps td{padding:6px 8px;font-size:12px}
+  .dialoghead{padding:11px 16px}#rowTitle{font-size:16px}dialog .inside{padding:14px}
+  .editor td,.editor th{font-size:12px;padding:9px 7px}
+  .editor:has(#reruns) th:first-child{width:16%}.editor:has(#reruns) th,.editor:has(#reruns) td{padding:7px 3px;text-align:center}
+  .headScore span,.headScore em{white-space:nowrap}.headScore{flex-wrap:wrap}
+  .dialoghead>div{min-width:0}
+  .tabs button{min-width:0}
+  .resultgrid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .steps th:first-child{width:3rem}
+  .steps th{font-size:11px}
+  .steps th,.steps td{padding:6px}
+  .steps td{overflow-wrap:anywhere}
+}
+@media print{
+  body,header,main{background:white;font-size:11px}.wrap{width:99%}
+  .stats{grid-template-columns:repeat(3,1fr)}.intro,.split{display:block}
+  .demo,nav,button,.controls,.pager,dialog,#examples,.tabs{display:none!important}
+  .box,.stat{break-inside:avoid}section{margin:22px 0}.split .box{margin-bottom:10px}
+  .graph .track{border:1px solid var(--rule);print-color-adjust:exact}
+  a{color:inherit}h1{font-size:24px}h2{font-size:19px}.headScore b{font-size:36px}
+}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<div class="brand"><svg viewBox="0 0 108 108" aria-hidden="true"><rect width="108" height="108" rx="32" fill="#17584F"/>
+<path fill="#FCF8E8" d="M27,48 C27,38 33,33 43,33 L55,33 C65,33 70,38 70,48 C70,59 64,64 55,64 H45 L35,72 V63 C30,61 27,56 27,48 Z"/>
+<path fill="#FFAB6C" d="M48,59 C48,50 53,45 62,45 H68 C77,45 82,50 82,59 C82,66 78,70 74,72 V79 L65,73 H62 C53,73 48,68 48,59 Z"/>
+<path fill="#17584F" d="M48,59 C48,50 53,45 62,45 H68 L69.8,45.1 C70,46 70,47 70,48 C70,59 64,64 55,64 H48.8 C48.3,62.5 48,61 48,59 Z"/></svg>あわい<span>Android IME</span></div>
+<nav aria-label="検証の目次"><a href="#examples">例文を調べる</a><a href="#analysis">集計</a><a href="#operation">操作試験</a><a href="#help">測定方法</a></nav>
+<button id="print">概要を印刷</button></div></header>
+<main class="wrap">
+<noscript>このレポートは端末内のJavaScriptで動作します。JavaScriptが使えない場合は、同梱の comparison.tsv で結果を確認できます。</noscript>
+<div class="intro">
+<div class="copy"><div class="eyebrow">検証記録　<span id="ver"></span></div>
+<h1>日英自動入力の検証結果</h1>
+<div class="headScore"><b id="mainPass"></b><span>/ 151 件</span><em id="mainPct"></em></div>
+<p class="quiet" id="lead"></p></div>
+<div class="demo" aria-label="打鍵ごとの表示">
+<div class="between"><span class="eyebrow">一打ずつ見る</span>
+<select id="sample" aria-label="例文を選択"></select></div>
+<div><div class="code"><span id="typed"></span><span class="rest" id="rest"></span></div>
+<div id="render" aria-live="polite"></div></div>
+<div>
+<div class="range"><button id="back" aria-label="一つ前へ">‹</button><input id="scrub" type="range" min="0" value="0" aria-label="表示する打鍵位置"><button id="next" aria-label="一つ後へ">›</button></div>
+<div class="between small" style="margin-top:.4rem"><span id="step"></span><span>スライダーで入力を再現</span></div></div></div>
+</div>
+<div class="stats" id="stats"></div>
+<section id="examples">
+<div class="sectionhead"><h2>例文を調べる</h2><p>入力文字列を選ぶと、変換途中の表示と候補が開きます。</p></div>
+<div class="tabs" id="tabs" role="group" aria-label="例文セット"></div>
+<p class="detailsHint" id="rule"></p>
+<div class="box">
+<div class="controls"><div class="opts">
+<input type="search" id="query" placeholder="入力・変換結果・IDを検索" aria-label="入力・変換結果・IDを検索">
+<select id="category" aria-label="分類で絞り込む"></select>
+<label class="options"><input type="checkbox" id="fail">不一致だけ</label>
+<label class="options"><input type="checkbox" id="different">プレビューと異なる変換</label></div>
+<span id="matchCount" aria-live="polite"></span></div>
+<table class="list" aria-label="変換結果一覧"><thead><tr>
+<th class="order">ID / 分類</th><th class="typed">入力キー</th><th class="expect">期待する結果</th><th class="answer">あわいの確定結果</th><th class="prior" id="priorLabel">公式プレビュー</th><th class="status">判定</th></tr></thead>
+<tbody id="rows"></tbody></table>
+<p id="noRows" hidden>該当する例文はありません。検索条件を変更してください。</p>
+<div class="pager"><button id="prevPage">前へ</button><span id="page"></span><button id="nextPage">次へ</button></div>
+</div>
+</section>
+<section id="analysis">
+<div class="sectionhead"><h2>判定を分けて見る</h2><p>同じ期待表記と、確定した文字列を比較しています。</p></div>
+<div class="split">
+<div class="box inside"><h3>変換を通した142件の比較</h3>
+<div class="charts" id="byVersion"></div>
+<p class="small">直接入力9件を除きました。公式プレビューは公開APKのエンジンを専用の試験アプリで再生した結果です。キーを離す通知や入力欄の再現方法は版によって異なります。</p>
+<p class="small" id="casing"></p>
+</div>
+<div class="box inside"><h3>基本151件の分類別集計</h3><div id="byClass" class="charts"></div>
+<p class="small">入力欄12件には、学習禁止の通常欄3件と直接入力9件を含みます。</p></div></div>
+<div class="notice" id="latinMetric"></div>
+<div class="split">
+<div class="box inside"><h3>調整後に用意した応用60件</h3>
+<p id="holdoutScore"></p><div class="charts" id="unseen"></div>
+<p class="small">入力の重複を除き、各12件の目標表記を実行前に固定しました。分かち書きには、空白を通常の変換キーとして使う場合と衝突する例も含めました。分類を押すと失敗例を含めて読めます。</p></div>
+<div class="box inside"><h3>もう一度打ったときの違い</h3>
+<p id="replaySummary"></p><p id="replayLive"></p>
+<p class="small">Android 8で2回、Android 15で1回、同じ例文を再生しました。下の表の「差異」は最初の確定結果と異なる件数です。正解・不正解の判定と、結果の再現性を区別しています。</p></div></div>
+<details class="box"><summary>公式プレビューのエンジンと同じ入力で比べる</summary>
+<div class="inside"><p id="refTag" class="small"></p><p>同じ固定例文をAndroid 8で再生しました。入力欄の再現方法とキー解放の通知が異なるため、公式アプリの使いやすさや精度全体を表す比較ではありません。基本は直接入力9件を除いた142件で比較します。</p></div>
+<table class="editor" aria-label="固定例文の組ごとの参考比較"><thead><tr><th>組</th><th>公式の変換部</th><th>あわい</th><th>判定方法</th></tr></thead><tbody id="previewGroups"></tbody></table>
+<div class="inside"><h3>同じ例文で判定が分かれた件数</h3>
+<p class="small">直接入力の9件を除き、各組の基準を満たしたかで分けました。空白の日本語32件では、漢字が違っても半角英字が残らなければ基準を満たします。</p></div>
+<table class="editor" aria-label="例文ごとに両方の判定を照合"><thead><tr><th>組</th><th>両方</th><th>あわいのみ</th><th>公式の変換部のみ</th><th>どちらも満たさず</th></tr></thead><tbody id="pairedGroups"></tbody></table>
+<div class="inside" id="pairExamples"><p class="small">入力キーを選ぶと打鍵の記録を開けます。表記が異なる例は「例文を調べる」の「プレビューと異なる変換」で絞り込めます。</p></div></details>
+<details class="box"><summary>各試行での判定と確定結果の差</summary>
+<table class="editor" aria-label="判定を満たした件数と確定文字列の相違"><thead><tr><th>組</th><th>8 初回</th><th>8 再試行</th><th>15 初回</th><th>8 差異</th><th>15 差異</th></tr></thead><tbody id="reruns"></tbody></table>
+<div class="inside" id="rerunChanges"></div></details>
+<details class="box"><summary>空白の後で、日本語と英語が分かれるとき</summary>
+<div class="inside">
+<p>行頭の未確定語が英単語でもあるとき、空白の後の文字を調べます。英語が続けば元の英字と半角空白に戻します。日本語の助詞になる可能性がある間は判断を保留します。確定済みの文には触れません。</p>
+<p id="spaceMetric"></p><p id="baseQuality"></p>
+<p class="small">日本語32件の条件は「空でなく、半角英字が残らないこと」です。正しい漢字を選んだかはこの検査だけでは分かりません。</p>
+</div></details>
+<details class="box"><summary>期待した漢字やかなに直すには</summary><div id="corrections" class="inside"></div></details>
+</section>
+<section id="operation">
+<div class="sectionhead"><h2>別アプリでの操作試験</h2><p>署名版のキーボードと、試験用アプリの入力欄を使用</p></div>
+<div class="split" id="devices"></div>
+<p class="small" id="landscape"></p>
+<div class="notice">送信操作はテスト欄のカウンターだけを更新します。パスワードや電話番号の欄も、用意したダミー文字列だけで動作を確認しています。</div>
+<details class="box"><summary>実際の入力結果を照合する</summary>
+<table class="editor" aria-label="操作の照合結果"><thead><tr><th>試験</th><th>期待する結果</th><th>Android 8</th><th>Android 15</th></tr></thead><tbody id="uiRows"></tbody></table></details>
+<details class="box"><summary>すぐに確定した場合と、英数を固定した直後の修正</summary>
+<div class="inside">
+<p>開発中のAndroid 15で、最後のキーを打ってすぐ確定すると「明日のmeetingをついか」になる例がありました。変換待ちの間に確定を押した場合だけ、同じ入力欄で結果を受け取る機会を設けました。追加の待機は最大180ミリ秒を目安とし、入力欄が変わったら破棄します。変換器本体の処理時間は別です。</p>
+<p>英数固定を押してすぐに nihongo を続けた場合、Android 8では「日本語」、Android 15では「ihongo」になった記録もあります。タップを離した時点で切り替え、文字キーの配置を維持するようにしました。再試験の結果は上の操作一覧で確認できます。</p>
+</div></details>
+<details class="box"><summary>権限と試験後の保存状態</summary>
+<div class="inside">
+<p>署名済みAPKが要求する権限は振動の VIBRATE だけです。受け取った入力を外部に送信する機能はありません。</p>
+<p>固定例文のテスト後、Android 8と15のデバッグ版で、検証専用コアの領域にあったのは設定の定義ファイルだけでした。Mozcの検証用の3ファイル（boundary.db、segment.db、cform.db）は、先頭12バイトを除いた範囲がすべて0でした。</p>
+<p class="small">検査したのは指定したテスト領域とファイルだけです。入力先アプリやOS全体の保存動作を保証する試験ではありません。開発時の試験記録はテスト専用コードが別の場所に出力しました。</p>
+</div></details>
+<details class="box"><summary>ユーザー辞書と設定の検証</summary><div class="inside" id="settings"></div></details>
+</section>
+<section id="help">
+<div class="sectionhead"><h2>測定方法と読み方</h2><p>2026年12月28日　固定例文による開発時の検証</p></div>
+<div class="split">
+<div class="box inside">
+<h3>何を調べたか</h3>
+<p>基本151件のうち最初の3件はMeltype公式READMEの例です。ほかは日本語・英語・混在・誤りやすい語・入力欄などの挙動を調べるために用意した例文です。表記は一つに固定し、意味が通る別表記や英字の大小の違いも不一致に含めます。</p>
+<p>追加36件、空白72件、境界32件は開発時に別々に用意しました。誤りの発見と調整にも利用しており、独立した実利用者のデータではありません。各セットは別々に集計します。最後の応用60件も手作りの例文で、実利用中の正答率は推定できません。</p>
+<p id="traceTally"></p><h3>一打ずつ見る方法</h3>
+<p>Android 8のエミュレーターで、検証用ビルドの変換エンジンとMozcにキーを順番に送ります。キーを離した直後の表示、最後の非同期変換を待った表示、確定結果を記録しました。直前の文節の候補を最大12件表示します。</p>
+<p>最終打鍵後は通知が160ミリ秒届かなくなるまで、最大3秒待ち、もう一度更新してから確定します。端末の負荷や通知順により途中表示・候補が変わる場合があります。実機での応答時間は測定していません。</p>
+</div>
+<div class="box inside">
+<h3>どこまで確認できたか</h3>
+<p>画面操作はAndroid 8.0と15のx86_64エミュレーターで確認しました。Android 15はソフトウェア実行用に仮想時計の進み方を調整しています。実機のARM端末、すべてのアプリ、16KBページの端末での動作は未確認です。</p>
+<p>直接入力の9件では、入力欄に応じて変換を通さず打鍵を保持する方針を検証します。別アプリでの操作試験はテスト用の標準入力欄に対して実施しています。Android 8で別の自動試験も同時に走らせた試行では、最初の文が未確定状態を保てませんでした。上の集計は、試験を分けて実施した結果です。並行試験の失敗記録もデータに含めました。</p>
+<h3>配布物の再検証</h3>
+<p id="rebuild"></p>
+<h3>データと出典</h3>
+<p>このファイルは通信せずに動作します。普段の入力やユーザー辞書を収集しません。以下の参照先を開くと外部サイトに移動します。</p>
+<p><a href="https://github.com/meltype/Meltype/blob/25f4a1f91c0fea1f25644b5b2d8d18b59966aae9/README.md#L54-L67" rel="noopener noreferrer">公式の入力例</a>　<a href="https://github.com/meltype/Meltype/blob/25f4a1f91c0fea1f25644b5b2d8d18b59966aae9/docs/ANDROID.md" rel="noopener noreferrer">Android仕様</a>　<a href="https://github.com/meltype/Meltype/releases/tag/android-v0.1.0-preview.1" rel="noopener noreferrer">公式プレビュー版</a>　<a href="https://github.com/google/mozc/tree/a069a88d4cb5c011de0f9aebb6c149a1c808d904" rel="noopener noreferrer">Mozc</a></p>
+</div></div>
+</section>
+<footer class="foot small">あわいはMeltypeの公開ソースを使用した非公式の派生版です。GPL v3以降。
+<p style="margin-top:.6rem">照合用の配布APKのSHA-256</p><span id="apkHash" class="code"></span></footer>
+</main>
+<dialog id="item" aria-labelledby="rowTitle">
+<div class="between dialoghead"><div><span class="small" id="rowTag"></span><h2 id="rowTitle"></h2></div><button id="close">閉じる</button></div>
+<div class="inside">
+<div class="resultgrid" id="values"></div>
+<p id="remark" class="notice"></p>
+<div class="between traceMenu"><label for="trial">打鍵を比較する</label><select id="trial"></select></div>
+<p id="trialInfo"></p>
+<h3>確定直前の候補</h3><div id="cand"></div>
+<h3>打鍵直後の表示</h3><p id="traceReason" class="small"></p>
+<div class="scroll" id="trace"><table class="steps"><thead><tr><th>打数</th><th>ここまでの入力</th><th>未確定文を含む表示</th></tr></thead><tbody id="strokes"></tbody></table></div>
+<p class="note">表の ␣ は半角空白を表します。候補は選択中の文節によって変わります。</p>
+</div>
+</dialog>
+<script id="measurements" type="application/json">/*__RECORDS__*/</script>
+<script>
+'use strict';
+const $ = id => document.getElementById(id);
+const {sets, facts, extra} = JSON.parse($('measurements').textContent);
+const {main,extra:additional,spaces,boundary,holdout} = facts.sets;
+const number = (x,n) => (x*100/n).toFixed(1)+'%';
+const counts = item => item.passed+' / '+item.count+' 件';
+const printSpace = str => str.replace(/ /g,'␣');
+function el(tag,text,cls) {
+  const n=document.createElement(tag);
+  if(cls)n.className=cls;
+  if(text!==null && text!==undefined)n.textContent=text;
+  return n;
+}
+function append(id,node){$(id).append(node);return node}
+function setText(id,value){$(id).textContent=value}
+function field(parent,key,value,cls){
+  const dl=el('dl');dl.append(el('dt',key),el('dd',value,cls));parent.append(dl);
+}
+function card(id,name,value,note){
+  const item=el('div',null,'stat');item.append(el('h3',name),el('b',value),el('small',note));append(id,item)
+}
+setText('ver','あわい '+facts.apk.version+'　/　Android 8.0');
+setText('mainPass',main.passed); setText('mainPct',number(main.passed,main.count)+' 一致');
+setText('lead','同じ入力から、あらかじめ決めた表記と一致した件数です。変換を通した'+main.engineTotal+'件のうち'+main.enginePass+'件が一致し、直接入力の判定9件も一致しました。');
+setText('apkHash',facts.apk.sha256);
+setText('refTag','比較対象　Meltype '+facts.referenceVersion);
+card('stats','日英を混ぜた例文',counts(main.groups['日英混在']),'英字の大小と漢字を含む全文の一致');
+card('stats','英文をそのまま保持',counts(main.groups['英語']),'基本セットの英語20件を照合');
+card('stats','調整後に用意した応用例',counts(holdout),'日常文や分かち書きなど、別の60件で全文を照合');
+const all=Object.values(sets).flat();
+const byId=id=>all.find(r=>r.id===id);
+const samples={'R01':'Googleで検索','R02':'明日の予定','R03':'英文','C01':'take ＋ 英文','B25':'take ＋ 助詞','M35':'同音異義語'};
+for(const [id,title] of Object.entries(samples)) $('sample').add(new Option(title,id));
+function scrub(){
+  const row=byId($('sample').value),v=Number($('scrub').value),last=row.steps.length;
+  const progress=Math.min(v,last);
+  setText('typed',row.keys.slice(0,progress));setText('rest',row.keys.slice(progress));
+  const name=v===last+2?'確定後':v===last+1?'変換を待った表示':v+' / '+last+' 打';
+  setText('render',v===last+2?row.actual:v===last+1?row.live:v===0?'入力前':row.steps[v-1][1]);
+  setText('step',name); $('scrub').setAttribute('aria-valuetext',name);
+  $('next').disabled=v===last+2;$('back').disabled=v===0
+}
+function demo(){
+  $('scrub').max=byId($('sample').value).steps.length+2;
+  $('scrub').value=$('scrub').max;scrub()
+}
+$('sample').onchange=demo;$('scrub').oninput=scrub;
+$('back').onclick=()=>{$('scrub').stepDown();scrub()};
+$('next').onclick=()=>{$('scrub').stepUp();scrub()};
+demo();
+const hints={
+  main:'同じ151件を試した各版で比較します。公式例は3件です。公式プレビューの列には参考用のエンジンの応答を表示します。',
+  extra:'英文・文字列・混在を各12件。入力を選ぶと、表記を調整した段階の試作版も比較できます。',
+  spaces:'英語40件は全文一致、日本語32件は半角英字が残らないことを確認します。',
+  boundary:'日本語の助詞、英文の単語、アポストロフィが競合しやすい32件。入力を選ぶと、確定前の表示や候補も比較できます。',
+  holdout:'判定の調整後に入力と期待する表記を固定した60件です。表記の揺れや同音異義語を含め、全文の一致で採点します。'
+};
+const columns=Object.fromEntries(Object.keys(sets).map(key=>[key,'公式プレビュー']));
+const fieldNames={text:'通常入力',private:'学習禁止',password:'パスワード',email:'メール',uri:'URL',number:'数値',phone:'電話番号',numberPassword:'暗証番号'};
+const explanations={
+  M30:'「かた」が「方」になりました。候補を絞るには「の」と「かた」の間に文節の境界を置きます。',
+  M35:'「きのう」の同音語です。時を表す「昨日の」を候補から選べます。',
+  M48:'動詞「さす」の漢字選択が異なりました。機器の接続を意味する「挿す」を候補から選べます。',
+  J16:'名詞の「切手」と動詞の「切って」は、単独では区別しにくい例です。',
+  H01:'「行ってきます」と「言ってきます」の読みは同じです。入力後の候補に「行ってきます」があるか確認できます。',
+  H07:'「今駅に着いた」を「今液についた」と誤変換した例です。「えき」の単語の識別と「ついた」の漢字選択の両方が必要です。',
+  H16:'「あとで」と「後で」の表記が異なります。英語部分の lunch は保持されています。',
+  H37:'空白の後の「ふる」が「フル」と変換されました。雨の話題では「降る」が自然です。',
+  H52:'「あと」と「後」の表記が異なります。数字と分のつながりは保たれています。',
+  J23:'n とアポストロフィの組で「ん」を示す例です。英字に戻すための原入力は未確定の間だけ維持します。'
+};
+function openRecord(r) {
+  setText('rowTag',r.id+'　'+r.group+'　/　'+fieldNames[r.field]);
+  setText('rowTitle',r.keys);
+  const area=$('values');area.replaceChildren();
+  field(area,'期待する結果',r.expected);
+  field(area,'あわいの確定結果',r.actual,r.ok?'actual':'actual diff');
+  field(area,'確定直前の表示',r.live);
+  field(area,'Android 8 再試行',r.repeat,r.actual===r.repeat?'':'diff');
+  field(area,'Android 15 確定結果',r.secondary,r.actual===r.secondary?'':'diff');
+  for (const [key,title] of [['preview-26','公式プレビューのエンジン'],['initial-26','初期試作'],['casing-26','表記調整版']]) if(r[key]!=null)field(area,title,r[key]);
+  $('remark').className='notice'+(r.ok?'':' warning');
+  let note=explanations[r.id] || (r.ok?'期待した表記と一致しました。':'期待した表記と異なりました。');
+  if(r.route==='direct')note='直接入力の対象です。この試験では入力欄の分類だけを確認します。';
+  if(r.rule==='no_latin')note=r.ok?'半角英字は残りませんでした。漢字や助詞の表記は採点していません。':'半角英字が残りました。';
+  if(r.correction)note+='　変換エンジンで確認した直し方は「'+r.correction+'」です。';
+  setText('remark',note);
+  const labels={first:'Android 8　初回',repeat:'Android 8　再試行',secondary:'Android 15','preview-26':'公式プレビューのエンジン','initial-26':'初期試作','casing-26':'表記調整版'};
+  const trials={first:r,...r.trials};
+  $('trial').replaceChildren();
+  for(const key of Object.keys(trials))$('trial').add(new Option(labels[key],key));
+  $('trial').onchange=()=>showTrial(trials[$('trial').value]);
+  showTrial(r);
+  $('item').showModal();$('item').scrollTop=0
+}
+function showTrial(r){
+  $('trace').scrollTop=0;
+  setText('trialInfo','確定直前　'+printSpace(r.live)+'　→　確定後　'+printSpace(r.actual));
+  $('cand').replaceChildren();
+  if(!r.candidates.length)append('cand',el('p','この時点で表示された候補はありません。','small'));
+  r.candidates.forEach((word,i)=>{const chip=el('span',null,'chip');chip.append(el('small',i+1),word);append('cand',chip)});
+  $('strokes').replaceChildren();
+  const snapshots=r.atKey || [];
+  const waitCount=snapshots.filter(step=>step.waiting).length;
+  $('trace').hidden=!r.steps.length;
+  setText('traceReason',r.steps.length?(snapshots.length?'表の表示を選ぶと、その一打の候補を確認できます。':'この版は各時点の表示と確定直前の候補のみを記録しました。')+(waitCount?'　変換待ち '+waitCount+' 回':''):'通常の変換を通していないため、打鍵ごとの履歴はありません。');
+  r.steps.forEach(([prefix,shown],i)=>{
+    const tr=el('tr');
+    const state=snapshots[i];
+    const shownCell=el('td');
+    if(state){
+      const fold=el('details');fold.style='margin:0;border:0';
+      const label=el('summary',printSpace(shown));label.style='padding:.2rem 0;font-size:13px;font-weight:500';
+      fold.append(label);
+      if(state.waiting)fold.append(el('small','変換待ち','badge diff'));
+      const words=el('div',state.candidates.length?state.candidates.join(' ・ '):'候補なし','small');
+      words.style='margin:.4rem 0;white-space:normal';fold.append(words);
+      shownCell.append(fold);
+    }else shownCell.textContent=printSpace(shown);
+    tr.append(el('td',i+1,'identifier'),el('td',printSpace(prefix),'code'),shownCell);
+    append('strokes',tr);
+  });
+}
+$('close').onclick=()=>$('item').close();
+$('item').addEventListener('click',e=>{
+ if(e.target!==$('item'))return;
+ const r=$('item').getBoundingClientRect();
+ if(e.clientX<r.left||e.clientY<r.top||e.clientX>r.right||e.clientY>r.bottom)$('item').close()
+});
+let set='main',page=0;
+const pageSize=12;
+function draw(){
+  const input=$('query').value.toLowerCase().trim();
+  const group=$('category').value;
+  const results=sets[set].filter(r=>(!group || r.group===group) &&
+      (!$('different').checked || (r.route==='engine' && r.actual!==r['preview-26'])) &&
+      (!$('fail').checked||!r.ok) && (!input||[r.id,r.group,r.keys,r.expected,r.actual,r.live,r.repeat,r.secondary,r['preview-26']||'',r['casing-26']||'',...r.candidates].some(x=>x.toLowerCase().includes(input))));
+  const pages=Math.ceil(results.length/pageSize);
+  page=Math.max(0,Math.min(page,pages-1));
+  setText('page',pages?(page+1)+' / '+pages:'0 / 0');
+  setText('matchCount',results.length+'件中 '+results.filter(r=>r.ok).length+'件が一致');
+  $('prevPage').disabled=!page;$('nextPage').disabled=page+1>=pages;
+  $('noRows').hidden=results.length>0;
+  $('rows').replaceChildren();
+  for (const r of results.slice(page*pageSize,(page+1)*pageSize)){
+    const tr=el('tr');
+    const id=el('td',null,'order');id.append(el('span',r.id,'identifier'),el('small',r.group,'className'));
+    const btn=el('button',r.keys,'code open');
+    btn.setAttribute('aria-label',r.id+' '+r.keys+' の打鍵と候補を見る');
+    const typed=el('td',null,'typed');typed.append(btn);
+    const expected=el('td',r.expected,'expect');expected.dataset.name='期待する結果';
+    const answer=el('td',r.actual,'answer actual'+(r.ok?'':' diff'));answer.dataset.name='確定結果';
+    const prior=el('td',r['preview-26'],'prior quiet');prior.dataset.name=columns[set];
+    const status=el('td',null,'status');status.append(el('span',r.ok?(r.rule==='no_latin'?'英字なし':'一致'):'不一致','badge'+(r.ok?'':' diff')));
+    tr.append(id,typed,expected,answer,prior,status);
+    tr.onclick=()=>{btn.focus({preventScroll:true});openRecord(r)};
+    append('rows',tr);
+  }
+}
+function select(name,cat=''){
+  set=name;page=0;$('fail').checked=false;$('different').checked=false;$('query').value='';
+  for(const btn of $('tabs').children)btn.setAttribute('aria-pressed',String(btn.dataset.set===name));
+  setText('priorLabel',columns[name]); setText('rule',hints[name]);
+  $('category').replaceChildren(new Option('すべての分類',''));
+  for(const group of Object.keys(facts.sets[name].groups))$('category').add(new Option(group,group));
+  $('category').value=cat;draw()
+}
+for(const [name,g] of Object.entries(facts.sets)){
+  const btn=el('button',g.title);btn.append(el('span',counts(g)));btn.dataset.set=name;
+  btn.onclick=()=>select(name);append('tabs',btn)
+}
+$('query').oninput=$('category').onchange=$('fail').onchange=$('different').onchange=()=>{page=0;draw()};
+function changePage(diff){page+=diff;draw();$('examples').scrollIntoView()}
+$('prevPage').onclick=()=>changePage(-1);$('nextPage').onclick=()=>changePage(1);
+select('main');
+function graph(id,label,correct,total,choose){
+  const block=el('div',null,'graph'),line=el('div',null,'statline'),track=el('div',null,'track'),fill=el('span',null,'fill');
+  line.append(el('span',label),el('b',correct+' / '+total+'　'+number(correct,total)));
+  fill.style.width=(correct*100/total)+'%';track.append(fill);block.append(line,track);
+  if(choose) {
+    block.setAttribute('role','button');block.tabIndex=0;block.onclick=choose;
+    block.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();choose()}}
+  }
+  append(id,block)
+}
+const b=facts.baselines;
+for(const [stage,name] of [['preview-26','公式プレビュー'],['initial-26','初期試作'],['casing-26','表記調整版']]){
+  const rec=b[stage].comparable;graph('byVersion',name,rec.passed,rec.count)
+}
+graph('byVersion','あわい '+facts.apk.version,main.enginePass,main.engineTotal);
+for(const [group,g] of Object.entries(main.groups))
+  graph('byClass',group,g.passed,g.count,()=>{select('main',group);$('examples').scrollIntoView()});
+setText('latinMetric','日英混在の'+main.mixedTotal+'件のうち、英単語の並びが期待文と一致したのは'+main.latinPreserved+'件です。半角英字が連なる部分を取り出して、大小を区別せず順に比較しました。漢字の選び方や数字、区切り記号はこの指標では評価しません。');
+setText('casing','基本151件で英字の大小を区別しない場合、あわいは'+main.caseless+'件が一致します。');
+setText('holdoutScore','あわいの確定結果は'+holdout.count+'件のうち'+holdout.passed+'件で、事前に決めた表記と一致しました。');
+for(const [group,g] of Object.entries(holdout.groups))
+  graph('unseen',group.split('・').slice(1).join('・'),g.passed,g.count,()=>{select('holdout',group);$('examples').scrollIntoView()});
+function changed(which,field){return Object.values(facts[which]).reduce((sum,x)=>sum+x.changed[field].length,0)}
+const total=facts.fixedRows;
+setText('replaySummary',total+'件の確定結果のうち、Android 8の再試行では'+(total-changed('repeat','actual'))+'件、Android 15では'+(total-changed('secondary','actual'))+'件がAndroid 8の初回と一致しました。');
+setText('replayLive','同じAndroid 8で比べても、確定直前の表示は'+changed('repeat','live')+'件、途中の表示は'+changed('repeat','steps')+'件で異なりました。変換候補が非同期に届くためです。');
+setText('traceTally',total+'件の入力には重複があります。文字列単位で'+facts.uniqueInputs+'種類、入力欄との組み合わせで'+facts.uniqueInputFields+'種類です。Android 8の初回には合計'+facts.recordedSteps.toLocaleString('ja-JP')+'打鍵分の表示と候補を記録しました。別に、JVM単体試験'+facts.unitTests+'件も通過しました。');
+for(const [key,first] of Object.entries(facts.sets)) {
+  const second=facts.repeat[key], other=facts.secondary[key];
+  const tr=el('tr');
+  for(const value of [first.title,...[first,second,other].map(g=>g.passed+'/'+g.count),second.changed.actual.length,other.changed.actual.length])tr.append(el('td',value));
+  append('reruns',tr);
+}
+for(const [key,first] of Object.entries(facts.sets)){
+  const pre=facts.preview[key].comparable;
+  const tr=el('tr');
+  for(const v of [first.title,pre.passed+'/'+pre.count,first.enginePass+'/'+first.engineTotal,key==='spaces'?'英文一致・日本語は英字なし':'全文一致'])tr.append(el('td',v));
+  append('previewGroups',tr)
+  const paired=facts.paired[key],line=el('tr');
+  for(const v of [first.title,paired.both.length,paired.awaiOnly.length,paired.previewOnly.length,paired.neither.length])line.append(el('td',String(v)));
+  append('pairedGroups',line)
+}
+for(const id of ['H43','H16']){
+  const r=byId(id),p=el('p'),button=el('button',r.keys,'code open');
+  button.onclick=()=>openRecord(r);
+  p.append(button,' は公式プレビューの変換部で「'+r['preview-26']+'」、あわいで「'+r.actual+'」になりました。目標は「'+r.expected+'」です。');
+  append('pairExamples',p)
+}
+const diffs=all.filter(r=>r.actual!==r.repeat || r.actual!==r.secondary);
+append('rerunChanges',el('p',diffs.length?'確定結果が異なった例を、Android 8の初回、再試行、Android 15の順に示します。':'確定結果が異なった例はありません。','small'));
+for(const item of diffs){
+  const p=el('p'),link=el('button',item.id+' '+item.keys,'code open');
+  link.onclick=()=>openRecord(item);p.append(link,'　'+[item.actual,item.repeat,item.secondary].join(' ／ '));append('rerunChanges',p)
+}
+const q=facts.judgeOnly;
+setText('spaceMetric','漢字変換を除いた判定器の比較では、英語40件の原文維持は公式ソースの'+q.upstream.english+'件から、あわいで'+q.awai.english+'件になりました。日本語32件で半角英字が残らなかったのは、公式ソースが'+q.upstream.japaneseWithoutLatin+'件、あわいが'+q.awai.japaneseWithoutLatin+'件でした。');
+setText('baseQuality','公式の開発用回帰試験'+q.awai.tests+'件では改変前のコアが'+q.upstream.passed+'件、あわいのコアが'+q.awai.passed+'件一致しました。差のうち'+q.awai.caseOnly+'件はアプリ名などの大文字・小文字の違いです。アプリ名の表記調整をオフにすると'+q.preserve.passed+'件一致します。Android上のかな漢字変換とは別の試験です。');
+append('corrections',el('p','候補選択などで期待した結果になったのは、基本の不一致で'+counts(facts.corrections.main)+'、応用の不一致で'+counts(facts.corrections.holdout)+'です。修正後の結果は自動判定の集計に加えていません。','small'));
+for(const record of [...sets.main,...sets.holdout].filter(r=>!r.ok)){
+  const label=el('p');label.append(el('b',record.id+'　'+record.actual+' → '+record.expected));append('corrections',label);
+  const path=record.correction||'この入力での補正手順は未確認です。';
+  append('corrections',el('p',path,'quiet'));
+}
+append('corrections',el('p','候補の右端の矢印で文節操作を開けます。ここに示した操作は変換エンジンへの指示で確認しました。途中の候補や順番は変わることがあります。','small'));
+for(const [api,label] of [['26','Android 8.0'],['35','Android 15']]){
+  card('devices',label+'　API '+api,counts(facts.editor[api]),'画面キーでの入力・確定・候補操作・自動変換の対象外を確認')
+}
+setText('landscape','Android 8.0の横画面でも '+counts(facts.landscape)+' で、入力結果と未確定部分の開始位置が縦画面と一致しました。');
+setText('rebuild','ソースZIPを展開してビルドしたところ、署名関連を除くAPK内の'+facts.rebuildEntries+'ファイルが配布版と一致しました。日英判定コアとAndroidとの連携部分は両CPU向けに再コンパイルして照合しました。Mozcにはハッシュを確認した公開プレビューのライブラリと辞書を使用しています。');
+const cases={'live':'入力中の表示','commit':'確定後','send':'送信の回数','immediate':'直後に確定','english':'英語','erase':'1文字削除','before-restore':'英字への復元前','restore':'英字に戻す','katakana':'カタカナ','candidate':'候補をタップ','external-clear':'外部から消去後','private':'学習禁止','password':'パスワード','email':'メール','url':'URL','pin':'暗証番号','decimal':'小数','phone':'電話番号','literal':'英数に固定','shift-once':'大文字と句読点','toggle-back':'自動に戻す','english-sentence':'英語の公式例','literal-before-reset':'欄の移動前','english-after-space':'空白の後が英語','japanese-particle':'助詞を続ける','japanese-continuation':'日本語が続く','english-word':'英単語が続く','mixed-application':'アプリ名を区切る'};
+for(const item of extra['editor-26']){
+  const tr=el('tr');
+  const second=extra['editor-35'].find(x=>x.case===item.case);
+  for(const v of [cases[item.case]||item.case,item.expected,item.actual,second?.actual||'未試験'])tr.append(el('td',v));
+  append('uiRows',tr);
+}
+append('settings',el('p','試験用の辞書だけに単語を登録しました。ローマ字の読み、追加、編集、再読込、変換候補への反映、削除、元の状態への復帰の7点を確認しました。'));
+append('settings',el('p','アプリ名の表記調整・空白の後の再判定・ライブ変換をすべてオフにしたときの表示です。','quiet'));
+for(const row of extra.settings){
+  const p=el('p');p.append(el('code',row.keys),' → '+row.live);append('settings',p)
+}
+$('print').onclick=()=>window.print();
+</script>
+</body>
+</html>

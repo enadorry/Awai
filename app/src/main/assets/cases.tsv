@@ -1,0 +1,152 @@
+id	group	field	keys	expected
+R01	公式例	text	kyouhagoogledekensaku	今日はGoogleで検索
+R02	公式例	text	ashitanomeetingwotsuika	明日のmeetingを追加
+R03	公式例	text	I want to go to the park	I want to go to the park
+M01	日英混在	text	googledekennsaku	Googleで検索
+M02	日英混在	text	googlewotsukau	Googleを使う
+M03	日英混在	text	githubwomiru	GitHubを見る
+M04	日英混在	text	githubdekanri	GitHubで管理
+M05	日英混在	text	youtubewomiru	YouTubeを見る
+M06	日英混在	text	youtubedeninki	YouTubeで人気
+M07	日英混在	text	androidnoapuri	Androidのアプリ
+M08	日英混在	text	androiddenyuuryoku	Androidで入力
+M09	日英混在	text	iphonewokau	iPhoneを買う
+M10	日英混在	text	iphonejyanai	iPhoneじゃない
+M11	日英混在	text	kyouhazoomdekaigi	今日はzoomで会議
+M12	日英混在	text	ashitahazoom	明日はzoom
+M13	日英混在	text	zoomdesoudan	zoomで相談
+M14	日英混在	text	slackdeokuru	Slackで送る
+M15	日英混在	text	slacknirennraku	Slackに連絡
+M16	日英混在	text	discorddehanasou	Discordで話そう
+M17	日英混在	text	linewooshiete	LINEを教えて
+M18	日英混在	text	amazonwomiru	Amazonを見る
+M19	日英混在	text	amazondekaimono	Amazonで買い物
+M20	日英混在	text	notionnimemo	Notionにメモ
+M21	日英混在	text	chatgptnikiku	ChatGPTに聞く
+M22	日英混在	text	chatgptwotsukau	ChatGPTを使う
+M23	日英混在	text	kyouhachatgptdeshiraberu	今日はChatGPTで調べる
+M24	日英混在	text	OpenAInoAPI	OpenAIのAPI
+M25	日英混在	text	APIwoyobu	APIを呼ぶ
+M26	日英混在	text	pythonwobenkyou	Pythonを勉強
+M27	日英混在	text	pythondekaku	Pythonで書く
+M28	日英混在	text	kotlindetukuru	Kotlinで作る
+M29	日英混在	text	JavaScriptwotsukau	JavaScriptを使う
+M30	日英混在	text	TypeScriptnokata	TypeScriptの型
+M31	日英混在	text	dockerwougokasu	Dockerを動かす
+M32	日英混在	text	gitdekanri	gitで管理
+M33	日英混在	text	PRwotsukuru	PRを作る
+M34	日英混在	text	bugwonaosu	bugを直す
+M35	日英混在	text	kinounomeeting	昨日のmeeting
+M36	日英混在	text	meetingnohennkou	meetingの変更
+M37	日英混在	text	kyounolunch	今日のlunch
+M38	日英混在	text	lunchniikou	lunchに行こう
+M39	日英混在	text	coffeewonomu	coffeeを飲む
+M40	日英混在	text	ashitanolunchnoyoyaku	明日のlunchの予約
+M41	日英混在	text	tesutogithubtesuto	テストGitHubテスト
+M42	日英混在	text	GoogledeAndroidwokensaku	GoogleでAndroidを検索
+M43	日英混在	text	githubkaraslackhe	GitHubからSlackへ
+M44	日英混在	text	chatgpttoGoogle	ChatGPTとGoogle
+M45	日英混在	text	iPaddePDFwohiraku	iPadでPDFを開く
+M46	日英混在	text	WiFiwotunagu	WiFiをつなぐ
+M47	日英混在	text	PCwokau	PCを買う
+M48	日英混在	text	USBwosasu	USBを挿す
+J01	日本語	text	konnichiha	こんにちは
+J02	日本語	text	ohayougozaimasu	おはようございます
+J03	日本語	text	arigatou	ありがとう
+J04	日本語	text	arigatougozaimasu	ありがとうございます
+J05	日本語	text	oyasuminasai	おやすみなさい
+J06	日本語	text	yoroshikuonegaishimasu	よろしくお願いします
+J07	日本語	text	otsukaresamadesu	お疲れ様です
+J08	日本語	text	nihongo	日本語
+J09	日本語	text	nihongonyuuryoku	日本語入力
+J10	日本語	text	kanntann	簡単
+J11	日本語	text	kyounotennki	今日の天気
+J12	日本語	text	ashitahahareru	明日は晴れる
+J13	日本語	text	toukyouniiku	東京に行く
+J14	日本語	text	shinnkannsen	新幹線
+J15	日本語	text	gakkou	学校
+J16	日本語	text	kitte	切手
+J17	日本語	text	kittewokau	切手を買う
+J18	日本語	text	ko-hi-wonomu	コーヒーを飲む
+J19	日本語	text	kyouhaatsui	今日は暑い
+J20	日本語	text	shashinwotoru	写真を撮る
+J21	日本語	text	dennshawomatsu	電車を待つ
+J22	日本語	text	honnwoyomu	本を読む
+J23	日本語	text	an'nai	案内
+J24	日本語	text	ryokouniikitai	旅行に行きたい
+E01	英語	text	hello	hello
+E02	英語	text	Hello world	Hello world
+E03	英語	text	thank you	thank you
+E04	英語	text	good morning	good morning
+E05	英語	text	I like coffee	I like coffee
+E06	英語	text	I am a student	I am a student
+E07	英語	text	We need to talk	We need to talk
+E08	英語	text	See you tomorrow	See you tomorrow
+E09	英語	text	Where are you	Where are you
+E10	英語	text	this is a test	this is a test
+E11	英語	text	How are you?	How are you?
+E12	英語	text	I am going to the station	I am going to the station
+E13	英語	text	Please send me the file	Please send me the file
+E14	英語	text	Let's meet at noon	Let's meet at noon
+E15	英語	text	Open source software	Open source software
+E16	英語	text	good night	good night
+E17	英語	text	Do you like music	Do you like music
+E18	英語	text	I need a new phone	I need a new phone
+E19	英語	text	I want to go to Tokyo	I want to go to Tokyo
+E20	英語	text	Can you check this	Can you check this
+A01	曖昧語	text	to	と
+A02	曖昧語	text	no	の
+A03	曖昧語	text	he	へ
+A04	曖昧語	text	ha	は
+A05	曖昧語	text	ni	に
+A06	曖昧語	text	ka	か
+A07	曖昧語	text	ai	愛
+A08	曖昧語	text	AI	AI
+A09	曖昧語	text	sushi	寿司
+A10	曖昧語	text	sushiwotaberu	寿司を食べる
+A11	曖昧語	text	camera	camera
+A12	曖昧語	text	kamerawokau	カメラを買う
+A13	曖昧語	text	soretone	それとね
+A14	曖昧語	text	tone	tone
+A15	曖昧語	text	apple	apple
+A16	曖昧語	text	sake	酒
+N01	数字混在	text	3jiniaou	3時に会おう
+N02	数字混在	text	ashita10jini	明日10時に
+N03	数字混在	text	2026nen	2026年
+N04	数字混在	text	12gatsu31nichi	12月31日
+N05	数字混在	text	100enn	100円
+N06	数字混在	text	30punn	30分
+N07	数字混在	text	Android15	Android15
+N08	数字混在	text	Pixel9wokau	Pixel9を買う
+N09	数字混在	text	iPhone16no	iPhone16の
+N10	数字混在	text	3Dpurinta-	3Dプリンター
+N11	数字混在	text	How about 3 pm	How about 3 pm
+N12	数字混在	text	v1.2.3	v1.2.3
+L01	文字列	text	https://example.com	https://example.com
+L02	文字列	text	github.com	github.com
+L03	文字列	text	abc@example.com	abc@example.com
+L04	文字列	text	@sample_name	@sample_name
+L05	文字列	text	/help	/help
+L06	文字列	text	README.md	README.md
+L07	文字列	text	foo_bar	foo_bar
+L08	文字列	text	userName	userName
+L09	文字列	text	C++	C++
+L10	文字列	text	#Android	#Android
+L11	文字列	text	git status	git status
+L12	文字列	text	npm run build	npm run build
+L13	文字列	text	src/main.kt	src/main.kt
+L14	文字列	text	192.168.0.1	192.168.0.1
+L15	文字列	text	https://example.org/a?q=neko	https://example.org/a?q=neko
+L16	文字列	text	$skill	$skill
+F01	入力欄	email	nihongo@example.com	nihongo@example.com
+F02	入力欄	email	taro+test@example.org	taro+test@example.org
+F03	入力欄	uri	https://example.org/kyou	https://example.org/kyou
+F04	入力欄	uri	google.com	google.com
+F05	入力欄	password	nihongo123	nihongo123
+F06	入力欄	password	Abc9!tesuto	Abc9!tesuto
+F07	入力欄	number	0123456789	0123456789
+F08	入力欄	phone	09012345678	09012345678
+F09	入力欄	private	nihongo	日本語
+F10	入力欄	private	kyouhagoogledekensaku	今日はGoogleで検索
+F11	入力欄	private	Hello world	Hello world
+F12	入力欄	numberPassword	0192	0192

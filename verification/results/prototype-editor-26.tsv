@@ -1,0 +1,19 @@
+case	expected	actual	composingStart
+live	今日はGoogleで検索	今日はGoogleで検索	0
+commit	今日はGoogleで検索	今日はGoogleで検索	-1
+send	1	1	-1
+immediate	明日のmeetingを追加	明日のmeetingを追加	-1
+english	hello world	hello world	-1
+erase	hello worl	hello worl	-1
+before-restore	日本語	日本語	0
+restore	nihongo	nihongo	-1
+katakana	カナ	カナ	-1
+candidate	橋	橋	-1
+external-clear	猫	猫	-1
+private	日本語	日本語	-1
+password	nihongo	nihongo	-1
+email	taro@example.com	taro@example.com	-1
+url	google.com	google.com	-1
+pin	0123	0123	-1
+decimal	12.34	12.34	-1
+phone	09012345678	09012345678	-1

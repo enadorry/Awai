@@ -1,0 +1,90 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// Copyright (C) 2026 Meltype Contributors
+// Modified by Awai on 2026-12-28. See docs/CHANGES.md.
+
+using Meltype.Dictionary;
+using Meltype.Notation;
+
+namespace Meltype.Composition;
+
+/// <summary>
+/// 出来事 1 つの間の、入力欄への書き込み (<see cref="TextEdit"/>)・変換ボックスの表示・キーをアプリに通すか。
+/// 書き込みと表示の文字は区間の並び (<see cref="ComposedText"/>) で受け取り、ここで文字列にする (<see cref="NotationRules.Write"/>)。
+/// 入力欄から読んだ文字 (<see cref="Before"/>・<see cref="After"/>) は、設定の句読点を 、。 に戻して渡す (<see cref="NotationRules.Read"/>)。
+/// </summary>
+internal static class CompositionOutput
+{
+    /// <summary>キャレットの前の文字。出来事の前の文字に、この出来事で確定した文字を入れたもの (フロントは確定を入れてから変換中の文字を置く)。</summary>
+    public static string? Before(CompositionEnv env) =>
+        RawBefore(env) is { } before ? NotationRules.Read(before, env.Settings.Punctuation) : null;
+
+    /// <summary><see cref="Before"/> の、設定の句読点を戻す前の文字 (入力欄の文字のまま)。</summary>
+    public static string? RawBefore(CompositionEnv env)
+    {
+        return env.Before is { } before ? before + string.Concat(env.Output.Commits.Select(edit => edit.Text)) : null;
+    }
+
+    /// <summary>キャレットの後ろの文字 (設定の句読点を変換ボックスの句読点に読み替えたもの)。</summary>
+    public static string? After(CompositionEnv env) => env.After is null ? null : NotationRules.Read(env.After, env.Settings.Punctuation);
+
+    /// <summary>出来事の応答。キーをアプリに通したら (<see cref="PassCurrent"/>) 受け取らなかったことにする。</summary>
+    public static SessionResult Result(CompositionEnv env, bool consumed)
+    {
+        var output = env.Output;
+        consumed &= !output.PassedCurrent;
+        // 操作ガイドを出さない設定では、入力に応じた案内 (手動判定の提案・予測など) だけ。どのフロントもこの表示を受け取る
+        var view = (output.View is { } changed ? changed.View : env.Shown) is { } shown ? SessionResult.ForFront(shown, env.Settings.ShowsGuide, env.Settings.NumberKeysSelectCandidates) : null;
+        var result = new SessionResult(consumed, output.Commits.ToList(), view);
+        // 確定して学習することは、応答を作った後にまとめて学習する (同じ出来事の中では学習した結果を読まない)
+        if (output.Learned.Count > 0)
+        {
+            foreach (var learned in output.Learned) learned.Apply(env.Learning);
+            output.Learned.Clear();
+        }
+        return result;
+    }
+
+    public static void PassCurrent(CompositionEnv env) => env.Output.PassedCurrent = true;
+
+    public static void Commit(CompositionEnv env, ComposedText text) => env.Output.Commits.Add(new TextEdit(NotationRules.Write(text, env.Settings.Punctuation)));
+
+    /// <summary>直前に確定した文字の末尾から、キャレットを count 文字だけ左へ戻す。</summary>
+    public static void MoveCaretBackward(CompositionEnv env, int count)
+    {
+        var commits = env.Output.Commits;
+        commits[^1] = commits[^1] with { CaretBack = commits[^1].CaretBack + count };
+    }
+
+    public static void Show(CompositionEnv env, ComposedView view)
+    {
+        string Text(ComposedText text) => NotationRules.Write(text, env.Settings.Punctuation);
+        env.Output.View = new ShownView(new CompositionView(Text(view.Text), [.. view.Candidates.Select(Text)], view.SelectedIndex, view.Converting, view.Hint,
+            view.Clauses?.Select(Text).ToList(), view.SelectedClause, view.Notes, view.Meaning,
+            view.Suggestion is { } suggestion ? Text(suggestion) : null, view.Predictions?.Select(Text).ToList(), view.SelectedPrediction, view.Typed,
+            view.Committed is { } committed ? Text(committed) : null, view.ContextHint, CaretBack: view.CaretBack, Colors: view.Colors,
+            AwaitingConversion: view.AwaitingConversion));
+    }
+
+    public static void Hide(CompositionEnv env) => env.Output.View = new ShownView(null);
+}
+
+/// <summary>変換ボックスの表示 (<see cref="CompositionView"/>) の、文字を区間の並びで持つ形。<see cref="CompositionOutput.Show"/> が文字列にする。</summary>
+internal sealed record ComposedView(
+    ComposedText Text,
+    IReadOnlyList<ComposedText> Candidates,
+    int SelectedIndex,
+    bool Converting,
+    string Hint,
+    IReadOnlyList<ComposedText>? Clauses = null,
+    int SelectedClause = -1,
+    IReadOnlyList<CandidateNote>? Notes = null,
+    string? Meaning = null,
+    ComposedText? Suggestion = null,
+    IReadOnlyList<ComposedText>? Predictions = null,
+    int SelectedPrediction = -1,
+    string? Typed = null,
+    ComposedText? Committed = null,
+    string? ContextHint = null,
+    int CaretBack = 0,
+    IReadOnlyList<string?>? Colors = null,
+    bool AwaitingConversion = false);

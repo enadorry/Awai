@@ -1,0 +1,74 @@
+打つキーを 1 行ずつ入れてください (変換エンジン: なし (判定だけ)。空の行で終わり)
+>   Enter: まけあcall
+>   Enter: たけit easy
+>   Enter: time to go
+>   Enter: とご
+>   Enter: あgood morning
+>   Enter: あんorange
+>   Enter: いんthe morning
+>   Enter: のproblem
+>   Enter: おんmy way
+>   Enter: あれようすれ
+>   Enter: is this true
+>   Enter: いam here
+>   Enter: it is hot
+>   Enter: use the app
+>   Enter: we are here
+>   Enter: へis here
+>   Enter: she is here
+>   Enter: ようあれright
+>   Enter: いneed a hand
+>   Enter: どit now
+>   Enter: may i ask
+>   Enter: おねtwo three
+>   Enter: ごとbed
+>   Enter: give me a minute
+>   Enter: be right back
+>   Enter: get an email
+>   Enter: めとお
+>   Enter: as you like
+>   Enter: hello there
+>   Enter: lets go home
+>   Enter: sleep well
+>   Enter: apple pie
+>   Enter: log in
+>   Enter: check in
+>   Enter: come in
+>   Enter: zoom out
+>   Enter: turn on the light
+>   Enter: sit down
+>   Enter: by the way
+>   Enter: for the best
+>   Enter: ねこを
+>   Enter: いぬの
+>   Enter: きのうの
+>   Enter: はなを
+>   Enter: これわ
+>   Enter: それを
+>   Enter: くもの
+>   Enter: やまに
+>   Enter: うみへ
+>   Enter: はしを
+>   Enter: かなで
+>   Enter: かんじを
+>   Enter: すしを
+>   Enter: つきが
+>   Enter: とりが
+>   Enter: あめが
+>   Enter: そらに
+>   Enter: あいを
+>   Enter: あかと
+>   Enter: あおの
+>   Enter: あさに
+>   Enter: みちを
+>   Enter: えきで
+>   Enter: きってを
+>   Enter: たけを
+>   Enter: みせに
+>   Enter: せきを
+>   Enter: さけを
+>   Enter: しおを
+>   Enter: こめを
+>   Enter: かぜが
+>   Enter: ときに
+> 

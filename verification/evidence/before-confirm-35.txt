@@ -1,0 +1,44 @@
+INSTRUMENTATION_STATUS: class=jp.awai.editor.EditorFlowTest
+INSTRUMENTATION_STATUS: current=1
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=1
+INSTRUMENTATION_STATUS: stream=
+jp.awai.editor.EditorFlowTest:
+INSTRUMENTATION_STATUS: test=screenKeys
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=jp.awai.editor.EditorFlowTest
+INSTRUMENTATION_STATUS: current=1
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=1
+INSTRUMENTATION_STATUS: stack=java.lang.AssertionError: Unexpected field for immediate. IME status windows=[3, 3, 2, 1] nodes=65 keys=49 letters=true auto=true
+	at jp.awai.editor.EditorFlowTest.await(EditorFlowTest.kt:40)
+	at jp.awai.editor.EditorFlowTest.expect(EditorFlowTest.kt:106)
+	at jp.awai.editor.EditorFlowTest.expect$default(EditorFlowTest.kt:102)
+	at jp.awai.editor.EditorFlowTest.screenKeys(EditorFlowTest.kt:149)
+
+INSTRUMENTATION_STATUS: stream=
+Error in screenKeys(jp.awai.editor.EditorFlowTest):
+java.lang.AssertionError: Unexpected field for immediate. IME status windows=[3, 3, 2, 1] nodes=65 keys=49 letters=true auto=true
+	at jp.awai.editor.EditorFlowTest.await(EditorFlowTest.kt:40)
+	at jp.awai.editor.EditorFlowTest.expect(EditorFlowTest.kt:106)
+	at jp.awai.editor.EditorFlowTest.expect$default(EditorFlowTest.kt:102)
+	at jp.awai.editor.EditorFlowTest.screenKeys(EditorFlowTest.kt:149)
+
+INSTRUMENTATION_STATUS: test=screenKeys
+INSTRUMENTATION_STATUS_CODE: -2
+INSTRUMENTATION_RESULT: stream=
+
+Time: 43.864
+There was 1 failure:
+1) screenKeys(jp.awai.editor.EditorFlowTest)
+java.lang.AssertionError: Unexpected field for immediate. IME status windows=[3, 3, 2, 1] nodes=65 keys=49 letters=true auto=true
+	at jp.awai.editor.EditorFlowTest.await(EditorFlowTest.kt:40)
+	at jp.awai.editor.EditorFlowTest.expect(EditorFlowTest.kt:106)
+	at jp.awai.editor.EditorFlowTest.expect$default(EditorFlowTest.kt:102)
+	at jp.awai.editor.EditorFlowTest.screenKeys(EditorFlowTest.kt:149)
+
+FAILURES!!!
+Tests run: 1,  Failures: 1
+
+
+INSTRUMENTATION_CODE: -1

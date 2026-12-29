@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">あわい</string>
+    <string name="ime_name">あわい キーボード</string>
+    <string name="subtype">日本語・English</string>
+    <color name="logo_back">#17584F</color>
+    <string name="count_pair">%1$d / %2$d</string>
+    <string name="n_matches">%1$d / %2$d 件</string>
+    <string name="check_progress">%1$d / %2$d　%3$s</string>
+    <style name="SystemTheme" parent="android:style/Theme.Material.Light.NoActionBar" />
+    <color name="window_back">#F6F6F1</color>
+    <color name="accent">#11695B</color>
+    <bool name="light_bar">true</bool>
+    <style name="AppTheme" parent="SystemTheme">
+        <item name="android:fontFamily">sans</item>
+        <item name="android:windowBackground">@color/window_back</item>
+        <item name="android:colorAccent">@color/accent</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+        <item name="android:windowLightStatusBar">@bool/light_bar</item>
+        <item name="android:windowNoTitle">true</item>
+        <item name="android:windowActionModeOverlay">true</item>
+    </style>
+</resources>

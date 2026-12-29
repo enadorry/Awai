@@ -1,0 +1,5 @@
+case	expected	actual	composingStart
+live	今日はGoogleで検索	今日はGoogleで検索	0
+commit	今日はGoogleで検索	今日はGoogleで検索	-1
+send	1	1	-1
+immediate	明日のmeetingを追加	明日のmeetingをついか	-1

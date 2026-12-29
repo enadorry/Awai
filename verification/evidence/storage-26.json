@@ -1,0 +1,22 @@
+{
+  "api": 26,
+  "package": "jp.awai.ime.debug",
+  "sampleCoreSchemaOnly": true,
+  "files": {
+    "boundary.db": {
+      "bytes": 80012,
+      "nonzeroAfter12": 0,
+      "sha256": "c8f63af7a5bd1f3b2fc5bdc9aa65ab1be8873ca0f796eba519ef2dddbac7a8a1"
+    },
+    "segment.db": {
+      "bytes": 320012,
+      "nonzeroAfter12": 0,
+      "sha256": "8b3945c69a9660eb84d7393bbe02fdcd3f9742125a2f62c37d53914d0ec0a9fc"
+    },
+    "cform.db": {
+      "bytes": 2060,
+      "nonzeroAfter12": 0,
+      "sha256": "3db51a9bcb26c682ccf0ceb355a69cf7a2e786c349d93124de580c7822d7e39e"
+    }
+  }
+}

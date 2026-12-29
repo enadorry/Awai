@@ -1,0 +1,61 @@
+id	group	field	keys	expected
+H01	応用・日常の日本語	text	ittekimasu	行ってきます
+H02	応用・日常の日本語	text	tadaima	ただいま
+H03	応用・日常の日本語	text	okaerinasai	おかえりなさい
+H04	応用・日常の日本語	text	matakondo	また今度
+H05	応用・日常の日本語	text	ashitamoaou	明日も会おう
+H06	応用・日常の日本語	text	tyottokuremasuka	ちょっとくれますか
+H07	応用・日常の日本語	text	imaekinituita	今駅に着いた
+H08	応用・日常の日本語	text	oteradeyakusoku	お寺で約束
+H09	応用・日常の日本語	text	dennwadekikimasu	電話で聞きます
+H10	応用・日常の日本語	text	yasuminohini	休みの日に
+H11	応用・日常の日本語	text	mouichidoonegaishimasu	もう一度お願いします
+H12	応用・日常の日本語	text	konshuumatsuhaame	今週末は雨
+H13	応用・日英混在	text	ashitanoeventniiku	明日のeventに行く
+H14	応用・日英混在	text	kyouhadinnerwotsukuru	今日はdinnerを作る
+H15	応用・日英混在	text	raishuunomeetingha	来週のmeetingは
+H16	応用・日英混在	text	lunchnoatode	lunchの後で
+H17	応用・日英混在	text	sukinaappwooshiete	好きなappを教えて
+H18	応用・日英混在	text	kaiginoURLwookuru	会議のURLを送る
+H19	応用・日英混在	text	PDFwotennpusuru	PDFを添付する
+H20	応用・日英混在	text	YouTubedekyokuwosagasu	YouTubeで曲を探す
+H21	応用・日英混在	text	githubnoissuewohiraku	GitHubのissueを開く
+H22	応用・日英混在	text	shashinwoLINEdeokuru	写真をLINEで送る
+H23	応用・日英混在	text	korehaAndroiddesu	これはAndroidです
+H24	応用・日英混在	text	Pythondekaitako-do	Pythonで書いたコード
+H25	応用・英語	text	take a picture	take a picture
+H26	応用・英語	text	make sure it works	make sure it works
+H27	応用・英語	text	are we there yet	are we there yet
+H28	応用・英語	text	go home now	go home now
+H29	応用・英語	text	this looks good to me	this looks good to me
+H30	応用・英語	text	I'm on my way	I'm on my way
+H31	応用・英語	text	Can we meet at the cafe?	Can we meet at the cafe?
+H32	応用・英語	text	I'll call you later	I'll call you later
+H33	応用・英語	text	please check the link	please check the link
+H34	応用・英語	text	see you next week	see you next week
+H35	応用・英語	text	I have a question	I have a question
+H36	応用・英語	text	we can do this	we can do this
+H37	応用・空白と助詞	text	ame ga furu	雨が降る
+H38	応用・空白と助詞	text	kumo wo miru	雲を見る
+H39	応用・空白と助詞	text	sore ha nani	それは何
+H40	応用・空白と助詞	text	mizu wo nomu	水を飲む
+H41	応用・空白と助詞	text	take wo toru	竹を取る
+H42	応用・空白と助詞	text	hana ga saku	花が咲く
+H43	応用・空白と助詞	text	take me home	take me home
+H44	応用・空白と助詞	text	make a wish	make a wish
+H45	応用・空白と助詞	text	one day at a time	one day at a time
+H46	応用・空白と助詞	text	it's a nice day	it's a nice day
+H47	応用・空白と助詞	text	take your time	take your time
+H48	応用・空白と助詞	text	a week ago	a week ago
+H49	応用・数字と記号	text	7jiniokiru	7時に起きる
+H50	応用・数字と記号	text	ashita15jini	明日15時に
+H51	応用・数字と記号	text	2027nen1gatsu	2027年1月
+H52	応用・数字と記号	text	ato5hunn	あと5分
+H53	応用・数字と記号	text	3nindeatumarou	3人で集まろう
+H54	応用・数字と記号	text	USB-Cwotsukau	USB-Cを使う
+H55	応用・数字と記号	text	https://example.net/docs?q=ime	https://example.net/docs?q=ime
+H56	応用・数字と記号	text	dev+mobile@example.org	dev+mobile@example.org
+H57	応用・数字と記号	text	release_v2.0	release_v2.0
+H58	応用・数字と記号	text	notes-2026.txt	notes-2026.txt
+H59	応用・数字と記号	text	git checkout main	git checkout main
+H60	応用・数字と記号	text	@sample_user	@sample_user

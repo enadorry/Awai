@@ -1,0 +1,16 @@
+.gradle/
+.kotlin/
+**/build/
+**/bin/
+**/obj/
+engine/android/app/prebuilt/
+.mozc-build/
+.idea/
+local.properties
+__pycache__/
+*.pyc
+*.jks
+*.keystore
+*.p12
+*.apk
+*.idsig

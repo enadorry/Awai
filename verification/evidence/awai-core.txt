@@ -1,0 +1,28 @@
+品質テスト: 374/387 (96.6 %)
+  日本語       67/67    100 %
+  曖昧な語       8/8     100 %
+  英語        51/51    100 %
+  混在        75/88     85 %
+  記号・数字     12/12    100 %
+  短い語        9/9     100 %
+  綴り        12/12    100 %
+  大文字        8/8     100 %
+  コードの行     76/76    100 %
+  入力欄の種類    16/16    100 %
+  文章ファイル     5/5     100 %
+  絵文字       16/16    100 %
+  もしかして     19/19    100 %
+外れた例:
+  [混在] exceltoppt → Excelとppt (期待: excelとppt)
+  [混在] pythontoffmpeg → Pythonとffmpeg (期待: pythonとffmpeg)
+  [混在] pythondekaita → Pythonでかいた (期待: pythonでかいた)
+  [混在] slackderenraku → Slackでれんらく (期待: slackでれんらく)
+  [混在] discordnisanka → Discordにさんか (期待: discordにさんか)
+  [混在] linewookuru → LINEをおくる (期待: lineをおくる)
+  [混在] windowsnoupdate → Windowsのupdate (期待: windowsのupdate)
+  [混在] reactdekaita → Reactでかいた (期待: reactでかいた)
+  [混在] excelnofairu → Excelのふぁいる (期待: excelのふぁいる)
+  [混在] pythonnobug → Pythonのbug (期待: pythonのbug)
+  [混在] yapython → やPython (期待: やpython)
+  [混在] yaslack → やSlack (期待: やslack)
+  [混在] mottopython → もっとPython (期待: もっとpython)

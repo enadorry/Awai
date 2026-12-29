@@ -1,0 +1,73 @@
+id	group	field	keys	expected
+S01	空白・英語	text	make a call	make a call
+S02	空白・英語	text	take it easy	take it easy
+S03	空白・英語	text	time to go	time to go
+S04	空白・英語	text	to go	to go
+S05	空白・英語	text	a good morning	a good morning
+S06	空白・英語	text	an orange	an orange
+S07	空白・英語	text	in the morning	in the morning
+S08	空白・英語	text	no problem	no problem
+S09	空白・英語	text	on my way	on my way
+S10	空白・英語	text	are you sure	are you sure
+S11	空白・英語	text	is this true	is this true
+S12	空白・英語	text	i am here	i am here
+S13	空白・英語	text	it is hot	it is hot
+S14	空白・英語	text	use the app	use the app
+S15	空白・英語	text	we are here	we are here
+S16	空白・英語	text	he is here	he is here
+S17	空白・英語	text	she is here	she is here
+S18	空白・英語	text	you are right	you are right
+S19	空白・英語	text	i need a hand	i need a hand
+S20	空白・英語	text	do it now	do it now
+S21	空白・英語	text	may i ask	may i ask
+S22	空白・英語	text	one two three	one two three
+S23	空白・英語	text	go to bed	go to bed
+S24	空白・英語	text	give me a minute	give me a minute
+S25	空白・英語	text	be right back	be right back
+S26	空白・英語	text	get an email	get an email
+S27	空白・英語	text	me too	me too
+S28	空白・英語	text	as you like	as you like
+S29	空白・英語	text	hello there	hello there
+S30	空白・英語	text	lets go home	lets go home
+S31	空白・英語	text	sleep well	sleep well
+S32	空白・英語	text	apple pie	apple pie
+S33	空白・英語	text	log in	log in
+S34	空白・英語	text	check in	check in
+S35	空白・英語	text	come in	come in
+S36	空白・英語	text	zoom out	zoom out
+S37	空白・英語	text	turn on the light	turn on the light
+S38	空白・英語	text	sit down	sit down
+S39	空白・英語	text	by the way	by the way
+S40	空白・英語	text	for the best	for the best
+S41	空白・日本語	text	neko wo	英字が残らない
+S42	空白・日本語	text	inu no	英字が残らない
+S43	空白・日本語	text	kinou no	英字が残らない
+S44	空白・日本語	text	hana wo	英字が残らない
+S45	空白・日本語	text	kore wa	英字が残らない
+S46	空白・日本語	text	sore wo	英字が残らない
+S47	空白・日本語	text	kumo no	英字が残らない
+S48	空白・日本語	text	yama ni	英字が残らない
+S49	空白・日本語	text	umi he	英字が残らない
+S50	空白・日本語	text	hashi wo	英字が残らない
+S51	空白・日本語	text	kana de	英字が残らない
+S52	空白・日本語	text	kanji wo	英字が残らない
+S53	空白・日本語	text	sushi wo	英字が残らない
+S54	空白・日本語	text	tsuki ga	英字が残らない
+S55	空白・日本語	text	tori ga	英字が残らない
+S56	空白・日本語	text	ame ga	英字が残らない
+S57	空白・日本語	text	sora ni	英字が残らない
+S58	空白・日本語	text	ai wo	英字が残らない
+S59	空白・日本語	text	aka to	英字が残らない
+S60	空白・日本語	text	ao no	英字が残らない
+S61	空白・日本語	text	asa ni	英字が残らない
+S62	空白・日本語	text	michi wo	英字が残らない
+S63	空白・日本語	text	eki de	英字が残らない
+S64	空白・日本語	text	kitte wo	英字が残らない
+S65	空白・日本語	text	take wo	英字が残らない
+S66	空白・日本語	text	mise ni	英字が残らない
+S67	空白・日本語	text	seki wo	英字が残らない
+S68	空白・日本語	text	sake wo	英字が残らない
+S69	空白・日本語	text	shio wo	英字が残らない
+S70	空白・日本語	text	kome wo	英字が残らない
+S71	空白・日本語	text	kaze ga	英字が残らない
+S72	空白・日本語	text	toki ni	英字が残らない

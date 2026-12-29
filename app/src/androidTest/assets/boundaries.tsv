@@ -1,0 +1,33 @@
+id	group	field	keys	expected
+B01	境界・英文	text	take work	take work
+B02	境界・英文	text	a word	a word
+B03	境界・英文	text	a world away	a world away
+B04	境界・英文	text	make decisions	make decisions
+B05	境界・英文	text	we have time	we have time
+B06	境界・英文	text	make dinner	make dinner
+B07	境界・英文	text	one more	one more
+B08	境界・英文	text	take notes	take notes
+B09	境界・英文	text	take water	take water
+B10	境界・英文	text	a walk	a walk
+B11	境界・英文	text	take what you need	take what you need
+B12	境界・英文	text	an hour	an hour
+B13	境界・英文	text	a work of art	a work of art
+B14	境界・英文	text	we want to go	we want to go
+B15	境界・英文	text	do we have time	do we have time
+B16	境界・英文	text	no worries	no worries
+B17	境界・英文	text	don't	don't
+B18	境界・英文	text	can't	can't
+B19	境界・英文	text	isn't it	isn't it
+B20	境界・英文	text	John's book	John's book
+B21	境界・英文	text	let's go home	let's go home
+B22	境界・英文	text	open a window	open a window
+B23	境界・英文	text	zoom out now	zoom out now
+B24	境界・英文	text	you and I	you and I
+B25	境界・日本語	text	take wo	竹を
+B26	境界・日本語	text	take wokiru	竹を切る
+B27	境界・日本語	text	sore deii	それでいい
+B28	境界・日本語	text	sore de ii	それでいい
+B29	境界・日本語	text	an'nai	案内
+B30	境界・日本語	text	tan'i	単位
+B31	境界・日本語	text	kan'i	簡易
+B32	境界・日本語	text	kin'en	禁煙

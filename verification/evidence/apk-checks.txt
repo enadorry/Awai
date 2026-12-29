@@ -1,0 +1,33 @@
+package: name='jp.awai.ime' versionCode='1' versionName='0.1.0' platformBuildVersionName='16' platformBuildVersionCode='36' compileSdkVersion='36' compileSdkVersionCodename='16'
+minSdkVersion:'26'
+targetSdkVersion:'36'
+uses-permission: name='android.permission.VIBRATE'
+native-code: 'arm64-v8a' 'x86_64'
+AwaiService with BIND_INPUT_METHOD
+allowBackup=false, usesCleartextTraffic=false
+Sample process :samples, backup and transfer rules present
+Verifies
+Verified using v1 scheme (JAR signing): false
+Verified using v2 scheme (APK Signature Scheme v2): true
+Verified using v3 scheme (APK Signature Scheme v3): true
+Verified using v3.1 scheme (APK Signature Scheme v3.1): false
+Verified using v4 scheme (APK Signature Scheme v4): false
+Verified for SourceStamp: false
+Number of signers: 1
+Signer #1 certificate DN: CN=Awai IME Development
+Signer #1 certificate SHA-256 digest: d1d84894ceb1fd11784a4c836c82e835f3964f0f0d3468f31b8e26f06b58d500
+Signer #1 certificate SHA-1 digest: 83ffe4f6ce100dd2c0cebaf4963b3349481fe6f9
+Signer #1 certificate MD5 digest: 030af0b291e9ec19242f684635364bf4
+Signer #1 key algorithm: RSA
+Signer #1 key size (bits): 3072
+Signer #1 public key SHA-256 digest: d805c9fff6cb7fee8f6677bada5deb2629908bc0fb96ab5e6ac0402ab4229552
+Signer #1 public key SHA-1 digest: a2c416471d071b252ed41c74d8cf475dafd56d39
+Signer #1 public key MD5 digest: ade1ca07bda9f0ef433cba5b00e6bfc0
+zipalign -c -P 16 4 passed
+lib/arm64-v8a/libMeltypeNative.so  PT_LOAD >= 16384
+lib/arm64-v8a/libmeltype_jni.so  PT_LOAD >= 16384
+lib/arm64-v8a/libmozc.so  PT_LOAD >= 16384
+lib/x86_64/libMeltypeNative.so  PT_LOAD >= 16384
+lib/x86_64/libmeltype_jni.so  PT_LOAD >= 16384
+lib/x86_64/libmozc.so  PT_LOAD >= 16384
+APK SHA-256 4264738a8ef0dbb6dadbef4e6b7ba6264b7ea27be0f776b1f620425bcd7f0561

@@ -1,0 +1,34 @@
+打つキーを 1 行ずつ入れてください (変換エンジン: なし (判定だけ)。空の行で終わり)
+>   Enter: take work
+>   Enter: a word
+>   Enter: a world away
+>   Enter: make decisions
+>   Enter: we have time
+>   Enter: make dinner
+>   Enter: one more
+>   Enter: take notes
+>   Enter: take water
+>   Enter: a walk
+>   Enter: take what you need
+>   Enter: an hour
+>   Enter: a work of art
+>   Enter: we want to go
+>   Enter: do we have time
+>   Enter: no worries
+>   Enter: don't
+>   Enter: can't
+>   Enter: isn't it
+>   Enter: John's book
+>   Enter: let's go home
+>   Enter: open a window
+>   Enter: zoom out now
+>   Enter: you and I
+>   Enter: たけを
+>   Enter: たけをきる
+>   Enter: それでいい
+>   Enter: それでいい
+>   Enter: あんない
+>   Enter: たんい
+>   Enter: かんい
+>   Enter: きんえん
+> 

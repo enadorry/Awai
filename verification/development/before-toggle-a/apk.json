@@ -1,0 +1,47 @@
+{
+  "package": "jp.awai.ime",
+  "versionCode": 1,
+  "version": "0.1.0",
+  "minSdk": 26,
+  "targetSdk": 36,
+  "permissions": [
+    "android.permission.VIBRATE"
+  ],
+  "abi": [
+    "arm64-v8a",
+    "x86_64"
+  ],
+  "bytes": 86262040,
+  "sha256": "4dd5af9d4be6e98794e492069a78fd1770845b6b68fd4948ee588f905a6cf5b1",
+  "certificateSha256": "d1d84894ceb1fd11784a4c836c82e835f3964f0f0d3468f31b8e26f06b58d500",
+  "signatures": [
+    "v2",
+    "v3"
+  ],
+  "nativeLibraries": {
+    "lib/arm64-v8a/libMeltypeNative.so": {
+      "alignment": 16384,
+      "sha256": "048f5bd1e37674dc2773808a4de6d93019397dbb549ed1c70c94fcf1648564a4"
+    },
+    "lib/arm64-v8a/libmeltype_jni.so": {
+      "alignment": 16384,
+      "sha256": "eb83644ca158baafa0476b50fd6bf6de8b1760975c948a03e7f4fd01cf934915"
+    },
+    "lib/arm64-v8a/libmozc.so": {
+      "alignment": 16384,
+      "sha256": "8fbefd21dae180ee94db6fd9d3f156da759f3eb7185ffec9cb5abadef01ec711"
+    },
+    "lib/x86_64/libMeltypeNative.so": {
+      "alignment": 16384,
+      "sha256": "bca75d3875af901c9317695a500f56098c3eb4f93b3ab44277cc6b92112a6244"
+    },
+    "lib/x86_64/libmeltype_jni.so": {
+      "alignment": 16384,
+      "sha256": "759927b9f67600478fbedb5b8d860f6ff5be40652fd8a66343977b5399485cd4"
+    },
+    "lib/x86_64/libmozc.so": {
+      "alignment": 16384,
+      "sha256": "9312c916cddcdfbaa31bda0702df1f3f09be9c8d16ebbf5d5e9d282b3ae68150"
+    }
+  }
+}
