@@ -2,7 +2,9 @@
 package jp.awai.ime
 
 import android.content.Context
+import android.graphics.Canvas
 import android.graphics.Color
+import android.graphics.Paint
 import android.os.Build
 import android.os.SystemClock
 import android.text.TextUtils
@@ -15,11 +17,20 @@ import app.meltype.keyboard.input.*
 /** One letter layout for both languages. Replacing the toolbar never moves the keys. */
 @android.annotation.SuppressLint("ViewConstructor") // Programmatic only. Requires session dependencies.
 internal class KeyboardPanel(context: Context, private val send: (KeyAction) -> Unit) : LinearLayout(context) {
-    private enum class Page { ABC, SYMBOLS, MORE, EMOJI, NUMBER, CHOICES }
+    private enum class Page { ABC, SYMBOLS, MORE, EMOJI, NUMBER, CHOICES, TOOLS }
 
-    private var p = Palette.of(context, keyboard = true)
+    private var p = Palette.of(context)
+    private val navFill = Paint()
+    private var navHeight = 0
+    // In Android 15's three-button taskbar the system can tint the buttons from
+    // device night mode even if the IME uses a manually selected tone.
+    fun navigationPalette() = if (Build.VERSION.SDK_INT >= 35 && navHeight >= context.dp(36))
+        Palette.of(context,0) else p
+
     private val bar = context.row()
     private val keys = context.column()
+    private var refreshBar: ((ImeView) -> Unit)? = null
+    private var expandedList: LinearLayout? = null
     private var route = Route.of(0)
     private var action = EnterKind.NEWLINE
     private var page = Page.ABC
@@ -33,7 +44,9 @@ internal class KeyboardPanel(context: Context, private val send: (KeyAction) -> 
     private var startupText = false
     private var failed = false
     private var haptic = true
-    private var numbers = true
+    private var numbers = false
+    private var faces = true
+    private var beforeTools = Page.ABC
     private var keyHeight = 54
     private var digitHeight = 40
     private var barHeight = 50
@@ -51,6 +64,7 @@ internal class KeyboardPanel(context: Context, private val send: (KeyAction) -> 
         gravity = Gravity.CENTER_HORIZONTAL
         layoutDirection = LAYOUT_DIRECTION_LTR
         importantForAccessibility = IMPORTANT_FOR_ACCESSIBILITY_NO
+        setWillNotDraw(false)
         add(bar,FILL,barHeight)
         add(keys,FILL,WRAP)
         setOnApplyWindowInsetsListener { _, insets ->
@@ -58,9 +72,18 @@ internal class KeyboardPanel(context: Context, private val send: (KeyAction) -> 
             val bottom = if (Build.VERSION.SDK_INT >= 30) {
                 insets.getInsets(WindowInsets.Type.navigationBars()).bottom
             } else insets.systemWindowInsetBottom
+            navHeight = bottom
+            navFill.color = navigationPalette().keyboard
             val horizontal = context.dp(4)
             setPadding(horizontal,0,horizontal,bottom + context.dp(5))
             insets
+        }
+    }
+
+    override fun onDraw(canvas: Canvas) {
+        super.onDraw(canvas)
+        if (navHeight > 0 && navFill.color != p.keyboard) {
+            canvas.drawRect(0f,(height-navHeight).toFloat(),width.toFloat(),height.toFloat(),navFill)
         }
     }
 
@@ -70,27 +93,33 @@ internal class KeyboardPanel(context: Context, private val send: (KeyAction) -> 
         shift = ShiftState.Off
         page = if (route.numeric) Page.NUMBER else Page.ABC
         lastPage = page
-        p = Palette.of(context, keyboard = true)
+        refreshStyle()
+        drawBar()
+        drawKeys()
+    }
+
+    private fun refreshStyle() {
+        p = Palette.of(context)
+        navFill.color = navigationPalette().keyboard
         setBackgroundColor(p.keyboard)
         val prefs = context.prefs()
         haptic = prefs.getBoolean("haptic",true)
+        faces = prefs.getBoolean("keyFaces",true)
         val screen = resources.configuration
         val landscape = screen.screenWidthDp > screen.screenHeightDp && screen.screenHeightDp < 540
         dense = screen.screenWidthDp < 350 || screen.fontScale > 1.3f
         keyHeight = if (landscape) 38 else when (prefs.getInt("height",1)) {
-            0 -> 47
-            2 -> 61
-            else -> 54
+            0 -> 48
+            2 -> 62
+            else -> 56
         }
-        barHeight = if (landscape) 41 else 50
-        numbers = !landscape && prefs.getBoolean("digits",true) && screen.screenHeightDp >= 550
+        barHeight = if (landscape) 41 else 51
+        numbers = !landscape && prefs.getBoolean("digits",false) && screen.screenHeightDp >= 550
         digitHeight = (keyHeight * .77f).toInt()
         val max = context.dp(680)
         val width = if (screen.screenWidthDp > 700) max else FILL
         bar.layoutParams = LayoutParams(width, context.dp(barHeight))
         keys.layoutParams = LayoutParams(width, WRAP)
-        drawBar()
-        drawKeys()
     }
 
     override fun onDetachedFromWindow() {
@@ -112,13 +141,15 @@ internal class KeyboardPanel(context: Context, private val send: (KeyAction) -> 
         candidates = emptyList()
         selected = null
         cancelTouches()
+        refreshBar = null
         bar.removeAllViews()
         if (page == Page.CHOICES) selectPage(Page.ABC)
     }
 
     fun present(next: ImeView?, choices: List<CoreChoice>, index: Int?, raw: Boolean, loading: Boolean, failed: Boolean, startupText: Boolean) {
         val stateChanged = raw != this.raw || loading != this.loading || failed != this.failed
-        val changed = stateChanged || view != next || candidates != choices || selected != index
+        val choicesChanged = candidates != choices || selected != index
+        val changed = stateChanged || view != next || choicesChanged
         this.raw = raw
         this.loading = loading
         this.startupText = startupText
@@ -129,8 +160,11 @@ internal class KeyboardPanel(context: Context, private val send: (KeyAction) -> 
         if (page == Page.CHOICES && view == null) {
             selectPage(lastPage)
         } else if (changed) {
-            drawBar()
-            if (page == Page.CHOICES) drawKeys()
+            // A result can arrive between DOWN and UP. Replacing the fixed
+            // controls would cancel a tap on the arrow or a formatting key.
+            val refresh = refreshBar
+            if (next != null && refresh != null) refresh(next) else drawBar()
+            if (choicesChanged) expandedList?.let { fillExpandedList(it) }
             // Never detach a letter under the user's finger when the engine
             // becomes ready or the mode changes. Only the footer text changes.
             if (stateChanged) {
@@ -145,6 +179,7 @@ internal class KeyboardPanel(context: Context, private val send: (KeyAction) -> 
 
     private fun selectPage(to: Page) {
         if (to == Page.CHOICES) lastPage = page
+        if (to == Page.TOOLS) beforeTools = page
         page = to
         shift = ShiftState.Off
         drawBar()
@@ -152,20 +187,31 @@ internal class KeyboardPanel(context: Context, private val send: (KeyAction) -> 
     }
 
     private fun drawBar() {
+        refreshBar = null
         bar.removeAllViews()
         val now = view
+        if (page == Page.TOOLS) {
+            bar.add(context.tool(Symbol.BACK,"キーボードに戻る",p.text) { selectPage(beforeTools) },46,FILL)
+            bar.add(context.label("キーボードツール",16,p.text,true),0,WRAP,1f,left=3)
+            bar.add(context.tool(Symbol.KEYBOARD,"キーを表示",p.text) { selectPage(beforeTools) },48,FILL)
+            return
+        }
         if (now == null) {
             idleBar()
             return
         }
         if (page == Page.CHOICES) {
-            val original = now.typedKeys?.ifBlank { null } ?: now.text
-            val label = context.label(original, 16, p.primary, true).apply {
+            val label = context.label("", 16, p.primary, true).apply {
                 isSingleLine = true
                 ellipsize = TextUtils.TruncateAt.START
                 pad(12, 0)
-                contentDescription = "入力中 $original"
             }
+            refreshBar = { current ->
+                val original = current.typedKeys?.ifBlank { null } ?: current.text
+                label.text = original
+                label.contentDescription = "入力中 $original"
+            }
+            refreshBar?.invoke(now)
             bar.add(label, 0, FILL, 1f)
             bar.add(context.tool(Symbol.UP,"キーボードに戻る",p.text) { selectPage(lastPage) },48,FILL)
             return
@@ -176,13 +222,25 @@ internal class KeyboardPanel(context: Context, private val send: (KeyAction) -> 
         }
         val list = context.row()
         scroll.addView(list, FrameLayout.LayoutParams(WRAP,FILL))
+        bar.add(scroll,0,FILL,1f)
+        bar.add(context.tool(Symbol.DOWN, "候補を広げる・文字種・文節",p.text) {
+            selectPage(Page.CHOICES)
+        }.apply { background=context.touch(p.utility,22,p.ripple) },38,38,right=3,left=2)
+        refreshBar = { current -> fillStrip(current,scroll,list) }
+        fillStrip(now,scroll,list)
+    }
+
+    private fun fillStrip(now: ImeView, scroll: HorizontalScrollView, list: LinearLayout) {
+        list.removeAllViews()
+        scroll.scrollTo(0,0)
         val original = now.typedKeys?.takeIf { it.isNotBlank() }
         // A visible literal option avoids asking the user to switch modes and retype.
         if (original != null && !now.converting && original != now.text) {
-            list.add(chip(original, p.primary, p.mint, "英字に戻す $original") {
+            list.add(chip(original, p.text, p.key, "英字に戻す $original") {
                 send(KeyAction.Format(0x79))
             }.apply {
-                maxWidth = context.dp(140)
+                maxWidth = context.dp(if (dense) 92 else 118)
+                textSize = 14f
                 ellipsize = TextUtils.TruncateAt.START
             }, WRAP, barHeight-10, left = 4)
         }
@@ -192,16 +250,15 @@ internal class KeyboardPanel(context: Context, private val send: (KeyAction) -> 
             }, WRAP, barHeight-6, left = 2)
         } else {
             candidates.forEachIndexed { index, choice ->
-                list.add(choiceButton(index,choice), WRAP, barHeight-8, left = 3)
+                list.add(choiceButton(index,choice).apply {
+                    if (candidates.size<=3) minWidth=context.dp(if (dense) 64 else 76)
+                }, WRAP, barHeight-10, left = 2)
             }
         }
-        bar.add(scroll,0,FILL,1f)
-        bar.add(context.tool(Symbol.DOWN, "候補を広げる・文字種・文節",p.text) {
-            selectPage(Page.CHOICES)
-        },46,FILL)
         selected?.let { selected ->
             val current = list.getChildAt(selected + if (list.childCount > candidates.size) 1 else 0)
             if (current != null) scroll.post {
+                if (current.parent !== list) return@post
                 if (current.right > scroll.width || current.left < scroll.scrollX)
                     scroll.scrollTo((current.left - context.dp(14)).coerceAtLeast(0),0)
             }
@@ -211,7 +268,11 @@ internal class KeyboardPanel(context: Context, private val send: (KeyAction) -> 
     private fun choiceButton(index: Int, choice: CoreChoice): TextView {
         val active = selected == index
         val color = if (active) p.onPrimary else p.text
-        return chip(choice.label, color, if (active) p.primary else Color.TRANSPARENT, choice.label) {
+        return chip(choice.label, color, when {
+            active -> p.primary
+            page==Page.CHOICES -> p.key
+            else -> Color.TRANSPARENT
+        }, choice.label) {
             val shown = view ?: return@chip
             if (candidates.getOrNull(index) != choice) return@chip
             if (page == Page.CHOICES) selectPage(lastPage)
@@ -225,7 +286,7 @@ internal class KeyboardPanel(context: Context, private val send: (KeyAction) -> 
             minWidth = context.dp(44)
             gravity = Gravity.CENTER
             isSingleLine = true
-            background = context.touch(tint,12,p.ripple)
+            background = context.touch(tint,if (page==Page.CHOICES) 13 else 28,p.ripple)
             contentDescription = desc
             tappable(press)
         }
@@ -243,26 +304,31 @@ internal class KeyboardPanel(context: Context, private val send: (KeyAction) -> 
             else -> "日英自動"
         }
         val canToggle = !route.direct && !loading && !failed
-        bar.gap(4)
+        bar.gap(3)
+        val compact = resources.configuration.screenWidthDp < 365
+        val tools = if (barHeight<44) 34 else 38
+        bar.add(context.tool(Symbol.GRID,"キーボードツール",p.onPrimary) {
+            selectPage(Page.TOOLS)
+        }.apply { background = context.touch(p.primary,24,0x40888888) },tools,tools)
         bar.add(ModeButton(context).apply {
             orientation = HORIZONTAL
             gravity = Gravity.CENTER_VERTICAL
             isBaselineAligned = false
-            background = context.touch(if (direct) p.utility else p.mint, 19,p.ripple)
-            pad(if (dense) 9 else 13,0)
+            background = context.touch(Color.TRANSPARENT, 20,p.ripple)
+            pad(if (compact) 7 else 11,0)
             if (route.sensitive) add(context.icon(Symbol.LOCK,p.sub,16),18,FILL,right=4)
-            else add(View(context).apply { background = context.shape(if (direct) p.sub else p.primary,5) },7,7,right=7)
+            else add(View(context).apply { background = context.shape(if (direct) p.sub else if (p.dark) p.signal else p.accent,5) },7,7,right=5)
             add(context.label(state, if (dense) 12 else 13, if (direct) p.text else p.primary,true).apply {
                 isSingleLine = true
-                maxWidth = context.dp(if (dense) 69 else 104)
-            },WRAP,FILL)
+                setAutoSizeTextTypeUniformWithConfiguration(10,13,1,android.util.TypedValue.COMPLEX_UNIT_DIP)
+            },if (compact) 55 else 61,FILL)
             contentDescription = if (canToggle) "$state、タップで" + if (raw) "日英自動に戻る" else "英数を固定" else state
             if (canToggle) tappable { send(KeyAction.Raw) }
             if (failed && !route.direct) tappable { send(KeyAction.Switch) }
-        },WRAP,if (barHeight > 44) 34 else 32)
-        bar.stretch()
+        },WRAP,if (barHeight > 44) 44 else 38)
+        if (!compact) bar.gap(3)
         fun button(glyph: Symbol, label: String, run: () -> Unit) {
-            bar.add(context.tool(glyph,label,p.sub,run),if (dense) 37 else 46,FILL)
+            bar.add(context.tool(glyph,label,p.text,run),0,FILL,1f)
         }
         if (!route.numeric && !route.policy.isPassword) {
             if (page == Page.EMOJI) button(Symbol.KEYBOARD, "文字キー") { selectPage(Page.ABC) }
@@ -270,12 +336,13 @@ internal class KeyboardPanel(context: Context, private val send: (KeyAction) -> 
         }
         button(Symbol.LEFT, "左に移動") { send(KeyAction.Move(-1)) }
         button(Symbol.RIGHT, "右に移動") { send(KeyAction.Move(1)) }
-        button(Symbol.GLOBE, "キーボードを選択") { send(KeyAction.Switch) }
+        if (!compact || route.sensitive || route.numeric) button(Symbol.GLOBE, "キーボードを選択") { send(KeyAction.Switch) }
         button(Symbol.SETTINGS, "あわいの設定") { send(KeyAction.Options) }
     }
 
     private fun drawKeys() {
         cancelTouches()
+        expandedList = null
         allKeys.clear()
         letterKeys.clear()
         keys.removeAllViews()
@@ -290,6 +357,7 @@ internal class KeyboardPanel(context: Context, private val send: (KeyAction) -> 
             Page.NUMBER -> pad()
             Page.EMOJI -> emoji()
             Page.CHOICES -> moreChoices()
+            Page.TOOLS -> tools()
         }
         updateActions()
     }
@@ -300,11 +368,11 @@ internal class KeyboardPanel(context: Context, private val send: (KeyAction) -> 
 
     private fun LinearLayout.key(
         text: String, weight: Float = 1f, tone: KeyTone = KeyTone.LETTER,
-        size: Float = 22f, icon: Symbol? = null, desc: String = text, hint: String = "",
+        size: Float = 23f, icon: Symbol? = null, desc: String = text, hint: String = "",
         repeating: Boolean = false, alt: (() -> Unit)? = null, move: ((Int) -> Unit)? = null,
         click: () -> Unit
     ): KeyboardKey {
-        val key = KeyboardKey(context,p,haptic,tone,size,hint,repeating,alt,move,click).show(text,desc,icon)
+        val key = KeyboardKey(context,p,haptic,faces,tone,size,hint,repeating,alt,move,click).show(text,desc,icon)
         this@KeyboardPanel.allKeys.add(key)
         add(key,0,FILL,weight)
         return key
@@ -312,7 +380,7 @@ internal class KeyboardPanel(context: Context, private val send: (KeyAction) -> 
 
     private fun LinearLayout.digits() {
         "1234567890".forEach { ch ->
-            key(ch.toString(),tone=KeyTone.DIGIT,size=18f) { send(KeyAction.Type(ch.toString())) }
+            key(ch.toString(),tone=KeyTone.DIGIT,size=17f) { send(KeyAction.Type(ch.toString())) }
         }
     }
 
@@ -392,7 +460,7 @@ internal class KeyboardPanel(context: Context, private val send: (KeyAction) -> 
         commaKey = key(commaLabel(),1.22f,size=20f,alt={ send(KeyAction.Literal(",")) }) {
             send(KeyAction.Type(if (direct) commaLabel() else ","))
         }
-        spaceKey = key("空白",3.95f,size=16f,
+        spaceKey = key("空白",3.95f,tone=KeyTone.SPACE,size=15f,
             move={ send(KeyAction.Move(it,resize=view != null)) },
             alt={ if (view != null) send(KeyAction.Convert) else send(KeyAction.Switch) }) { send(KeyAction.Space) }
         periodKey = key(periodLabel(),1.22f,size=20f,alt={ send(KeyAction.Literal(".")) }) { send(KeyAction.Type(".")) }
@@ -452,13 +520,54 @@ internal class KeyboardPanel(context: Context, private val send: (KeyAction) -> 
         )
         val h = (keyHeight*3 + if (numbers) digitHeight else 0) / 4
         rows.forEach { row ->
-            line(h) { row.forEach { e -> key(e,size=22f) { send(KeyAction.Literal(e)) } } }
+            line(h) { row.forEach { e -> key(e,tone=KeyTone.EMOJI,size=23f) { send(KeyAction.Literal(e)) } } }
         }
         line {
             key("ABC",1.6f,KeyTone.UTILITY,16f) { selectPage(Page.ABC) }
-            key("空白",3f,size=16f) { send(KeyAction.Space) }
+            key("空白",3f,tone=KeyTone.SPACE,size=16f) { send(KeyAction.Space) }
             erase(1.2f)
             ok(1.5f)
+        }
+    }
+
+    /** Only local layout controls here. No clipboard or network-backed actions. */
+    private fun tools() {
+        val prefs = context.prefs()
+        val height = (keyHeight*4 + if (numbers) digitHeight else 0)/2
+        fun LinearLayout.tile(glyph: Symbol, title: String, flag: String? = null, default: Boolean = true,
+                              run: () -> Unit = {}) {
+            val enabled = if (flag!=null) prefs.getBoolean(flag,default) else null
+            val foreground = if (enabled==true) p.onPrimary else p.text
+            add(context.column().apply {
+                gravity = Gravity.CENTER
+                background = context.touch(if (enabled==true) p.primary else p.key,20,0x40888888)
+                add(context.icon(glyph,foreground,23),36,32)
+                add(context.label(title,13,foreground,true).apply {
+                    gravity = Gravity.CENTER
+                    isSingleLine = true
+                    setAutoSizeTextTypeUniformWithConfiguration(10,14,1,android.util.TypedValue.COMPLEX_UNIT_SP)
+                },FILL,23,top=1,left=3,right=3)
+                contentDescription = if (enabled==null) title else title + if (enabled) "、オン" else "、オフ"
+                isSelected = enabled == true
+                tappable {
+                    if (flag == null) run() else {
+                        prefs.edit().putBoolean(flag,enabled!=true).apply()
+                        refreshStyle()
+                        drawKeys()
+                        sendAccessibilityEvent(android.view.accessibility.AccessibilityEvent.TYPE_WINDOW_CONTENT_CHANGED)
+                    }
+                }
+            },0,FILL,1f,left=3,top=3,right=3,bottom=3)
+        }
+        line(height) {
+            tile(Symbol.NUMBER,"数字の行","digits",false)
+            tile(Symbol.KEYS,"キーの背景","keyFaces")
+            tile(Symbol.VIBRATION,"キーの振動","haptic")
+        }
+        line(height) {
+            tile(Symbol.BOOK,"ユーザー辞書") { send(KeyAction.Dictionary) }
+            tile(Symbol.GLOBE,"キーボード選択") { send(KeyAction.Switch) }
+            tile(Symbol.SETTINGS,"入力設定") { send(KeyAction.Options) }
         }
     }
 
@@ -483,6 +592,14 @@ internal class KeyboardPanel(context: Context, private val send: (KeyAction) -> 
         }
         val scroll = ScrollView(context)
         val list = context.column()
+        expandedList = list
+        fillExpandedList(list)
+        scroll.addView(list)
+        keys.add(scroll, FILL, keyHeight*2 + if (numbers) digitHeight else 0)
+    }
+
+    private fun fillExpandedList(list: LinearLayout) {
+        list.removeAllViews()
         val cols = if (dense) 2 else 3
         val words = candidates
         if (words.isEmpty()) {
@@ -494,12 +611,10 @@ internal class KeyboardPanel(context: Context, private val send: (KeyAction) -> 
                     add(choiceButton(row*cols+col,item).apply {
                         ellipsize = TextUtils.TruncateAt.END
                         pad(6,0)
-                    },0,46,1f)
+                    },0,44,1f,left=2,right=2,bottom=4)
                 }
                 repeat(cols - rowItems.size) { add(Space(context),0,1,1f) }
             })
         }
-        scroll.addView(list)
-        keys.add(scroll, FILL, keyHeight*2 + if (numbers) digitHeight else 0)
     }
 }

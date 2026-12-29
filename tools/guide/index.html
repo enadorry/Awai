@@ -6,13 +6,13 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
 <title>あわい｜キーボードを使い始める</title>
 <style>
-:root{--ink:#143431;--teal:#096854;--soft:#506a64;--line:#d9e4de;--page:#f6f6f1;--paper:white;--mint:#dcf0e7;--warm:#ffac70;--mono:ui-monospace,"SFMono-Regular",Consolas,monospace}
+:root{--ink:#141416;--primary:#161618;--soft:#58585d;--line:#dfdfdd;--page:#f0f0ee;--paper:white;--tint:#141416;--highlight:#d2231f;--mono:ui-monospace,"SFMono-Regular",Consolas,monospace}
 *{box-sizing:border-box}
 body{margin:0;font:16px/1.8 system-ui,"Hiragino Sans","Noto Sans JP","Yu Gothic UI",Meiryo,sans-serif;color:var(--ink);background:var(--page);letter-spacing:.015em}
 h1,h2,h3,p,figure,ul,ol{margin:0}
 h1,h2,h3{line-height:1.45;letter-spacing:.008em;font-weight:680}
-a{color:var(--teal);text-underline-offset:4px}
-a:focus-visible,summary:focus-visible{outline:3px solid #aa4b16;outline-offset:5px}
+a{color:var(--primary);text-underline-offset:4px}
+a:focus-visible,summary:focus-visible{outline:3px solid #b3221d;outline-offset:5px}
 a:hover{text-decoration-thickness:2px}
 .wrap{width:min(1040px,calc(100% - 56px));margin:auto}
 header{border-bottom:1px solid var(--line)}
@@ -22,8 +22,8 @@ header .wrap{justify-content:space-between;padding:17px 0;gap:16px;flex-wrap:wra
 .brand svg{width:42px;height:42px}.brand small{font-size:13px;color:var(--soft);margin-left:3px;font-weight:500}
 nav{font-size:14px;gap:27px}
 nav a{font-weight:550}
-.eyebrow{font-size:14px;font-weight:600;color:var(--teal);gap:9px}
-.eyebrow:before{content:"";height:10px;width:10px;background:var(--warm);border-radius:50%}
+.eyebrow{font-size:14px;font-weight:600;color:var(--primary);gap:9px}
+.eyebrow:before{content:"";height:10px;width:10px;background:var(--highlight);border-radius:50%}
 .intro{padding:48px 0 36px}.intro p{font-size:17px;max-width:42em;color:var(--soft)}
 h1 span{display:inline-block}ol code{white-space:nowrap}h1{font-size:clamp(28px,4vw,42px);margin:8px 0 12px}
 h2{font-size:clamp(21px,2.55vw,26px);margin:0 0 15px}
@@ -33,41 +33,41 @@ section{scroll-margin:24px;margin-bottom:32px}
 img{display:block;width:100%;height:auto;outline:1px solid var(--line);border-radius:16px}
 .twoShots{display:grid;grid-template-columns:1fr 1fr;gap:10px 4px;align-items:center;width:100%}
 .twoShots input{position:absolute;opacity:0;width:1px;height:1px}
-.twoShots label{cursor:pointer;text-align:center;font-size:13px;color:var(--teal);border-radius:12px;background:var(--page);padding:5px 0;font-weight:600}
-.twoShots input:checked+label{color:#fff;background:var(--teal)}
-.twoShots input:focus-visible+label{outline:3px solid #aa4b16;outline-offset:3px}
+.twoShots label{cursor:pointer;text-align:center;font-size:13px;color:var(--primary);border-radius:24px;background:var(--page);padding:5px 0;font-weight:600}
+.twoShots input:checked+label{color:#fff;background:var(--primary)}
+.twoShots input:focus-visible+label{outline:3px solid #b3221d;outline-offset:3px}
 .twoShots img{grid-column:1/-1;display:none}
-#firstShot:checked~.firstPic,#secondShot:checked~.secondPic,#checkShot:checked~.checkPic,#diffShot:checked~.diffPic{display:block}
+#lightShot:checked~.lightPic,#darkShot:checked~.darkPic,#toolsShot:checked~.toolsPic,#optionsShot:checked~.optionsPic,#firstShot:checked~.firstPic,#secondShot:checked~.secondPic,#checkShot:checked~.checkPic,#diffShot:checked~.diffPic{display:block}
 figcaption{font-size:13px;text-align:center;color:var(--soft);margin:8px 0 0}
 ol{counter-reset:order;list-style:none;padding:0}
 li{position:relative}
 ol li{counter-increment:order;padding:0 0 22px 43px}
 ol li:last-child{padding-bottom:4px}
-ol li:before{content:counter(order);position:absolute;left:0;top:0;background:var(--teal);font-size:14px;color:#fff;font-weight:600;line-height:30px;width:30px;height:30px;text-align:center;border-radius:50%}
+ol li:before{content:counter(order);position:absolute;left:0;top:0;background:var(--primary);font-size:14px;color:#fff;font-weight:600;line-height:30px;width:30px;height:30px;text-align:center;border-radius:50%}
 code{font: .94em/1.65 var(--mono);overflow-wrap:anywhere}
-.key{border:1px solid var(--line);border-radius:7px;padding:1px 6px;white-space:nowrap;font-size:.92em;color:var(--teal);font-weight:600}
+.key{border:1px solid var(--line);border-radius:7px;padding:1px 6px;white-space:nowrap;font-size:.92em;color:var(--primary);font-weight:600}
 strong{font-weight:670}
 .note,.caption{font-size:14px;color:var(--soft)}
-.note{padding:14px 18px;background:#f2f6f4;border-radius:12px;margin:18px 0 0}
-.typed{background:var(--mint);padding:18px 22px;margin:17px 0;border-radius:16px}
-.typed code{display:block;font-size:clamp(14px,1.8vw,20px);color:var(--soft);letter-spacing:0}
-.typed strong{display:block;margin-top:5px;color:var(--teal);font-size:clamp(20px,2.8vw,28px)}
+.note{padding:14px 18px;background:#f3f3f2;border-radius:12px;margin:18px 0 0}
+.typed{background:var(--tint);padding:18px 22px;margin:17px 0;border-radius:16px}
+.typed code{display:block;font-size:clamp(14px,1.8vw,20px);color:#cacacf;letter-spacing:0}
+.typed strong{display:block;margin-top:5px;color:#fff;font-size:clamp(20px,2.8vw,28px)}
 dl{margin:15px 0 0}
 dt{font-weight:620}dd{color:var(--soft);margin:3px 0 16px}
 dd:last-child{margin-bottom:0}
 .pairs{display:grid;grid-template-columns:1fr 1fr;gap:10px;font-size:14px;margin-top:18px}
-.pairs div{border-left:3px solid var(--warm);padding-left:13px}
+.pairs div{border-left:3px solid var(--highlight);padding-left:13px}
 .pairs code{display:block;color:var(--soft);font-size:1em;letter-spacing:0}
 .pairs b{display:block;font-size:17px;font-weight:600}
 details{background:var(--paper);border:1px solid var(--line);border-radius:17px;margin-bottom:12px}
-summary{cursor:pointer;padding:17px 23px;font-weight:640;color:var(--teal)}
+summary{cursor:pointer;padding:17px 23px;font-weight:640;color:var(--primary)}
 details p{padding:0 23px 17px}
 footer{margin-top:26px;padding:24px 0 36px;font-size:13px;border-top:1px solid var(--line);color:var(--soft)}
 footer code{display:block;word-break:break-all;letter-spacing:0}
 footer p{margin:9px 0}
 @media(max-width:700px){
  .wrap{width:calc(100% - 30px)}.brand{font-size:20px}.brand svg{width:38px;height:38px}header .wrap{padding:11px 0;gap:8px}
- nav{width:100%;justify-content:space-between;gap:10px;font-size:13px}.intro{padding:27px 0 21px}.intro p{font-size:15px}
+ nav{width:100%;flex-wrap:wrap;justify-content:space-between;gap:6px;font-size:13px}.intro{padding:27px 0 21px}.intro p{font-size:15px}
  .panel{display:flex;flex-direction:column;gap:22px;padding:23px 18px 18px;border-radius:19px}.panel>div{width:100%}figure{width:min(83%,280px)}
  body{font-size:15px}.pairs{gap:8px;font-size:13px}.pairs div{padding-left:8px}.pairs b{font-size:15px}
  h3{font-size:16px}ol li{padding:0 0 19px 36px}ol li:before{height:26px;width:26px;font-size:13px;line-height:26px}
@@ -83,7 +83,7 @@ footer p{margin:9px 0}
 <body>
 <header><div class="wrap">
 <div class="brand">{{mark}}あわい <small>Android 版 {{version}}</small></div>
-<nav aria-label="使い方の目次"><a href="#install">導入</a><a href="#type">入力例</a><a href="#correct">変換を直す</a><a href="#check">検証</a><a href="#help">困ったら</a></nav></div></header>
+<nav aria-label="使い方の目次"><a href="#install">導入</a><a href="#type">入力例</a><a href="#style">配色とキー</a><a href="#correct">変換</a><a href="#check">検証</a><a href="#help">困ったら</a></nav></div></header>
 <main class="wrap">
 <div class="intro"><div class="eyebrow">あわいの使い方</div>
 <h1>日本語も英語も、<span>そのまま打つ</span></h1>
@@ -92,7 +92,7 @@ footer p{margin:9px 0}
 <section class="panel" id="install">
 <div><h2>最初にキーボードを設定する</h2>
 <ol>
-<li><h3>APKをインストール</h3>Android 8.0以降の64ビット端末に <code>Awai-{{version}}.apk</code> を保存し、ファイルを開きます。配布元と末尾のハッシュ値を確認してください。必要に応じて、開いたアプリに「不明なアプリのインストール」を許可し、完了後に許可を戻します。</li>
+<li><h3>APKをインストール</h3>Android 8.0以降の64ビット端末に <code>Awai-{{version}}.apk</code> を保存し、ファイルを開きます。配布元と末尾のハッシュ値を確認してください。0.1.0をお使いの場合は、辞書を残すために上書きで更新します。必要に応じて、開いたアプリに「不明なアプリのインストール」を許可し、完了後に許可を戻します。</li>
 <li><h3>あわいを有効にする</h3>アプリを開き、<strong>キーボード設定を開く</strong> を押します。Androidの一覧から <strong>あわい キーボード</strong> をオンにします。</li>
 <li><h3>入力方法に選ぶ</h3>アプリに戻って <strong>キーボードを選ぶ</strong> を押し、あわいを選びます。「試し書き」が表示されたら準備完了です。</li>
 </ol>
@@ -107,7 +107,7 @@ footer p{margin:9px 0}
 </section>
 <section class="panel" id="type">
 <div><h2>「試し書き」で入力してみる</h2>
-<p>入力欄を押すとキーボードが開きます。左上の表示が「日英自動」になったら、空白を入れずに次のキーを順に打ってください。</p>
+<p>入力欄を押すとキーボードが開きます。上部の表示が「日英自動」になったら、空白を入れずに次のキーを順に打ってください。</p>
 <div class="typed"><code>ashitanomeetingwotsuika</code><strong>明日のmeetingを追加</strong></div>
 <p>下線のある文字は、続きや変換の結果によって変わります。<span class="key">確定</span> を押すと下線が消えます。確定後に同じキーをもう一度押すと、入力先によってはメッセージを送信します。</p>
 <dl><dt>空白の次も続けて打つ</dt>
@@ -115,7 +115,31 @@ footer p{margin:9px 0}
 <div class="pairs"><div><code>take a break</code><b>take a break</b></div><div><code>take wo</code><b>竹を</b></div></div>
 <p class="note">「は」は <code>ha</code>、「を」は <code>wo</code> と入力します。「ん」と次の母音を区切るときは <code>tan'i</code> のようにアポストロフィを使えます。</p>
 </div>
-<figure><img width="720" height="1560" alt="明日のmeetingを追加と入力中のキーボード。下段に変換と確定のキー" src="{{keyboard}}"><figcaption>英単語を含む日本語を入力中</figcaption></figure>
+<figure><div class="twoShots" role="group" aria-label="キーボードの配色を選ぶ">
+<input type="radio" name="theme" id="lightShot" checked><label for="lightShot">ライト</label>
+<input type="radio" name="theme" id="darkShot"><label for="darkShot">ダーク</label>
+<img class="lightPic" width="720" height="1560" alt="明日のmeetingを追加と入力中のキーボード" src="{{keyboard}}">
+<img class="darkPic" width="720" height="1560" alt="暗い配色で試し書きとキーボードを開いたところ" src="{{dark}}">
+</div><figcaption>ライトとダークの画面を比較できます</figcaption></figure>
+</section>
+<section class="panel" id="style">
+<div><h2>配色とキーを自分に合わせる</h2>
+<p>アプリ右上の月でダーク、太陽でライトに切り替えます。端末の設定に合わせたいときは、隣の調整アイコンで「入力設定」を開きます。</p>
+<dl>
+<dt>数字の行とキーの背景</dt>
+<dd>入力を確定し、キーボードの左上にある四つの四角を押します。「数字の行」「キーの背景」「キーの振動」をタップすると、その場で切り替わります。左上の矢印で文字キーに戻ります。</dd>
+<dt>数字を隠したまま打つ</dt>
+<dd>一番上の文字キーを長押しします。例えば <span class="key">q</span> は <code>1</code>、<span class="key">p</span> は <code>0</code> です。横向きのスマートフォンや高さが足りない画面では、数字の行を自動で隠します。</dd>
+<dt>キーの高さ</dt>
+<dd>入力設定で「低め」「標準」「高め」を選びます。上のプレビューで確かめてからキーボードを開き直します。</dd>
+</dl>
+</div>
+<figure><div class="twoShots" role="group" aria-label="キーボードの設定画面を選ぶ">
+<input type="radio" name="custom" id="toolsShot" checked><label for="toolsShot">ツール</label>
+<input type="radio" name="custom" id="optionsShot"><label for="optionsShot">入力設定</label>
+<img class="toolsPic" width="720" height="1560" alt="入力欄の下に開いたキーボードツール" src="{{tools}}">
+<img class="optionsPic" width="720" height="1560" alt="入力設定で変更後のキーの形を確認するプレビュー" src="{{options}}">
+</div><figcaption>ツールは入力先のアプリの中で開けます</figcaption></figure>
 </section>
 <section class="panel" id="correct">
 <div><h2>変換を直す</h2>
@@ -145,10 +169,10 @@ footer p{margin:9px 0}
 </div><figcaption>画面を選んで結果を比較できます</figcaption></figure>
 </section>
 <section id="help"><h2>困ったら</h2>
-<details><summary>英語を自動で変換してほしくないとき</summary><p>文字を確定してから左上の「日英自動」を押し、「英数」にします。もう一度押すと自動判定に戻ります。入力先を切り替えた場合も、自動判定に戻ります。</p></details>
-<details><summary>英語の表記や空白、キーの大きさを変えたいとき</summary><p>右上の設定アイコンから、ライブ変換、空白の後での再判定、アプリ名の表記、数字・英単語の前後の空白、配色、キーの高さ、数字の行、振動を調整できます。設定後にキーボードを開き直してください。</p></details>
+<details><summary>英語を自動で変換してほしくないとき</summary><p>文字を確定してから上部の「日英自動」を押し、「英数」にします。もう一度押すと自動判定に戻ります。入力先を切り替えた場合も、自動判定に戻ります。</p></details>
+<details><summary>英語の表記や空白、キーの大きさを変えたいとき</summary><p>右上の設定アイコンから、ライブ変換、空白の後での再判定、アプリ名の表記、数字・英単語の前後の空白、配色、キーの高さ、数字の行、キーの背景、振動を調整できます。設定後にキーボードを開き直してください。</p></details>
 <details><summary>日本語に変わらないとき</summary><p>初回の辞書準備が終わるまで待ちます。URLやメールアドレス、パスワード、数値、電話番号などの指定がある欄では文字を直接入力します。メモアプリか「試し書き」でも挙動を確認できます。</p><p>アプリの「変換チェック」は、専用プロセスで151件の例文を初期設定のまま再生します。端末の負荷などにより結果が異なることがあります。試し書きや登録語をこのテストに使うことはありません。</p></details>
-<details><summary>前のキーボードに戻すとき</summary><p>入力を確定します。キーボード上部の地球儀、空白の長押し、またはアプリの「ほかのキーボードを選ぶ」から切り替えられます。その後、Androidのキーボード設定であわいをオフにできます。アンインストールすると登録した辞書も消えます。</p></details>
+<details><summary>前のキーボードに戻すとき</summary><p>入力を確定します。キーボードツールの「キーボード選択」、空白の長押し、またはアプリの「ほかのキーボードを選ぶ」から切り替えられます。その後、Androidのキーボード設定であわいをオフにできます。アンインストールすると登録した辞書も消えます。</p></details>
 <details><summary>入力した内容の扱い</summary><p>あわいには通信権限がありません。振動用の権限のみを要求します。通常欄では入力中の文章や限られた周辺の文字を端末内で処理し、自動学習や入力内容のログ保存を行いません。登録した単語と設定は端末内に保存します。入力先アプリの保存・送信はそのアプリの設定によります。</p></details>
 </section>
 </main>

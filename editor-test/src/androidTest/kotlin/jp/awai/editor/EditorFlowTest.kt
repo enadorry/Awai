@@ -79,6 +79,30 @@ class EditorFlowTest {
         }
         return checkNotNull(pos)
     }
+    private fun awaitInitialLayout() {
+        // After a day/night change the IME can report its keys before Android
+        // has applied the navigation bar inset. Do not cache a moving window.
+        val anchors = listOf("q", "p", "a", "m", "送信")
+        var previous = emptyList<Rect?>()
+        var stableFrom = 0L
+        await("Automatic input layout never settled") {
+            val all = targets()
+            val bounds = anchors.map { all[it] }
+            val ready = bounds.none { it == null } && all.keys.any { it.startsWith("日英自動") }
+            val now = SystemClock.uptimeMillis()
+            if (!ready || bounds != previous) {
+                previous = if (ready) bounds else emptyList()
+                stableFrom = now
+                false
+            } else if (now - stableFrom < 400) {
+                false
+            } else {
+                positions.clear()
+                positions.putAll(all)
+                true
+            }
+        }
+    }
     private fun tap(name: String, cached: Boolean = true) {
         val rect = (if (cached) positions[name] else null) ?: locate(name)
         val now = SystemClock.uptimeMillis()
@@ -128,12 +152,7 @@ class EditorFlowTest {
         activity = inst.startActivitySync(Intent(app, EditorTestActivity::class.java)
             .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) as EditorTestActivity
         try {
-            SystemClock.sleep(800)
-            await("Automatic input never ready",50000) {
-                val all = targets()
-                if ("q" in all) positions.putAll(all)
-                all.keys.any { it.startsWith("日英自動") }
-            }
+            awaitInitialLayout()
             type("kyouhagoogledekensaku")
             expect("live","今日はGoogleで検索",false)
             tap("確定",false)

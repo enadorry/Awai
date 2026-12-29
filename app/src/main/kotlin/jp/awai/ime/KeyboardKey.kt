@@ -11,7 +11,7 @@ import android.widget.Button
 import kotlin.math.abs
 import kotlin.math.min
 
-internal enum class KeyTone { LETTER, UTILITY, ACCENT, ACTIVE, DIGIT }
+internal enum class KeyTone { LETTER, UTILITY, ACCENT, ACTIVE, DIGIT, SPACE, EMOJI }
 
 /**
  * Full rectangular hit target, inset face. Keeping each target a real View also
@@ -22,6 +22,7 @@ internal class KeyboardKey(
     context: Context,
     private val palette: Palette,
     private val haptic: Boolean,
+    private val keyFaces: Boolean,
     private var tone: KeyTone,
     private val size: Float,
     private val hint: String = "",
@@ -33,14 +34,18 @@ internal class KeyboardKey(
     private val paint = TextPaint(Paint.ANTI_ALIAS_FLAG).apply {
         textLocale = java.util.Locale.JAPANESE
         textAlign = Paint.Align.CENTER
-        typeface = if (tone == KeyTone.LETTER) Typeface.DEFAULT else Typeface.create("sans-serif-medium", Typeface.NORMAL)
+        typeface = if (tone == KeyTone.LETTER || tone == KeyTone.DIGIT) Typeface.DEFAULT else Typeface.create("sans-serif-medium", Typeface.NORMAL)
     }
     private val box = RectF()
-    private val xGap = context.dp(2).toFloat()
+    private val xGap = context.dp(2.1f).toFloat()
     private val yGap = context.dp(3).toFloat()
-    private val radius = context.dp(8).toFloat()
-    private val shadow = context.dp(1).toFloat()
-    private val foreground get() = if (tone == KeyTone.ACCENT || tone == KeyTone.ACTIVE) palette.onPrimary else palette.text
+    private val radius = context.dp(10).toFloat()
+    private val foreground get() = when (tone) {
+        KeyTone.ACCENT -> palette.onAccent
+        KeyTone.ACTIVE -> palette.onPrimary
+        KeyTone.DIGIT, KeyTone.SPACE -> palette.text
+        else -> palette.text
+    }
     private var glyph: Glyph? = null
     private var label = ""
     private var finger = -1
@@ -86,24 +91,31 @@ internal class KeyboardKey(
     override fun onDraw(canvas: Canvas) {
         val face = when {
             isPressed -> palette.pressed
-            tone == KeyTone.ACTIVE || tone == KeyTone.ACCENT -> palette.primary
-            tone == KeyTone.LETTER -> palette.key
+            tone == KeyTone.ACCENT -> palette.accent
+            tone == KeyTone.ACTIVE -> palette.primary
+            tone == KeyTone.EMOJI -> Color.TRANSPARENT
+            tone == KeyTone.SPACE -> if (keyFaces) palette.key else palette.utility
+            tone == KeyTone.UTILITY -> palette.utility
+            !keyFaces -> Color.TRANSPARENT
             tone == KeyTone.DIGIT -> palette.subtle
-            else -> palette.utility
+            else -> palette.key
         }
-        val center = height * .5f - if (isPressed) 0f else shadow / 2f
+        val center = height * .5f
         val cx = width * .5f
         box.set(xGap, yGap, width-xGap, height-yGap)
-        paint.color = palette.keyShadow
-        canvas.drawRoundRect(box,radius,radius,paint)
-        if (isPressed) box.top += shadow else box.bottom -= shadow
+        if (isPressed) box.inset(xGap*.45f,yGap*.37f)
+        val curve = when (tone) {
+            KeyTone.LETTER, KeyTone.DIGIT, KeyTone.EMOJI -> radius
+            KeyTone.SPACE -> radius*1.18f
+            else -> min(box.height(),box.width())*.49f
+        }
         paint.color = face
-        canvas.drawRoundRect(box,radius,radius,paint)
-        if (isFocused && isInTouchMode.not()) {
-            paint.color = palette.primary
+        canvas.drawRoundRect(box,curve,curve,paint)
+        if (isFocused && !isInTouchMode) {
+            paint.color = palette.text
             paint.style = Paint.Style.STROKE
             paint.strokeWidth = context.dp(2).toFloat()
-            canvas.drawRoundRect(box,radius,radius,paint)
+            canvas.drawRoundRect(box,curve,curve,paint)
             paint.style = Paint.Style.FILL
         }
         val icon = glyph
@@ -120,12 +132,12 @@ internal class KeyboardKey(
                 paint.textSize = min(paint.textSize, (paint.textSize * (box.width() - 2*xGap) / need).coerceAtLeast(context.dp(10).toFloat()))
             }
             val text = TextUtils.ellipsize(label, paint, box.width().coerceAtLeast(1f), TextUtils.TruncateAt.END)
-            val y = center - (paint.ascent()+paint.descent())/2 + if (hint.isNotEmpty()) context.dp(2) else 0
+            val y = center - (paint.ascent()+paint.descent())/2 + if (hint.isNotEmpty() && box.height()>=context.dp(34)) context.dp(2.6f) else 0
             canvas.drawText(text,0,text.length,cx,y,paint)
             if (hint.isNotEmpty() && box.height() >= context.dp(34)) {
-                paint.textSize = context.dp(10).toFloat()
+                paint.textSize = context.dp(10.5f).toFloat()
                 paint.color = palette.sub
-                canvas.drawText(hint, box.right-context.dp(6), box.top+context.dp(11), paint)
+                canvas.drawText(hint, box.right-context.dp(7.4f), box.top+context.dp(11.5f), paint)
             }
         }
     }

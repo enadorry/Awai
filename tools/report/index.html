@@ -6,14 +6,14 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'; connect-src 'none'">
 <title>あわい｜日英自動入力の検証結果</title>
 <style>
-:root{color-scheme:light;--ink:#132f2c;--soft:#4f6964;--teal:#075e50;--deep:#154d46;--paper:#fff;--bg:#f5f6f1;--rule:#dbe6e0;--tint:#e2f3ec;--sun:#ffae70;--warm:#fff0dd;--warn:#8c3b13;--type:ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",monospace}
+:root{color-scheme:light;--ink:#121213;--soft:#58585d;--primary:#171719;--deep:#141416;--paper:#fff;--bg:#f0f0ee;--rule:#dededc;--tint:#ececed;--signal:#ff483f;--highlight:#ffe8e6;--warn:#ad211a;--type:ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",monospace}
 *{box-sizing:border-box}
 body{color:var(--ink);background:var(--bg);margin:0;font:15px/1.65 -apple-system,BlinkMacSystemFont,"Hiragino Sans","Noto Sans JP","Yu Gothic UI",Meiryo,sans-serif;font-feature-settings:"palt";letter-spacing:.025em}
 button,input,select{font:inherit;color:inherit}button,select{cursor:pointer}
 button{border:1px solid transparent;background:transparent;font-weight:600;padding:.6rem .95rem;border-radius:12px;line-height:1.4}
-button:hover{background:var(--tint);color:var(--teal)}
-a{color:var(--teal);text-underline-offset:4px}
-button:focus-visible,summary:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid #cc682d;outline-offset:3px}
+button:hover{background:var(--tint);color:var(--primary)}
+a{color:var(--primary);text-underline-offset:4px}
+button:focus-visible,summary:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid #c72019;outline-offset:3px}
 h1,h2,h3,p{margin:0}h1,h2,h3{font-weight:700;letter-spacing:.01em;line-height:1.4}
 h1{font-size:clamp(25px,3.3vw,42px)}h2{font-size:clamp(20px,2.1vw,27px)}h3{font-size:17px}
 p+p{margin-top:.65rem}
@@ -30,23 +30,23 @@ nav{display:flex;gap:1.3rem;font-weight:600;font-size:14px}
 nav a{text-decoration:none;padding:5px 0}
 nav a:hover{text-decoration:underline}
 main{padding:32px 0 0}
-.eyebrow{font-size:13px;display:flex;align-items:center;gap:.54rem;font-weight:650;letter-spacing:.075em;color:var(--teal)}
-.eyebrow:before{content:"";display:inline-block;width:9px;height:9px;background:var(--sun);border-radius:100%}
+.eyebrow{font-size:13px;display:flex;align-items:center;gap:.54rem;font-weight:650;letter-spacing:.075em;color:var(--primary)}
+.eyebrow:before{content:"";display:inline-block;width:9px;height:9px;background:var(--signal);border-radius:100%}
 .intro{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:32px;align-items:stretch}
 .copy{padding:17px 0}.copy h1{margin:.5rem 0 1rem}
-.headScore{display:flex;align-items:baseline;gap:.45rem;color:var(--teal);line-height:1.05;font-variant-numeric:tabular-nums}
+.headScore{display:flex;align-items:baseline;gap:.45rem;color:var(--primary);line-height:1.05;font-variant-numeric:tabular-nums}
 .headScore b{font-size:clamp(55px,6.1vw,85px);letter-spacing:-.055em}
 .headScore span{font-size:26px}
 .headScore em{font-style:normal;font-size:14px;font-weight:600;margin-left:.8rem;background:var(--tint);padding:.44rem .8rem;border-radius:99px;align-self:center}
 .copy .quiet{margin-top:1rem;line-height:1.8;font-size:14px}
-.demo{background:var(--deep);padding:25px 27px;border-radius:24px;display:flex;flex-direction:column;justify-content:space-between;color:#fbfcf6;gap:15px}
-.demo .eyebrow{color:#d2ede5}.demo .between{gap:.6rem}.demo select{border:1px solid #ffffff55;border-radius:9px;background:#ffffff10;font-size:13px;padding:.5rem .65rem;max-width:60%}.demo option{background:white;color:var(--ink)}
-.demo .code{color:#fff1d5;font-size:clamp(15px,1.5vw,19px);line-height:1.45;min-height:1.45em;white-space:pre-wrap}
-.demo .rest{color:#a5beba}
+.demo{background:var(--deep);padding:25px 27px;border-radius:24px;display:flex;flex-direction:column;justify-content:space-between;color:#fbfbfa;gap:15px}
+.demo .eyebrow{color:#f2f2f2}.demo .eyebrow:before{content:"";display:inline-block;background:var(--signal);margin-right:8px;width:9px;height:9px;border-radius:50%}.demo .between{gap:.6rem}.demo select{border:1px solid #ffffff55;border-radius:9px;background:#ffffff10;font-size:13px;padding:.5rem .65rem;max-width:60%}.demo option{background:white;color:var(--ink)}
+.demo .code{color:#ffffff;font-size:clamp(15px,1.5vw,19px);line-height:1.45;min-height:1.45em;white-space:pre-wrap}
+.demo .rest{color:#aaaab0}
 #render{font-size:clamp(22px,2.4vw,30px);font-weight:600;overflow-wrap:anywhere;white-space:pre-wrap;line-height:1.55;margin:4px 0;min-height:1.55em}
 .range{display:flex;gap:14px;align-items:center}
-#scrub{width:100%;accent-color:var(--sun);cursor:ew-resize}
-.demo .small{color:#cde4dc}.demo button{padding:.15rem .68rem;font-size:22px;color:white;border-color:#ffffff4a}
+#scrub{width:100%;accent-color:var(--signal);cursor:ew-resize}
+.demo .small{color:#dddddf}.demo button{padding:.15rem .68rem;font-size:22px;color:white;border-color:#ffffff4a}
 .demo button:hover{background:#ffffff18}.demo button:disabled{opacity:.38;cursor:default}
 .stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px;margin:25px 0 0}
 .box,.stat{background:var(--paper);border:1px solid var(--rule);border-radius:18px;min-width:0}
@@ -57,35 +57,35 @@ main{padding:32px 0 0}
 section{scroll-margin:18px;margin:44px 0}
 .sectionhead{display:flex;justify-content:space-between;gap:10px;align-items:baseline;flex-wrap:wrap;margin-bottom:14px}
 .sectionhead p{font-size:13px;color:var(--soft)}
-.tabs{display:flex;gap:3px;font-size:14px;align-items:stretch;background:#e6ebe7;padding:4px;border-radius:15px}
+.tabs{display:flex;gap:3px;font-size:14px;align-items:stretch;background:#e8e8ea;padding:4px;border-radius:15px}
 .tabs button{flex:1}
-.tabs button[aria-pressed="true"]{background:white;color:var(--teal);box-shadow:0 1px 4px #122f2d14}
+.tabs button[aria-pressed="true"]{background:white;color:var(--primary);box-shadow:0 1px 4px #12121414}
 .tabs button span{font-size:12px;margin-left:.3rem;font-weight:500}
 .detailsHint{color:var(--soft);padding:.8rem .1rem;font-size:14px}
 .controls{padding:18px;display:flex;gap:1rem;align-items:center;justify-content:space-between;flex-wrap:wrap}
 .opts{gap:.65rem;flex:1}
-.opts input[type="search"],.opts select{background:#f9faf8;border:1px solid #ccdcd4;border-radius:10px;min-width:0;padding:.63rem .78rem;font-size:14px;max-width:100%}
+.opts input[type="search"],.opts select{background:#f9f9f8;border:1px solid #d4d4d5;border-radius:10px;min-width:0;padding:.63rem .78rem;font-size:14px;max-width:100%}
 .opts input[type="search"]{width:min(300px,100%)}
-input[type="checkbox"]{width:17px;height:17px;accent-color:var(--teal)}
+input[type="checkbox"]{width:17px;height:17px;accent-color:var(--primary)}
 .options{font-size:14px;display:flex;gap:6px;align-items:center;cursor:pointer}
 #matchCount{font-size:14px;color:var(--soft);font-variant-numeric:tabular-nums}
 table{border-collapse:collapse;width:100%;font-size:14px;text-align:start;table-layout:fixed}
 td,th{padding:12px 14px;border-top:1px solid var(--rule);vertical-align:middle;text-align:left;overflow-wrap:anywhere}
-th{font-size:12px;color:var(--soft);font-weight:700;background:#f4f8f5}
+th{font-size:12px;color:var(--soft);font-weight:700;background:#f6f6f5}
 tbody tr:first-child>td{border-top:0}
 th:first-child,td:first-child{padding-left:19px}
 .identifier{font-family:var(--type);font-size:12px;color:var(--soft)}
 .list td>small{display:block;font-size:11px;margin-top:4px}
 .className{color:var(--soft);font-size:11px;line-height:1.45}
-.list td .open{padding:3px 0;text-align:left;color:var(--teal);font-size:14px;font-weight:600;white-space:pre-wrap}
-.list tr:hover{background:#f8fbf8}.list tr{cursor:pointer}
-.badge{display:inline-block;padding:4px 9px;font-size:12px;color:var(--teal);background:var(--tint);border-radius:8px;font-weight:650}
-.badge.diff{color:var(--warn);background:var(--warm)}
-.actual{font-weight:600;color:var(--teal)}.actual.diff,dd.diff{color:var(--warn)}
+.list td .open{padding:3px 0;text-align:left;color:var(--primary);font-size:14px;font-weight:600;white-space:pre-wrap}
+.list tr:hover{background:#f8f8f8}.list tr{cursor:pointer}
+.badge{display:inline-block;padding:4px 9px;font-size:12px;color:var(--primary);background:var(--tint);border-radius:8px;font-weight:650}
+.badge.diff{color:var(--warn);background:var(--highlight)}
+.actual{font-weight:600;color:var(--primary)}.actual.diff,dd.diff{color:var(--warn)}
 .list .order{width:11%}.list .typed{width:23%}.list .status{width:11%}
 .list .answer,.list .expect,.list .prior{width:18%}
 .pager{border-top:1px solid var(--rule);padding:14px 16px;font-size:13px;display:flex;gap:1rem;align-items:center;justify-content:center}
-.pager button{background:#f4f7f4;border-color:var(--rule);color:var(--teal)}
+.pager button{background:#f5f5f4;border-color:var(--rule);color:var(--primary)}
 .pager button:disabled{opacity:.47;cursor:default}
 #noRows{padding:30px 10px;text-align:center}
 [data-off="true"],[hidden]{display:none!important}
@@ -94,28 +94,28 @@ th:first-child,td:first-child{padding-left:19px}
 .charts{display:grid;gap:17px;margin:1.1rem 0 .75rem}
 .graph .statline{font-size:14px;font-weight:500;gap:.4rem}
 .graph .statline b{font-variant-numeric:tabular-nums;white-space:nowrap;font-weight:600}
-.track{margin-top:7px;height:9px;border-radius:7px;background:#edf0ed;overflow:hidden}
-.fill{display:block;border-radius:7px;height:100%;background:#5b9888}
-.graph:last-child .fill{background:var(--teal)}
+.track{margin-top:7px;height:9px;border-radius:7px;background:#eaeaea;overflow:hidden}
+.fill{display:block;border-radius:7px;height:100%;background:#77777e}
+.graph:last-child .fill{background:var(--primary)}
 #byClass .graph{cursor:pointer}
-#byClass .statline:hover{color:var(--teal);text-decoration:underline}
-#byClass .fill{background:#277e6f}
+#byClass .statline:hover{color:var(--primary);text-decoration:underline}
+#byClass .fill{background:#d2231f}
 #byClass{gap:11px}
 .notice{border-radius:12px;padding:16px 18px;margin-top:16px;font-size:14px;background:var(--tint);color:var(--deep)}
-.warning{background:var(--warm);color:var(--warn)}
+.warning{background:var(--highlight);color:var(--warn)}
 details{margin:12px 0}
 #latinMetric{margin-bottom:16px}
 #unseen .graph{cursor:pointer}
-.graph[role=button]:focus-visible{outline:3px solid #cc682d;outline-offset:3px}
-#unseen .statline:hover{color:var(--teal);text-decoration:underline}
+.graph[role=button]:focus-visible{outline:3px solid #c72019;outline-offset:3px}
+#unseen .statline:hover{color:var(--primary);text-decoration:underline}
 .traceMenu{border-top:1px solid var(--rule);padding-top:12px;margin-top:18px;gap:8px}
-.traceMenu label{font-weight:650;font-size:15px}.traceMenu select{padding:.4em .8em;max-width:100%;border-radius:8px;border:1px solid var(--rule);background:white;color:var(--teal);font-size:14px}
+.traceMenu label{font-weight:650;font-size:15px}.traceMenu select{padding:.4em .8em;max-width:100%;border-radius:8px;border:1px solid var(--rule);background:white;color:var(--primary);font-size:14px}
 #trialInfo{font-size:13px;color:var(--soft);margin-top:7px;overflow-wrap:anywhere}
 #rerunChanges p{overflow-wrap:anywhere}
-#rerunChanges button{font-weight:600;padding:3px 6px;max-width:100%;color:var(--teal);background:var(--tint)}
+#rerunChanges button{font-weight:600;padding:3px 6px;max-width:100%;color:var(--primary);background:var(--tint)}
 #rowTitle{line-height:1.4}
 
-summary{cursor:pointer;padding:15px 18px;font-weight:600;color:var(--teal);font-size:15px}
+summary{cursor:pointer;padding:15px 18px;font-weight:600;color:var(--primary);font-size:15px}
 details[open]>summary{border-bottom:1px solid var(--rule)}
 details .inside{padding:16px 20px}
 .resultgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
@@ -125,8 +125,8 @@ dl{margin:0}dt{font-size:12px;color:var(--soft);margin-bottom:3px}dd{margin:0;fo
 #help p{font-size:14px;line-height:1.84}
 .foot{border-top:1px solid var(--rule);padding:1.3rem 0 2rem}
 .foot .code{display:block;font-size:12px}
-dialog{width:min(760px,94vw);max-height:89vh;border-radius:20px;border:0;padding:0;box-shadow:0 14px 75px #12322a38;background:white;color:var(--ink)}
-dialog::backdrop{background:#031d1bcc}
+dialog{width:min(760px,94vw);max-height:89vh;border-radius:20px;border:0;padding:0;box-shadow:0 14px 75px #12121438;background:white;color:var(--ink)}
+dialog::backdrop{background:#0c0c0dcc}
 .dialoghead{top:0;position:sticky;background:white;border-bottom:1px solid var(--rule);padding:15px 22px;flex-wrap:nowrap}
 #close{flex-shrink:0;font-size:13px;border-color:var(--rule)}
 #rowTitle{font-size:20px;overflow-wrap:anywhere;font-family:var(--type);margin-top:.2rem}
@@ -134,8 +134,8 @@ dialog .inside{padding-top:18px}
 dialog .scroll{max-height:33vh;overflow:auto;border:1px solid var(--rule);border-radius:11px}
 .steps th{border:none;position:sticky;top:0}.steps th:first-child{width:4.1rem}
 .steps td{font-size:13px;padding:8px 12px;white-space:pre-wrap}
-#cand{display:flex;gap:.4rem;flex-wrap:wrap}.chip{display:inline-block;font-size:14px;background:#f3f6f3;border-radius:8px;padding:4px 9px}
-#cand .chip small{font-variant-numeric:tabular-nums;color:#65817b;margin-right:6px}
+#cand{display:flex;gap:.4rem;flex-wrap:wrap}.chip{display:inline-block;font-size:14px;background:#f4f4f4;border-radius:8px;padding:4px 9px}
+#cand .chip small{font-variant-numeric:tabular-nums;color:#62626a;margin-right:6px}
 dialog h3{margin:1.1rem 0 .55rem;font-size:15px}
 dialog details{border:1px solid var(--rule);border-radius:10px}
 dialog details .inside{font-size:14px;color:var(--soft)}
@@ -195,10 +195,7 @@ dialog details .inside{font-size:14px;color:var(--soft)}
 </head>
 <body>
 <header><div class="wrap">
-<div class="brand"><svg viewBox="0 0 108 108" aria-hidden="true"><rect width="108" height="108" rx="32" fill="#17584F"/>
-<path fill="#FCF8E8" d="M27,48 C27,38 33,33 43,33 L55,33 C65,33 70,38 70,48 C70,59 64,64 55,64 H45 L35,72 V63 C30,61 27,56 27,48 Z"/>
-<path fill="#FFAB6C" d="M48,59 C48,50 53,45 62,45 H68 C77,45 82,50 82,59 C82,66 78,70 74,72 V79 L65,73 H62 C53,73 48,68 48,59 Z"/>
-<path fill="#17584F" d="M48,59 C48,50 53,45 62,45 H68 L69.8,45.1 C70,46 70,47 70,48 C70,59 64,64 55,64 H48.8 C48.3,62.5 48,61 48,59 Z"/></svg>あわい<span>Android IME</span></div>
+<div class="brand"><svg viewBox="0 0 108 108" aria-hidden="true"><rect width="108" height="108" rx="31" fill="#141416"/><g transform="translate(54 54) scale(1.25) translate(-54 -54)"><path fill="#FFFFFF" d="M40.55,33a2.45,2.45 0,1 1,4.9 0a2.45,2.45 0,1 1,-4.9 0z M46.55,33a2.45,2.45 0,1 1,4.9 0a2.45,2.45 0,1 1,-4.9 0z M52.55,33a2.45,2.45 0,1 1,4.9 0a2.45,2.45 0,1 1,-4.9 0z M34.55,39a2.45,2.45 0,1 1,4.9 0a2.45,2.45 0,1 1,-4.9 0z M58.55,39a2.45,2.45 0,1 1,4.9 0a2.45,2.45 0,1 1,-4.9 0z M28.55,45a2.45,2.45 0,1 1,4.9 0a2.45,2.45 0,1 1,-4.9 0z M64.55,45a2.45,2.45 0,1 1,4.9 0a2.45,2.45 0,1 1,-4.9 0z M28.55,51a2.45,2.45 0,1 1,4.9 0a2.45,2.45 0,1 1,-4.9 0z M64.55,51a2.45,2.45 0,1 1,4.9 0a2.45,2.45 0,1 1,-4.9 0z M28.55,57a2.45,2.45 0,1 1,4.9 0a2.45,2.45 0,1 1,-4.9 0z M34.55,57a2.45,2.45 0,1 1,4.9 0a2.45,2.45 0,1 1,-4.9 0z M40.55,57a2.45,2.45 0,1 1,4.9 0a2.45,2.45 0,1 1,-4.9 0z M46.55,57a2.45,2.45 0,1 1,4.9 0a2.45,2.45 0,1 1,-4.9 0z M52.55,57a2.45,2.45 0,1 1,4.9 0a2.45,2.45 0,1 1,-4.9 0z M58.55,57a2.45,2.45 0,1 1,4.9 0a2.45,2.45 0,1 1,-4.9 0z M64.55,57a2.45,2.45 0,1 1,4.9 0a2.45,2.45 0,1 1,-4.9 0z M28.55,63a2.45,2.45 0,1 1,4.9 0a2.45,2.45 0,1 1,-4.9 0z M64.55,63a2.45,2.45 0,1 1,4.9 0a2.45,2.45 0,1 1,-4.9 0z M28.55,69a2.45,2.45 0,1 1,4.9 0a2.45,2.45 0,1 1,-4.9 0z M64.55,69a2.45,2.45 0,1 1,4.9 0a2.45,2.45 0,1 1,-4.9 0z M28.55,75a2.45,2.45 0,1 1,4.9 0a2.45,2.45 0,1 1,-4.9 0z M64.55,75a2.45,2.45 0,1 1,4.9 0a2.45,2.45 0,1 1,-4.9 0z"/><path fill="#FF392F" d="M73,72a5,5 0,1 1,10 0a5,5 0,1 1,-10 0z"/></g></svg>あわい<span>Android IME</span></div>
 <nav aria-label="検証の目次"><a href="#examples">例文を調べる</a><a href="#analysis">集計</a><a href="#operation">操作試験</a><a href="#help">測定方法</a></nav>
 <button id="print">概要を印刷</button></div></header>
 <main class="wrap">
@@ -252,8 +249,8 @@ dialog details .inside{font-size:14px;color:var(--soft)}
 <p id="holdoutScore"></p><div class="charts" id="unseen"></div>
 <p class="small">入力の重複を除き、各12件の目標表記を実行前に固定しました。分かち書きには、空白を通常の変換キーとして使う場合と衝突する例も含めました。分類を押すと失敗例を含めて読めます。</p></div>
 <div class="box inside"><h3>もう一度打ったときの違い</h3>
-<p id="replaySummary"></p><p id="replayLive"></p>
-<p class="small">Android 8で2回、Android 15で1回、同じ例文を再生しました。下の表の「差異」は最初の確定結果と異なる件数です。正解・不正解の判定と、結果の再現性を区別しています。</p></div></div>
+<p id="replaySummary"></p><p id="replayLive"></p><p id="v020" class="notice"></p>
+<p class="small">0.1.0のときにAndroid 8で2回、Android 15で1回、同じ例文を再生しました。0.2.0でAndroid 8の全例を再検証しました。下の表の「差異」は最初の確定結果と異なる件数です。正解・不正解の判定と、結果の再現性を区別しています。</p></div></div>
 <details class="box"><summary>公式プレビューのエンジンと同じ入力で比べる</summary>
 <div class="inside"><p id="refTag" class="small"></p><p>同じ固定例文をAndroid 8で再生しました。入力欄の再現方法とキー解放の通知が異なるため、公式アプリの使いやすさや精度全体を表す比較ではありません。基本は直接入力9件を除いた142件で比較します。</p></div>
 <table class="editor" aria-label="固定例文の組ごとの参考比較"><thead><tr><th>組</th><th>公式の変換部</th><th>あわい</th><th>判定方法</th></tr></thead><tbody id="previewGroups"></tbody></table>
@@ -264,6 +261,10 @@ dialog details .inside{font-size:14px;color:var(--soft)}
 <details class="box"><summary>各試行での判定と確定結果の差</summary>
 <table class="editor" aria-label="判定を満たした件数と確定文字列の相違"><thead><tr><th>組</th><th>8 初回</th><th>8 再試行</th><th>15 初回</th><th>8 差異</th><th>15 差異</th></tr></thead><tbody id="reruns"></tbody></table>
 <div class="inside" id="rerunChanges"></div></details>
+<details class="box"><summary>0.2.0の確定結果と打鍵中の表示を確認する</summary>
+<div class="inside"><p>表はAndroid 8で0.1.0の初回と0.2.0の最終測定を比較しています。「途中」は打鍵列のどこかで表示が異なった例の数です。候補が届く順序やタイミングで変動します。</p>
+<p id="firstRefresh"></p></div>
+<table class="editor"><thead><tr><th>組</th><th>目標と一致</th><th>確定の差</th><th>確定直前の差</th><th>途中の差</th></tr></thead><tbody id="updateRows"></tbody></table></details>
 <details class="box"><summary>空白の後で、日本語と英語が分かれるとき</summary>
 <div class="inside">
 <p>行頭の未確定語が英単語でもあるとき、空白の後の文字を調べます。英語が続けば元の英字と半角空白に戻します。日本語の助詞になる可能性がある間は判断を保留します。確定済みの文には触れません。</p>
@@ -275,6 +276,7 @@ dialog details .inside{font-size:14px;color:var(--soft)}
 <section id="operation">
 <div class="sectionhead"><h2>別アプリでの操作試験</h2><p>署名版のキーボードと、試験用アプリの入力欄を使用</p></div>
 <div class="split" id="devices"></div>
+<p id="keyLayout" class="notice"></p>
 <p class="small" id="landscape"></p>
 <div class="notice">送信操作はテスト欄のカウンターだけを更新します。パスワードや電話番号の欄も、用意したダミー文字列だけで動作を確認しています。</div>
 <details class="box"><summary>実際の入力結果を照合する</summary>
@@ -293,7 +295,7 @@ dialog details .inside{font-size:14px;color:var(--soft)}
 <details class="box"><summary>ユーザー辞書と設定の検証</summary><div class="inside" id="settings"></div></details>
 </section>
 <section id="help">
-<div class="sectionhead"><h2>測定方法と読み方</h2><p>2026年12月28日　固定例文による開発時の検証</p></div>
+<div class="sectionhead"><h2>測定方法と読み方</h2><p>2026年12月28〜29日　公開例と固定のテスト入力による検証</p></div>
 <div class="split">
 <div class="box inside">
 <h3>何を調べたか</h3>
@@ -408,10 +410,11 @@ function openRecord(r) {
   setText('rowTitle',r.keys);
   const area=$('values');area.replaceChildren();
   field(area,'期待する結果',r.expected);
-  field(area,'あわいの確定結果',r.actual,r.ok?'actual':'actual diff');
-  field(area,'確定直前の表示',r.live);
-  field(area,'Android 8 再試行',r.repeat,r.actual===r.repeat?'':'diff');
-  field(area,'Android 15 確定結果',r.secondary,r.actual===r.secondary?'':'diff');
+  field(area,'0.2.0　確定結果',r.refresh,r.ok?'actual':'actual diff');
+  field(area,'0.2.0　確定直前の表示',r.trials.refresh.live);
+  field(area,'0.1.0　Android 8 初回',r.actual,r.actual===r.refresh?'':'diff');
+  field(area,'0.1.0　Android 8 再試行',r.repeat,r.actual===r.repeat?'':'diff');
+  field(area,'0.1.0　Android 15',r.secondary,r.actual===r.secondary?'':'diff');
   for (const [key,title] of [['preview-26','公式プレビューのエンジン'],['initial-26','初期試作'],['casing-26','表記調整版']]) if(r[key]!=null)field(area,title,r[key]);
   $('remark').className='notice'+(r.ok?'':' warning');
   let note=explanations[r.id] || (r.ok?'期待した表記と一致しました。':'期待した表記と異なりました。');
@@ -419,12 +422,12 @@ function openRecord(r) {
   if(r.rule==='no_latin')note=r.ok?'半角英字は残りませんでした。漢字や助詞の表記は採点していません。':'半角英字が残りました。';
   if(r.correction)note+='　変換エンジンで確認した直し方は「'+r.correction+'」です。';
   setText('remark',note);
-  const labels={first:'Android 8　初回',repeat:'Android 8　再試行',secondary:'Android 15','preview-26':'公式プレビューのエンジン','initial-26':'初期試作','casing-26':'表記調整版'};
-  const trials={first:r,...r.trials};
+  const labels={first:'0.1.0　Android 8　初回',repeat:'0.1.0　Android 8　再試行',secondary:'0.1.0　Android 15',refresh:'0.2.0　Android 8　最終',refreshFirst:'0.2.0　Android 8　初回','preview-26':'公式プレビューのエンジン','initial-26':'初期試作','casing-26':'表記調整版'};
+  const trials={refresh:r.trials.refresh,first:r,...r.trials};
   $('trial').replaceChildren();
   for(const key of Object.keys(trials))$('trial').add(new Option(labels[key],key));
   $('trial').onchange=()=>showTrial(trials[$('trial').value]);
-  showTrial(r);
+  showTrial(trials.refresh);
   $('item').showModal();$('item').scrollTop=0
 }
 function showTrial(r){
@@ -468,7 +471,7 @@ function draw(){
   const group=$('category').value;
   const results=sets[set].filter(r=>(!group || r.group===group) &&
       (!$('different').checked || (r.route==='engine' && r.actual!==r['preview-26'])) &&
-      (!$('fail').checked||!r.ok) && (!input||[r.id,r.group,r.keys,r.expected,r.actual,r.live,r.repeat,r.secondary,r['preview-26']||'',r['casing-26']||'',...r.candidates].some(x=>x.toLowerCase().includes(input))));
+      (!$('fail').checked||!r.ok) && (!input||[r.id,r.group,r.keys,r.expected,r.actual,r.live,r.repeat,r.secondary,r.refresh,r['preview-26']||'',r['casing-26']||'',...r.candidates].some(x=>x.toLowerCase().includes(input))));
   const pages=Math.ceil(results.length/pageSize);
   page=Math.max(0,Math.min(page,pages-1));
   setText('page',pages?(page+1)+' / '+pages:'0 / 0');
@@ -521,7 +524,7 @@ const b=facts.baselines;
 for(const [stage,name] of [['preview-26','公式プレビュー'],['initial-26','初期試作'],['casing-26','表記調整版']]){
   const rec=b[stage].comparable;graph('byVersion',name,rec.passed,rec.count)
 }
-graph('byVersion','あわい '+facts.apk.version,main.enginePass,main.engineTotal);
+graph('byVersion','あわい '+facts.apk.version,facts.refresh.main.enginePass,facts.refresh.main.engineTotal);
 for(const [group,g] of Object.entries(main.groups))
   graph('byClass',group,g.passed,g.count,()=>{select('main',group);$('examples').scrollIntoView()});
 setText('latinMetric','日英混在の'+main.mixedTotal+'件のうち、英単語の並びが期待文と一致したのは'+main.latinPreserved+'件です。半角英字が連なる部分を取り出して、大小を区別せず順に比較しました。漢字の選び方や数字、区切り記号はこの指標では評価しません。');
@@ -531,6 +534,15 @@ for(const [group,g] of Object.entries(holdout.groups))
   graph('unseen',group.split('・').slice(1).join('・'),g.passed,g.count,()=>{select('holdout',group);$('examples').scrollIntoView()});
 function changed(which,field){return Object.values(facts[which]).reduce((sum,x)=>sum+x.changed[field].length,0)}
 const total=facts.fixedRows;
+setText('v020','0.2.0で再検証した'+total+'件のうち、'+(total-changed('refresh','actual'))+'件の確定文字列が0.1.0の初回と一致しました。');
+setText('firstRefresh','0.2.0の初回は、同じ基準との比較で確定結果の差が'+changed('refreshFirst','actual')+'件、確定直前の差が'+changed('refreshFirst','live')+'件でした。B30とB31の詳細で「打鍵を比較する」から初回と最終を切り替えられます。');
+setText('keyLayout','新しい配列はAndroid 8で'+facts.appearance['26']+'通り、Android 15で'+facts.appearance['35']+'通りを検査しました。画面の大きさ4種類で、ライトとダーク、数字の行、ツールの切り替え、パスワード欄の表示を確認しました。候補の更新中に「カタカナ」を押す試験も各条件で実施しました。');
+for (const [key,result] of Object.entries(facts.refresh)) {
+  const line=el('tr');
+  for (const x of [facts.sets[key].title,result.passed+'/'+result.count,result.changed.actual.length,result.changed.live.length,result.changed.steps.length])
+    line.append(el('td',String(x)));
+  append('updateRows',line);
+}
 setText('replaySummary',total+'件の確定結果のうち、Android 8の再試行では'+(total-changed('repeat','actual'))+'件、Android 15では'+(total-changed('secondary','actual'))+'件がAndroid 8の初回と一致しました。');
 setText('replayLive','同じAndroid 8で比べても、確定直前の表示は'+changed('repeat','live')+'件、途中の表示は'+changed('repeat','steps')+'件で異なりました。変換候補が非同期に届くためです。');
 setText('traceTally',total+'件の入力には重複があります。文字列単位で'+facts.uniqueInputs+'種類、入力欄との組み合わせで'+facts.uniqueInputFields+'種類です。Android 8の初回には合計'+facts.recordedSteps.toLocaleString('ja-JP')+'打鍵分の表示と候補を記録しました。別に、JVM単体試験'+facts.unitTests+'件も通過しました。');

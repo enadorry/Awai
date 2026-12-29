@@ -28,13 +28,13 @@ Gradle 8.14.3、Android Gradle Plugin 8.13.0、Kotlin 2.2.20、Protobuf 4.36.2�
 
 ```sh
 ./gradlew :app:assembleRelease :app:testDebugUnitTest :app:lintDebug
-python3 tools/inspect-apk.py ../Awai-0.1.0.apk
-python3 tools/verify-rebuild.py ../Awai-0.1.0.apk
+python3 tools/inspect-apk.py ../Awai-0.2.0.apk
+python3 tools/verify-rebuild.py ../Awai-0.2.0.apk
 ```
 
 `inspect-apk.py` は配布APKの署名・権限・メタデータ・辞書・ライブラリと16 KBの配置条件を検査します。`verify-rebuild.py` は配布APKのSHA-256を版の記録と照合し、未署名のビルドで生成した全ファイルを展開後のバイト列で比較します。署名ブロックやZIPの圧縮表現は比較対象に含めず、配布APKだけにある3つの署名ファイルを除いています。テストの名前・成否・Lint結果も照合します。
 
-0.1.0の展開直後の再ビルドでは57ファイルが一致し、単体テスト73件が成功しました。`bash tools/measure-core.sh` の後に `verify-rebuild.py` に `--core` を付けると開発用試験の6ファイルも比較できます。[照合記録](../verification/evidence/rebuild.json) に各ハッシュを収録しました。同梱済みライブラリを使うGradleビルドと、次節のライブラリ自体の再生成は別の手順です。
+0.2.0では、Gitの有無で変わるリビジョン情報の自動埋め込みをオフにしました。展開直後の再ビルドでは56ファイルが一致し、単体テスト73件が成功しました。`bash tools/measure-core.sh` の後に `verify-rebuild.py` に `--core` を付けると開発用試験の6ファイルも比較できます。[照合記録](../verification/evidence/rebuild.json) に各ハッシュを収録しました。同梱済みライブラリを使うGradleビルドと、次節のライブラリ自体の再生成は別の手順です。
 
 ### 自分の鍵で署名する
 
@@ -92,6 +92,7 @@ adb shell ime set jp.awai.ime/.AwaiService
 adb shell settings put secure show_ime_with_hard_keyboard 1
 bash tools/run-editor.sh
 bash tools/run-emulator-checks.sh
+AWAI_SKIP_INSTALL=1 bash tools/run-emulator-checks.sh appearance
 python3 tools/check-sample-storage.py
 AWAI_SKIP_INSTALL=1 AWAI_RESULT_DIR=build/results/second \
   bash tools/run-emulator-checks.sh samples controls spacing boundaries holdout
@@ -100,7 +101,7 @@ python3 tools/compare-run.py build/results/second
 
 配布済みAPKを使う場合は、`adb install` の引数をそのファイルに変更します。インストールやIME選択は試験用エミュレーター内で行います。上記スクリプトは `ro.kernel.qemu` が1の端末に限定しています。テスト専用アプリは署名済みリリースに含まれません。
 
-- `run-editor.sh` は選択中のあわいと別アプリのEditTextを使います。キーの表示位置を取得し、画面に押下・解放を送ります。未確定範囲、確定、候補、文字種、削除、アプリ側の消去、各入力欄、英数固定から復帰、空白後の判定などを照合します。送信のテストはアプリ内の整数を1増やすだけです。IMEのUIテストではデバッグ版も選べます。
+- `run-editor.sh` は選択中のあわいと別アプリのEditTextを使います。開始時は「日英自動」と送信キーを確認し、各行のキーの座標が400ミリ秒以上安定してから画面に押下・解放を送ります。配色切り替えや初回表示の途中に測った座標を使い続けるのを防ぎます。未確定範囲、確定、候補、文字種、削除、アプリ側の消去、各入力欄、英数固定から復帰、空白後の判定などを照合します。送信のテストはアプリ内の整数を1増やすだけです。IMEのUIテストではデバッグ版も選べます。
 - `run-emulator-checks.sh` はデバッグ用IMEのテストプロセスを毎回起動するため、デバッグ版をIMEに選んだ状態では実行しません。引数を省くと全8組を実行します。出力は既定で `build/results/$ANDROID_SERIAL` に作ります。`AWAI_SKIP_INSTALL=1` はテストAPKが同じ版で、すでにインストール済みの場合だけ指定します。
 - Kotlinの入力経路、非同期の確定、カーソル、英数配置、物理キーの割り当てなどはJUnitでも検査しています。実機での物理キーボード操作を網羅するものではありません。
 - ユーザー向けアプリの「変換チェック」でも基本151件を実行できます。試験用プロセスで初期設定と同梱例文だけを使います。端末の負荷や変換が届く順序で表示や結果が変化する場合があります。
@@ -110,8 +111,11 @@ python3 tools/compare-run.py build/results/second
 
 ### 配布版の試験記録について
 
+- 0.2.0のAndroid 8での測定は [初回](../verification/update-26-first/) と [最終](../verification/update-26/) の両方を保存しました。`compare-run.py` の比較対象は0.1.0のAndroid 8初回です。各例の `v020Actual26` と `v020Live26` は順に0.2.0最終の確定結果と確定直前の表示です。初回は `v020FirstActual26` と `v020FirstLive26` です。レポートの各例で「打鍵を比較する」から測定回を選べます。
+- `appearance` は試験専用の設定領域に限定し、キーボードのビューを320 × 568、384 × 800、740 × 360、820 × 1150 dpの各条件で生成します。ライトとダークでキー高さ、数字の行、ツールの切り替え、辞書と設定への操作、パスワード欄の表示を照合します。`formatRefresh` は「カタカナ」を押している間に候補を更新し、ボタンを離したときにタップが1回だけ届くかを確かめます。候補を開閉する矢印も更新前後で同じビューか確認します。記録は [Android 8](../verification/results/appearance-26.tsv) と [Android 15](../verification/results/appearance-35.tsv) で確認できます。
+
 - API 26では縦画面の試験に加え、エミュレーターを横向き（1240 × 640）にして同じ `run-editor.sh` を実行しました。[横画面の記録](../verification/results/editor-26-landscape.tsv) は未確定部分の開始位置を含めて縦画面の全28項目と一致しました。
-- API 26の初回とAPI 35の例文試験では、試験中に起動用シェルを更新したため、全5組の書き出し後にシェル末尾でエラーが出ました。各組のAndroidJUnitRunnerの成功、全行のキー列・期待表記・打鍵数と固定ファイルのハッシュは別途照合しています。更新後のシェルでもAPI 26で5組を再実行し、すべて同じ確定文字列になりました。
+- 0.1.0のAPI 26の初回とAPI 35の例文試験では、試験中に起動用シェルを更新したため、全5組の書き出し後にシェル末尾でエラーが出ました。各組のAndroidJUnitRunnerの成功、全行のキー列・期待表記・打鍵数と固定ファイルのハッシュは別途照合しています。更新後のシェルでもAPI 26で5組を再実行し、すべて同じ確定文字列になりました。
 - `comparison.tsv` の correction は不一致になった例を直せた手順です。同じ順序の打鍵で候補選択に失敗した操作を含まず、確定文字列が期待表記と一致した試行だけから作っています。目標表記と比較する自動判定には使いません。
 
 ### プレビューのエンジンとの比較

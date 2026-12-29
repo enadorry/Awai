@@ -1,6 +1,6 @@
 <resources>
     <style name="SystemTheme" parent="android:style/Theme.Material.NoActionBar" />
-    <color name="window_back">#121D1B</color>
-    <color name="accent">#88D8C9</color>
+    <color name="window_back">#080809</color>
+    <color name="accent">#FF7068</color>
     <bool name="light_bar">false</bool>
 </resources>

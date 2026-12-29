@@ -26,6 +26,7 @@ for suite in "$@"; do
     interactions|repairs) klass=InteractionTest; file="$suite.jsonl" ;;
     dictionary) klass=DictionaryTest; file=dictionary.tsv ;;
     settings) klass=SettingsTest; file=settings.tsv ;;
+    appearance) klass=AppearanceTest; file=appearance.tsv ;;
     *) echo "Unknown suite $suite" >&2; exit 2 ;;
   esac
   echo "Running $suite on $ANDROID_SERIAL"

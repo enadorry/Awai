@@ -1,0 +1,8 @@
+# Preserve the byte sequences recorded in the build and measurement manifests.
+* text=auto eol=lf
+gradlew.bat -text
+*.jar binary
+*.so binary
+*.data binary
+*.png binary
+*.webp binary

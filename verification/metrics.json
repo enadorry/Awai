@@ -1214,6 +1214,398 @@
       }
     }
   },
+  "refresh": {
+    "main": {
+      "count": 151,
+      "passed": 147,
+      "exact": 147,
+      "exactTotal": 151,
+      "caseless": 147,
+      "live": 147,
+      "engineTotal": 142,
+      "enginePass": 138,
+      "recordedSteps": 1723,
+      "latinPreserved": 48,
+      "mixedTotal": 48,
+      "changed": {
+        "actual": [],
+        "live": [],
+        "candidates": [],
+        "steps": [
+          "R01",
+          "R02",
+          "M04",
+          "M07",
+          "M11",
+          "M14",
+          "M15",
+          "M16",
+          "M17",
+          "M20",
+          "M26",
+          "M32",
+          "M36",
+          "M41",
+          "M42",
+          "M46",
+          "M48",
+          "J01",
+          "J02",
+          "J03",
+          "J04",
+          "J05",
+          "J06",
+          "J07",
+          "J09",
+          "J10",
+          "J12",
+          "J13",
+          "J14",
+          "J15",
+          "J18",
+          "J19",
+          "J20",
+          "J21",
+          "J22",
+          "J24",
+          "A09",
+          "A11",
+          "N01",
+          "N05",
+          "L12"
+        ]
+      }
+    },
+    "extra": {
+      "count": 36,
+      "passed": 36,
+      "exact": 36,
+      "exactTotal": 36,
+      "caseless": 36,
+      "live": 36,
+      "engineTotal": 36,
+      "enginePass": 36,
+      "recordedSteps": 451,
+      "latinPreserved": 12,
+      "mixedTotal": 12,
+      "changed": {
+        "actual": [],
+        "live": [],
+        "candidates": [],
+        "steps": [
+          "C25",
+          "C26",
+          "C27",
+          "C28",
+          "C29",
+          "C33",
+          "C34",
+          "C35",
+          "C36"
+        ]
+      }
+    },
+    "spaces": {
+      "count": 72,
+      "passed": 72,
+      "exact": 40,
+      "exactTotal": 40,
+      "caseless": 40,
+      "live": 72,
+      "engineTotal": 72,
+      "enginePass": 72,
+      "recordedSteps": 642,
+      "latinPreserved": 0,
+      "mixedTotal": 0,
+      "changed": {
+        "actual": [],
+        "live": [],
+        "candidates": [],
+        "steps": [
+          "S42",
+          "S44",
+          "S48",
+          "S56",
+          "S64",
+          "S71"
+        ]
+      }
+    },
+    "boundary": {
+      "count": 32,
+      "passed": 32,
+      "exact": 32,
+      "exactTotal": 32,
+      "caseless": 32,
+      "live": 32,
+      "engineTotal": 32,
+      "enginePass": 32,
+      "recordedSteps": 309,
+      "latinPreserved": 0,
+      "mixedTotal": 0,
+      "changed": {
+        "actual": [],
+        "live": [],
+        "candidates": [],
+        "steps": [
+          "B31",
+          "B32"
+        ]
+      }
+    },
+    "holdout": {
+      "count": 60,
+      "passed": 55,
+      "exact": 55,
+      "exactTotal": 60,
+      "caseless": 55,
+      "live": 55,
+      "engineTotal": 60,
+      "enginePass": 55,
+      "recordedSteps": 908,
+      "latinPreserved": 12,
+      "mixedTotal": 12,
+      "changed": {
+        "actual": [],
+        "live": [],
+        "candidates": [
+          "H07",
+          "H10"
+        ],
+        "steps": [
+          "H01",
+          "H03",
+          "H06",
+          "H07",
+          "H09",
+          "H10",
+          "H11",
+          "H12",
+          "H14",
+          "H15",
+          "H17",
+          "H18",
+          "H20",
+          "H21",
+          "H22",
+          "H24",
+          "H25",
+          "H26",
+          "H31",
+          "H37",
+          "H38",
+          "H40",
+          "H50",
+          "H51",
+          "H52",
+          "H53"
+        ]
+      }
+    }
+  },
+  "refreshFirst": {
+    "main": {
+      "count": 151,
+      "passed": 147,
+      "exact": 147,
+      "exactTotal": 151,
+      "caseless": 147,
+      "live": 147,
+      "engineTotal": 142,
+      "enginePass": 138,
+      "recordedSteps": 1723,
+      "latinPreserved": 48,
+      "mixedTotal": 48,
+      "changed": {
+        "actual": [],
+        "live": [],
+        "candidates": [],
+        "steps": [
+          "R02",
+          "M03",
+          "M05",
+          "M07",
+          "M08",
+          "M11",
+          "M13",
+          "M15",
+          "M17",
+          "M20",
+          "M21",
+          "M26",
+          "M27",
+          "M34",
+          "M35",
+          "M36",
+          "M38",
+          "M40",
+          "M41",
+          "J01",
+          "J02",
+          "J03",
+          "J04",
+          "J05",
+          "J06",
+          "J07",
+          "J08",
+          "J09",
+          "J12",
+          "J13",
+          "J14",
+          "J15",
+          "J18",
+          "J19",
+          "J20",
+          "J21",
+          "J24",
+          "A09",
+          "A11",
+          "A14",
+          "N02",
+          "N05",
+          "L12"
+        ]
+      }
+    },
+    "extra": {
+      "count": 36,
+      "passed": 36,
+      "exact": 36,
+      "exactTotal": 36,
+      "caseless": 36,
+      "live": 36,
+      "engineTotal": 36,
+      "enginePass": 36,
+      "recordedSteps": 451,
+      "latinPreserved": 12,
+      "mixedTotal": 12,
+      "changed": {
+        "actual": [],
+        "live": [],
+        "candidates": [],
+        "steps": [
+          "C22",
+          "C25",
+          "C27",
+          "C28",
+          "C29",
+          "C31",
+          "C33",
+          "C34",
+          "C36"
+        ]
+      }
+    },
+    "spaces": {
+      "count": 72,
+      "passed": 72,
+      "exact": 40,
+      "exactTotal": 40,
+      "caseless": 40,
+      "live": 72,
+      "engineTotal": 72,
+      "enginePass": 72,
+      "recordedSteps": 642,
+      "latinPreserved": 0,
+      "mixedTotal": 0,
+      "changed": {
+        "actual": [],
+        "live": [],
+        "candidates": [],
+        "steps": [
+          "S02",
+          "S55",
+          "S61",
+          "S67",
+          "S71"
+        ]
+      }
+    },
+    "boundary": {
+      "count": 32,
+      "passed": 32,
+      "exact": 32,
+      "exactTotal": 32,
+      "caseless": 32,
+      "live": 30,
+      "engineTotal": 32,
+      "enginePass": 32,
+      "recordedSteps": 309,
+      "latinPreserved": 0,
+      "mixedTotal": 0,
+      "changed": {
+        "actual": [],
+        "live": [
+          "B30",
+          "B31"
+        ],
+        "candidates": [
+          "B28",
+          "B30",
+          "B31"
+        ],
+        "steps": [
+          "B09",
+          "B32"
+        ]
+      }
+    },
+    "holdout": {
+      "count": 60,
+      "passed": 55,
+      "exact": 55,
+      "exactTotal": 60,
+      "caseless": 55,
+      "live": 55,
+      "engineTotal": 60,
+      "enginePass": 55,
+      "recordedSteps": 908,
+      "latinPreserved": 12,
+      "mixedTotal": 12,
+      "changed": {
+        "actual": [],
+        "live": [],
+        "candidates": [
+          "H01",
+          "H09",
+          "H10",
+          "H49"
+        ],
+        "steps": [
+          "H01",
+          "H02",
+          "H03",
+          "H06",
+          "H07",
+          "H08",
+          "H09",
+          "H10",
+          "H11",
+          "H12",
+          "H14",
+          "H15",
+          "H16",
+          "H18",
+          "H19",
+          "H21",
+          "H22",
+          "H24",
+          "H31",
+          "H37",
+          "H38",
+          "H39",
+          "H40",
+          "H42",
+          "H45",
+          "H49",
+          "H50",
+          "H52",
+          "H53",
+          "H56"
+        ]
+      }
+    }
+  },
   "preview": {
     "main": {
       "count": 151,
@@ -2080,6 +2472,10 @@
       ]
     }
   },
+  "appearance": {
+    "26": 8,
+    "35": 8
+  },
   "landscape": {
     "api": 26,
     "count": 28,
@@ -2099,8 +2495,8 @@
   },
   "apk": {
     "package": "jp.awai.ime",
-    "versionCode": 1,
-    "version": "0.1.0",
+    "versionCode": 2,
+    "version": "0.2.0",
     "minSdk": 26,
     "targetSdk": 36,
     "permissions": [
@@ -2110,8 +2506,8 @@
       "arm64-v8a",
       "x86_64"
     ],
-    "bytes": 86262040,
-    "sha256": "4264738a8ef0dbb6dadbef4e6b7ba6264b7ea27be0f776b1f620425bcd7f0561",
+    "bytes": 86278339,
+    "sha256": "7c6928525e92e971c4c35dbb7d98f2514ecf42a56b814323ef942838e01c58b3",
     "certificateSha256": "d1d84894ceb1fd11784a4c836c82e835f3964f0f0d3468f31b8e26f06b58d500",
     "signatures": [
       "v2",
@@ -2198,5 +2594,5 @@
   "recordedSteps": 4033,
   "waitingSteps": 776,
   "unitTests": 73,
-  "rebuildEntries": 57
+  "rebuildEntries": 56
 }

@@ -119,6 +119,8 @@ def build():
     previous_inputs=set()
     facts['repeat']={}
     facts['secondary']={}
+    facts['refresh']={}
+    facts['refreshFirst']={}
     facts['preview']={}
     facts['paired']={}
     for key,(title,path,name,n,digest) in SOURCES.items():
@@ -132,7 +134,8 @@ def build():
             require(len(keys)==n and not (keys & previous_inputs),'Repeated holdout input')
         previous_inputs.update(r['keys'] for r in refs)
         rows=checked(name,refs,detailed=True)
-        for tag,folder in [('repeat','repeat-26'),('secondary','replication-35')]:
+        for tag,folder in [('repeat','repeat-26'),('secondary','replication-35'),
+                           ('refresh','update-26'),('refreshFirst','update-26-first')]:
             source=VER/folder
             other=checked(FILES[key],refs,source,source,detailed=True)
             differences={k:[a['id'] for a,b in zip(rows,other) if a[k]!=b[k]]
@@ -191,9 +194,25 @@ def build():
                 repeat26=r['repeat'],api35=r['secondary'],passed=int(r['ok']), steps=len(r['steps']),
                 candidates=json.dumps(r['candidates'],ensure_ascii=False),
                 previewPassed=int(matches(r,'preview-26')) if r['route']=='engine' else '',
-                different=int(r['id'] in pairs['different']) if r['route']=='engine' else ''))
+                different=int(r['id'] in pairs['different']) if r['route']=='engine' else '',correction='',
+                v020Live26=r['trials']['refresh']['live'],v020Actual26=r['refresh'],
+                v020Passed26=int(matches(r,'refresh')),
+                v020FirstLive26=r['trials']['refreshFirst']['live'],v020FirstActual26=r['refreshFirst']))
         facts['sets'][key] = {'title':title,'sha256':digest,**score(rows),'groups':groups(rows)}
         data[key] = rows
+    # Separate Android view measurements from full editor input and linguistic scores.
+    facts['appearance']={}
+    for api in (26,35):
+        name='appearance-'+str(api)
+        require('OK (1 test)' in (EVIDENCE/(name+'.txt')).read_text(),name+' run failed')
+        panel=tsv(RESULTS/(name+'.tsv'))
+        expected={(str(w),str(h),tone) for w,h in [(320,568),(384,800),(740,360),(820,1150)] for tone in ('1','2')}
+        require(len(panel)==8 and {(r['widthDp'],r['heightDp'],r['tone']) for r in panel}==expected,name+' incomplete')
+        for row in panel:
+            small=row['heightDp']=='360'
+            require(row['keyHeightDp']==('38' if small else '56') and row['digitRow']==('false' if small else 'true')
+                    and row['tools']==row['password']==row['formatRefresh']=='PASS',name+' layout mismatch')
+        facts['appearance'][str(api)]=len(panel)
     # Independent touch tests of the actual, signed release. No personal editor is inspected.
     extra = {}
     for api in [26,35]:

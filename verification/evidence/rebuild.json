@@ -1,6 +1,6 @@
 {
-  "signedApkSha256": "4264738a8ef0dbb6dadbef4e6b7ba6264b7ea27be0f776b1f620425bcd7f0561",
-  "matchedEntries": 57,
+  "signedApkSha256": "7c6928525e92e971c4c35dbb7d98f2514ecf42a56b814323ef942838e01c58b3",
+  "matchedEntries": 56,
   "excluded": [
     "META-INF/AWAI.RSA",
     "META-INF/AWAI.SF",
@@ -9,11 +9,10 @@
   "unitTestsPassed": 73,
   "androidLint": "No issues found.",
   "entriesSha256": {
-    "AndroidManifest.xml": "711b9f81880ccbb33f9bf31445b87310253a3c7a1a7316f6116556d3305d1fb0",
+    "AndroidManifest.xml": "25940c854752126692395c2401806e661433faa7bae9ebf300216d1df4e157aa",
     "META-INF/com/android/build/gradle/app-metadata.properties": "001e962ded2a4883b57c7bb61282f0fa6d9820d48679eeb191742458f8e7b037",
-    "META-INF/version-control-info.textproto": "38d377afa76b6364e5bf551cf4ffec1a881a46102a0047f523fbf148e0df6928",
     "assets/APACHE.txt": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
-    "assets/AWAI.txt": "40a62ccd6eb06e73152f0b42ccc3c5da2379c5cf3661a0f8349bb8470c94d03f",
+    "assets/AWAI.txt": "8b23744bf6cb8173ff6fa76ab2312367bb0f822cf495ba0ce9c84ddefbf033a9",
     "assets/CORE-NOTICES.md": "c55bf0acfda59e9e6ebbafd6bab34ab4beffa78475f4f371ceadd3436fc461af",
     "assets/LICENSE": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986",
     "assets/LICENSE.txt": "cfc21f5e8bd655ae997eec916138b707b1d290b83272c02a95c9f821b8c87310",
@@ -22,7 +21,7 @@
     "assets/ThirdPartyNotices.txt": "837cceee3c6c32726edbc08ae9f07c45be7d50191e318b7e2f9a2ec103723c29",
     "assets/cases.tsv": "ca04995003fad6bdb2316f865d5d75642315639a4856b66c0b22b9041e368be5",
     "assets/mozc.data": "720d0cb42651fe35692578ea5f3c752940b8357fc24efc46230c904d2f5d5d70",
-    "classes.dex": "c60d60db745c2d074def982471b3e50396772e2bd213215e47efe11b156c9b68",
+    "classes.dex": "54f9703aa34a69e04e76659786d6da25f08a03c8f9aafd5dcd8ab4e3b2498e05",
     "core/java_features_proto-descriptor-set.proto.bin": "ab7ea7f069d69e9d17f8ef896856f4270a05493ed9e4c99ff568e98f61be4045",
     "google/protobuf/any.proto": "8e56f61e3078e9232d39ce1b1bab28613783af8191f93a910c3617933f87a179",
     "google/protobuf/api.proto": "6d47d6272eb687c806b6feb08ef3925243c64ea076cd9440b783e27a7aec5502",
@@ -61,11 +60,11 @@
     "protocol/user_dictionary_storage.proto": "58dd45c2a1e4eda8c37f6f597ed1b8399c2dbd8ee6c56c2c9bf5bfdc9c184bc1",
     "res/4j.xml": "2020c7ab5f9f2f685c62e515d1a2bb27f2eb975fac08fd073fad76342539f0ae",
     "res/E4.xml": "caf3fc92d32193291e159fff65a78674ff7bc8e1607854f3f49dda96b5c88a8f",
-    "res/KK.xml": "944e54fef3ed11804d573d50f650cf7e6a642f02142972b5d038e1e4cdd22137",
+    "res/KK.xml": "0c15fc2296f1397e83a08b3b868e2c3cd2ec040d620e42334d4f98556067e44f",
     "res/Qq.xml": "5efd85a42c65ceb93daa5632b33ef13c29b4b34e120407c4de111231de2c69d0",
-    "res/aY.xml": "7cced93601f2ca1419416aef104a24f670db39a847b8582100fe370e821a4e81",
-    "res/aq.xml": "f0df462a653a6ea5e64171bded689c4b2214910207a0b4a9cee4684e646bb8ba",
-    "resources.arsc": "fd7f696006fc66cd7adc1cb997e72369b7b7e25207df8e4ffa9f81a694ea4728"
+    "res/aY.xml": "ec6bb655f32002ed5dc2b0015a2f62f2751cab63bb07488cd23472a65175c9aa",
+    "res/aq.xml": "9dea7c217b74c00359f353ccb4b1948bf5d1522c86074455ac1da274ed5d8266",
+    "resources.arsc": "75891f0603fc65164766098e34537668e863d49407125539bb81b017cb4c5122"
   },
   "coreOutputSha256": {
     "awai-core.txt": "91990b4f07e1128f5cc246d3d54d5cfea8ec7047b31b60def6081d6d02e2fee1",

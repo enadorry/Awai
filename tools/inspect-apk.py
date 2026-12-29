@@ -54,6 +54,17 @@ def inspect(apk):
     libs={}
     with zipfile.ZipFile(apk) as z:
         verify(z.testzip() is None,'CRC error')
+        if int(package[2]) >= 2:
+            verify('META-INF/version-control-info.textproto' not in z.namelist(),
+                   'Release contains checkout-specific VCS metadata')
+        for name in z.namelist():
+            file=Path(name)
+            verify(not any(part.lower().startswith(('.env','.git','id_rsa','id_ed25519','id_ecdsa'))
+                           for part in file.parts), 'Unexpected local file in APK')
+            verify(file.name.lower() not in ('credentials.json','local.properties','google-services.json',
+                                            'secrets.properties','keystore.properties','signing.properties')
+                   and file.suffix.lower() not in ('.jks','.key','.pem','.keystore','.p12','.pfx','.pkcs12','.p8'),
+                   'Unexpected credential file in APK')
         verify(len(set(z.namelist()))==len(z.namelist()),'Duplicate ZIP entries')
         for path in ('LICENSE','MOZC_NOTICES.txt','THIRD-PARTY-NOTICES.md','CORE-NOTICES.md','AWAI.txt','ThirdPartyNotices.txt'):
             verify(len(z.read('assets/'+path))>256,'Missing license '+path)

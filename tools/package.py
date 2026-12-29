@@ -15,13 +15,16 @@ import zipfile
 
 ROOT = Path(__file__).resolve().parents[1]
 VER = ROOT/'verification'
-INCLUDE = ('.gitignore','LICENSE','README.md','gradle','gradlew','gradlew.bat','gradle.properties',
+INCLUDE = ('.gitattributes','.gitignore','LICENSE','README.md','gradle','gradlew','gradlew.bat','gradle.properties',
            'build.gradle.kts','settings.gradle.kts','nuget.config','app/src','app/build.gradle.kts',
            'app/proguard-rules.pro','mozc/src','mozc/MOZC_COMMIT','mozc/consumer-rules.pro','mozc/build.gradle.kts',
            'editor-test/src','editor-test/build.gradle.kts','engine/src','engine/dictionaries',
            'engine/native/mozc','engine/android/app/src','engine/android/tools','docs','tools','verification')
-EXCLUDE = {'.DS_Store','.gradle','.kotlin','.git','build','obj','bin','prebuilt','__pycache__','.idea','local.properties','.env'}
-FORBIDDEN = {'.key','.keystore','.jks','.pfx','.p12','.pem','.apk','.idsig','.aab','.store','.gpg'}
+EXCLUDE = {'.DS_Store','.gradle','.kotlin','.git','build','obj','bin','prebuilt','__pycache__','.idea','local.properties','.env','.envrc','.ssh','.aws','.secrets','.netrc','.npmrc','.git-credentials',
+           'signing','signing.properties','keystore.properties','secrets.properties','google-services.json','credentials.json'}
+FORBIDDEN = {'.key','.keystore','.jks','.pfx','.p12','.pem','.apk','.idsig','.aab','.store','.gpg',
+             '.ppk','.pkcs12','.p8','.env','.token','.log','.sqlite','.db','.kdbx','.apks',
+             '.der','.jwk','.keytab'}
 ALLOWED_BINARIES = {'gradle/wrapper/gradle-wrapper.jar', 'mozc/src/main/assets/mozc.data'}
 for target in ['arm64-v8a','x86_64']:
     ALLOWED_BINARIES.add('mozc/src/main/jniLibs/'+target+'/libmozc.so')
@@ -43,6 +46,10 @@ def sources():
         for src in ([path] if path.is_file() else path.rglob('*')):
             rel=src.relative_to(ROOT)
             if EXCLUDE.intersection(rel.parts) or rel.suffix=='.pyc': continue
+            ensure(not any(p.lower() in EXCLUDE or p.lower().startswith(('.env.','id_rsa','id_ecdsa','id_ed25519',
+                    'service-account','service_account','client_secret','secret.json','secrets.','.secrets','credentials'))
+                    for p in rel.parts),
+                   'Local credentials must stay out of the archive: '+str(rel))
             ensure(not src.is_symlink(), 'Unexpected symlink '+str(rel))
             if not src.is_file(): continue
             ensure(rel.suffix.lower() not in FORBIDDEN, 'Unexpected private or build file '+str(rel))
@@ -67,7 +74,7 @@ def data_file(name):
 def archive(dest,base,paths,readme=None):
     with zipfile.ZipFile(dest,'w',compression=zipfile.ZIP_DEFLATED,compresslevel=6) as z:
         def add(name,data,mode):
-            info=zipfile.ZipInfo(base+'/'+name,(2026,12,28,0,0,0))
+            info=zipfile.ZipInfo(base+'/'+name,(2026,12,29,0,0,0))
             info.create_system=3
             info.external_attr=(stat.S_IFREG | mode) << 16
             z.writestr(info,data,compress_type=zipfile.ZIP_DEFLATED,compresslevel=6)
@@ -84,7 +91,7 @@ def guide(dest,meta):
     template=(ROOT/'tools/guide/index.html').read_text(encoding='utf-8')
     brand=(ROOT/'tools/report/index.html').read_text(encoding='utf-8')
     values={'mark':re.search(r'<svg .*?</svg>',brand,flags=re.S)[0]}
-    for k in ('setup','choose','keyboard','choices','check','different'):
+    for k in ('setup','choose','keyboard','dark','tools','options','choices','check','different'):
         raw=(ROOT/'docs/images'/(k+'.png')).read_bytes()
         ensure(raw.startswith(b'\x89PNG\r\n\x1a\n'),k)
         values[k]='data:image/png;base64,'+base64.b64encode(raw).decode('ascii')
@@ -117,7 +124,8 @@ def main():
         shutil.copyfile(args.apk,new(prefix+'.apk'))
         shutil.copyfile(VER/'report.html',new('Awai-report.html'))
         shutil.copyfile(VER/'comparison.tsv',new('Awai-results.tsv'))
-        shutil.copyfile(ROOT/'docs/images/keyboard.png',new('Awai-keyboard.png'))
+        for src,name in [('keyboard','keyboard'),('ready','home'),('dark','dark')]:
+            shutil.copyfile(ROOT/'docs/images'/(src+'.png'),new('Awai-'+name+'.png'))
     guide(new('Awai-guide.html'),meta)
     source=sources()
     archive(new(prefix+'-source.zip'),'Awai',source)

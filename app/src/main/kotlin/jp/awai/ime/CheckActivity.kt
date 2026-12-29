@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 package jp.awai.ime
 
+import android.graphics.Color
 import android.os.Bundle
 import android.view.*
 import android.widget.*
@@ -17,28 +18,35 @@ internal class CheckActivity : Screen() {
     private lateinit var runButton: TextView
     private lateinit var score: TextView
     private lateinit var detail: TextView
-    private lateinit var progress: ProgressBar
+    private lateinit var progress: DotMeter
     private lateinit var results: LinearLayout
     private lateinit var filter: CheckBox
     private lateinit var examples: List<Example>
     private var running = false
     private var matches = 0
 
+    override fun palette() = Palette.of(this,intent.getIntExtra("tone",0))
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         title("変換チェック")
         examples = Example.load(this)
         body.add(card {
-            add(label("例文と同じ表記になった件数",14,p.sub,true))
-            score = label("未実行",28,p.text,true)
-            add(score,top=9)
-            progress = ProgressBar(this@CheckActivity,null,android.R.attr.progressBarStyleHorizontal).apply {
-                max = examples.size
-                progressTintList = android.content.res.ColorStateList.valueOf(p.primary)
+            background = shape(p.hero,24,if (p.dark) p.line else 0)
+            val dim = 0xffcacacf.toInt()
+            add(row().apply {
+                add(View(context).apply { background = shape(p.signal,5) },8,8,right=7)
+                add(label("例文と表記が一致した件数",14,Color.WHITE,true),0,WRAP,1f)
+            })
+            score = label("未実行",30,Color.WHITE,true).apply {
+                isSingleLine = true
+                setAutoSizeTextTypeUniformWithConfiguration(16,32,1,android.util.TypedValue.COMPLEX_UNIT_SP)
             }
-            add(progress,FILL,14,top=10)
-            detail = label("変換142件と直接入力の判定9件",13,p.sub)
-            add(detail,top=6)
+            add(score,FILL,46,top=9)
+            progress = DotMeter(this@CheckActivity,p).apply { set(0,examples.size) }
+            add(progress,FILL,14,top=8)
+            detail = label("変換142件と直接入力の判定9件",13,dim)
+            add(detail,top=7)
             runButton = cta("${examples.size}件をチェック") {
                 if (running) {
                     stop.set(true)
@@ -53,16 +61,18 @@ internal class CheckActivity : Screen() {
         filter = CheckBox(this).apply {
             text = "異なる結果だけ表示"
             setTextColor(p.text)
-            textSize = 14f
+            minHeight = dp(48)
+            textSize = 15f
             setOnCheckedChangeListener { _,_ -> summary() }
             visibility = View.GONE
         }
         body.add(filter,top=14)
         results = column()
         body.add(results,top=5)
+        results.add(label("チェックする例文",15,p.text,true),top=14,left=4)
         examples.take(3).forEach { e ->
             results.add(card {
-                add(label(e.keys,14,p.sub))
+                add(mono(e.keys,13,p.sub))
                 add(label(e.expected,17,p.text,true),top=5)
             },top=8)
         }
@@ -75,7 +85,7 @@ internal class CheckActivity : Screen() {
         matches = 0
         running = true
         stop.set(false)
-        progress.progress = 0
+        progress.set(0,examples.size)
         score.text = "0 件"
         detail.text = "辞書を準備しています…"
         runButton.text = "停止"
@@ -112,7 +122,7 @@ internal class CheckActivity : Screen() {
         rows.add(record)
         if (record.matches) matches++
         score.text = getString(R.string.n_matches, matches, rows.size)
-        progress.progress = rows.size
+        progress.set(rows.size,examples.size)
         detail.text = getString(R.string.check_progress, rows.size, examples.size, record.example.group)
         results.removeAllViews()
         show(results,record)
@@ -120,8 +130,9 @@ internal class CheckActivity : Screen() {
 
     private fun show(parent: LinearLayout, row: Outcome) {
         parent.add(card {
-            add(label(row.example.id+"   "+row.example.keys,13,p.sub))
-            add(label(row.actual.ifEmpty { "（空）" },17,if (row.matches) p.primary else p.text,true),top=6)
+            background = shape(p.subtle,16)
+            add(mono(row.example.id+"   "+row.example.keys,13,p.sub))
+            add(label(row.actual.ifEmpty { "（空）" },17,p.text,true),top=6)
             if (!row.matches) add(label("想定　"+row.example.expected,14,p.danger),top=5)
             if (row.example.route.direct) add(label("直接入力の判定",12,p.sub),top=4)
         },bottom=7)
@@ -129,17 +140,17 @@ internal class CheckActivity : Screen() {
 
     private fun summary() {
         results.removeAllViews()
+        if (filter.isChecked && rows.isNotEmpty() && matches==rows.size) {
+            results.add(label("異なる結果はありません。",14,p.sub),top=8,left=4)
+        }
         for ((name, items) in rows.groupBy { it.example.group }) {
             val shown = items.filter { !filter.isChecked || !it.matches }
             if (shown.isEmpty()) continue
-            val panel = column().apply { visibility = View.GONE }
             val count = items.count { it.matches }
-            val heading = entry(Symbol.LAB,name,"一致  $count / ${items.size} 件") {
-                if (panel.childCount == 0) shown.forEach { show(panel,it) }
-                panel.visibility = if (panel.visibility == View.VISIBLE) View.GONE else View.VISIBLE
-            }
-            results.add(heading,bottom=7)
-            results.add(panel)
+            results.add(disclosure(name,"一致  $count / ${items.size} 件") {
+                setPadding(dp(9),0,dp(9),dp(3))
+                shown.forEach { show(this,it) }
+            },bottom=8)
         }
     }
 

@@ -24,28 +24,29 @@ internal fun Context.prefs() = getSharedPreferences("keyboard", Context.MODE_PRI
 
 internal class Palette(val dark: Boolean) {
     private fun color(light: String, night: String) = Color.parseColor(if (dark) night else light)
-    val base = color("#F6F6F1", "#101B1A")
-    val paper = color("#FFFFFF", "#1D2A28")
-    val text = color("#132E2B", "#EFF6F2")
-    val sub = color("#526964", "#ADBFBB")
-    val line = color("#DFE6E1", "#334440")
-    val primary = color("#126957", "#89DDC4")
-    val onPrimary = color("#FFFFFF", "#103D32")
-    val mint = color("#DBF0E7", "#25483F")
-    val coral = color("#FFAA78", "#FFB183")
-    val danger = color("#AB3C2B", "#FFB096")
-    val keyboard = color("#E5EBE8", "#14201F")
-    val key = color("#FFFFFF", "#31413E")
-    val pressed = color("#B4E4D4", "#4D746A")
-    val utility = color("#CEDBD6", "#243531")
-    val keyShadow = color("#B3C1BC", "#0C1514")
-    val subtle = color("#F0F4F1", "#273633")
-    val ripple = if (dark) 0x26FFFFFF else 0x19106050
+    val base = color("#F0F0EE", "#080809")
+    val paper = color("#FFFFFF", "#1B1B1D")
+    val text = color("#121213", "#F6F6F6")
+    val sub = color("#606065", "#B5B5BB")
+    val line = color("#E2E2E0", "#373739")
+    val primary = text
+    val onPrimary = color("#FFFFFF", "#111113")
+    val accent = Color.rgb(210, 35, 31)
+    val signal = Color.rgb(255, 57, 48)
+    val danger = color("#C31C17", "#FF7A72")
+    val keyboard = color("#E9E9E7", "#161618")
+    val key = color("#FFFFFF", "#323235")
+    val pressed = color("#BFBFC1", "#58585D")
+    val utility = color("#D0D0D0", "#444448")
+    val subtle = color("#F2F2F1", "#2A2A2C")
+    val ripple = if (dark) 0x28FFFFFF else 0x18000000
+    val onAccent = Color.WHITE
+    val hero = Color.rgb(20, 20, 22)
 
     companion object {
-        fun of(context: Context, keyboard: Boolean = false): Palette {
+        fun of(context: Context, tone: Int = context.prefs().getInt("tone", 0)): Palette {
             val night = context.resources.configuration.uiMode and Configuration.UI_MODE_NIGHT_MASK == Configuration.UI_MODE_NIGHT_YES
-            return Palette(when (if (keyboard) context.prefs().getInt("tone", 0) else 0) {
+            return Palette(when (tone) {
                 1 -> false
                 2 -> true
                 else -> night
@@ -60,7 +61,7 @@ internal fun Context.shape(tint: Int, radius: Int, outline: Int = 0) = GradientD
     if (outline != 0) setStroke(dp(1), outline)
 }
 
-internal fun Context.touch(fill: Int, radius: Int, ripple: Int = 0x241B826E, stroke: Int = 0) =
+internal fun Context.touch(fill: Int, radius: Int, ripple: Int = 0x24898989, stroke: Int = 0) =
     RippleDrawable(ColorStateList.valueOf(ripple), shape(fill, radius, stroke), shape(Color.WHITE, radius))
 
 internal fun Context.label(value: CharSequence, size: Int, tint: Int, strong: Boolean = false): TextView =
@@ -104,7 +105,8 @@ internal fun View.tappable(listener: () -> Unit) {
 
 internal enum class Symbol {
     BACK, NEXT, LEFT, RIGHT, CLOSE, CHECK, ADD, SETTINGS, GLOBE, KEYBOARD, DOWN, UP, RETURN,
-    SHIFT, CAPS, ERASE, EMOJI, LAB, BOOK, INFO, LOCK, SELECT, TRASH, RETRY, LINES, STOP, PLAY
+    SHIFT, CAPS, ERASE, EMOJI, LAB, BOOK, INFO, LOCK, SELECT, TRASH, RETRY, LINES, STOP, PLAY,
+    GRID, MOON, SUN, EXPAND, AUTO, VIBRATION, KEYS, NUMBER, CLEAR, EDIT
 }
 
 /** Small stroke icons in a shared 24-unit coordinate space. */
@@ -112,7 +114,7 @@ internal class Glyph(private val symbol: Symbol, tint: Int, private val size: In
     private val stroke = Paint(Paint.ANTI_ALIAS_FLAG).apply {
         color = tint
         style = Paint.Style.STROKE
-        strokeWidth = 1.8f
+        strokeWidth = 1.75f
         strokeJoin = Paint.Join.ROUND
         strokeCap = Paint.Cap.ROUND
     }
@@ -178,6 +180,29 @@ internal class Glyph(private val symbol: Symbol, tint: Int, private val size: In
             Symbol.RETRY -> { canvas.drawArc(4f,4f,20f,20f,218f,290f,false,stroke); line(4,3,4,9,10,9) }
             Symbol.LINES -> { line(4,6,20,6); line(4,12,20,12); line(4,18,15,18) }
             Symbol.STOP -> rect(5,5,19,19)
+            Symbol.GRID -> {
+                rect(3,3,10,10,2f); rect(14,3,21,10,2f)
+                rect(3,14,10,21,2f); rect(14,14,21,21,2f)
+            }
+            Symbol.MOON -> {
+                path.reset()
+                path.moveTo(20.8f,15.1f)
+                path.cubicTo(13.4f,17.6f,6.8f,10.6f,9.2f,3.1f)
+                path.cubicTo(.3f,5.9f,1.1f,18.5f,9.8f,20.7f)
+                path.cubicTo(14.3f,21.9f,19.1f,19.6f,20.8f,15.1f)
+                canvas.drawPath(path,stroke)
+            }
+            Symbol.SUN -> {
+                circle(12,12,4f)
+                repeat(8) { line(12,2,12,4); canvas.rotate(45f,12f,12f) }
+            }
+            Symbol.EXPAND -> { line(6,18,18,6); line(7,6,18,6,18,17) }
+            Symbol.AUTO -> { circle(12,12,9f); canvas.drawArc(3f,3f,21f,21f,-90f,180f,true,stroke) }
+            Symbol.VIBRATION -> { rect(7,4,17,20); line(4,8,4,16); line(1,10,1,14); line(20,8,20,16); line(23,10,23,14) }
+            Symbol.KEYS -> { rect(3,3,21,21,5f); line(8,15,16,15) }
+            Symbol.NUMBER -> { line(10,3,7,21); line(17,3,14,21); line(4,9,21,9); line(3,15,20,15) }
+            Symbol.CLEAR -> { circle(12,12,9f); line(9,9,15,15); line(9,15,15,9) }
+            Symbol.EDIT -> { line(4,20,5,15,16,4,20,8,9,19,4,20); line(14,6,18,10) }
             Symbol.PLAY -> line(6,3,20,12,6,21,6,3)
         }
         canvas.restore()

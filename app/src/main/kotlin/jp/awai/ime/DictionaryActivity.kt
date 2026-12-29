@@ -22,11 +22,21 @@ internal class DictionaryActivity : Screen() {
     private var target: UserWord? = null
     private var busy = false
 
+    // Drafts can survive rotation and a theme change, but never enter saved instance state.
+    private data class Draft(val reading: String, val word: String, val target: UserWord?)
+    override fun onRetainNonConfigurationInstance(): Any? =
+        if (busy && !save.isEnabled && target != null) null
+        else Draft(reading.text.toString(),word.text.toString(),target)
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         title("ユーザー辞書")
         body.add(card {
-            add(label("読み",14,p.sub,true))
+            add(row().apply {
+                add(MatrixTile(context,true,p),44,28)
+                add(label("単語の登録・編集",17,p.text,true),0,WRAP,1f,left=12)
+            },bottom=18)
+            add(label("読み",14,p.text,true))
             reading = editor("例　あわい / awai").apply {
                 // Accept raw romaji for conversion by TypedReading. Other IMEs may paste hiragana.
                 inputType = InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_FLAG_NO_SUGGESTIONS
@@ -35,7 +45,7 @@ internal class DictionaryActivity : Screen() {
                 contentDescription = "読み。ひらがな、またはローマ字"
             }
             add(reading,top=8)
-            add(label("変換したい言葉",14,p.sub,true),top=15)
+            add(label("変換したい言葉",14,p.text,true),top=15)
             word = editor("例　あわいキーボード")
             word.contentDescription = "変換したい言葉"
             add(word,top=8)
@@ -47,7 +57,16 @@ internal class DictionaryActivity : Screen() {
             cancel.visibility = View.GONE
             add(cancel,top=8)
         })
-        note("読みはひらがなかローマ字で入力できます。登録した言葉はこの端末だけに保存され、タップすると編集できます。")
+        (lastNonConfigurationInstance as? Draft)?.let { draft ->
+            reading.setText(draft.reading)
+            word.setText(draft.word)
+            target = draft.target
+            if (target != null) {
+                save.text = "変更を保存"
+                cancel.visibility = View.VISIBLE
+            }
+        }
+        note("読みはひらがなかローマ字で入力します。単語はこの端末だけに保存されます。登録した言葉をタップして編集できます。")
         section("登録した言葉")
         list = column()
         list.add(label("辞書を読み込んでいます…",14,p.sub))
@@ -119,14 +138,14 @@ internal class DictionaryActivity : Screen() {
             list.add(label("登録した言葉はまだありません。",14,p.sub).apply {
                 pad(14,22)
                 gravity = Gravity.CENTER
-                background = shape(p.paper,15)
+                background = shape(p.paper,21)
             })
         }
         for (item in words) list.add(row().apply {
-            background = shape(p.paper,15)
+            background = shape(p.paper,21)
             add(column().apply {
                 pad(16,14)
-                background = touch(p.paper,15,p.ripple)
+                background = touch(p.paper,21,p.ripple)
                 add(label(item.word,17,p.text,true))
                 add(label(item.reading,14,p.sub),top=3)
                 tappable {

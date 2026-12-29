@@ -5,10 +5,13 @@ package jp.awai.ime
 import android.content.Context
 import android.content.Intent
 import android.inputmethodservice.InputMethodService
+import android.os.Build
 import android.os.Handler
 import android.os.Looper
 import android.view.KeyEvent
 import android.view.View
+import android.view.WindowInsetsController
+import android.view.WindowManager
 import android.view.inputmethod.EditorInfo
 import android.view.inputmethod.InputMethodManager
 import android.view.inputmethod.InputConnection
@@ -143,7 +146,36 @@ class AwaiService : InputMethodService() {
     override fun onStartInputView(info: EditorInfo, restarting: Boolean) {
         super.onStartInputView(info, restarting)
         board?.reset(route, options)
+        matchNavigationBar()
         render()
+    }
+
+    override fun onWindowShown() {
+        super.onWindowShown()
+        // The first onStartInputView can precede attachment of the IME's decor.
+        window?.window?.decorView?.post { if (!destroyed) matchNavigationBar() }
+    }
+
+    // The IME has its own window. Follow the keyboard's tone even when the editor
+    // uses the opposite theme, and leave the system buttons under Android's control.
+    @Suppress("DEPRECATION")
+    private fun matchNavigationBar() {
+        val w = window?.window ?: return
+        val p = board?.navigationPalette() ?: Palette.of(this)
+        w.addFlags(WindowManager.LayoutParams.FLAG_DRAWS_SYSTEM_BAR_BACKGROUNDS)
+        if (Build.VERSION.SDK_INT >= 29) w.isNavigationBarContrastEnforced = false
+        if (Build.VERSION.SDK_INT < 35) {
+            w.navigationBarColor = if (Build.VERSION.SDK_INT < 27) android.graphics.Color.BLACK else p.keyboard
+        }
+        if (Build.VERSION.SDK_INT >= 27) {
+            val light = View.SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR
+            val flags = w.decorView.systemUiVisibility
+            w.decorView.systemUiVisibility = if (p.dark) flags and light.inv() else flags or light
+        }
+        if (Build.VERSION.SDK_INT >= 30 && w.decorView.isAttachedToWindow) {
+            val light = WindowInsetsController.APPEARANCE_LIGHT_NAVIGATION_BARS
+            w.insetsController?.setSystemBarsAppearance(if (p.dark) 0 else light, light)
+        }
     }
 
     override fun onFinishInputView(finishingInput: Boolean) {
@@ -404,9 +436,10 @@ class AwaiService : InputMethodService() {
                 }
             }
             KeyAction.Switch -> (getSystemService(Context.INPUT_METHOD_SERVICE) as InputMethodManager).showInputMethodPicker()
-            KeyAction.Options -> {
+            KeyAction.Dictionary, KeyAction.Options -> {
                 commit()
-                startActivity(Intent(this, OptionsActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
+                val screen = if (a==KeyAction.Dictionary) DictionaryActivity::class.java else OptionsActivity::class.java
+                startActivity(Intent(this, screen).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
             }
         }
         render()
@@ -469,5 +502,6 @@ internal sealed interface KeyAction {
     data object Convert : KeyAction
     data object Raw : KeyAction
     data object Switch : KeyAction
+    data object Dictionary : KeyAction
     data object Options : KeyAction
 }
