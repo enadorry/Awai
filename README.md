@@ -2,7 +2,7 @@
 
 英語と日本語を同じQWERTY配列で打てる、Android用の入力方法（IME）です。ローマ字を入力すると、英単語と日本語の区切りを推定し、日本語の部分をかなや漢字に変換します。Meltypeの公開ソースとMozcを使った非公式の派生版です。
 
-[Android版 0.2.0 をダウンロード](https://github.com/enadorry/Awai/releases/download/v0.2.0/Awai-0.2.0.apk)　·　[使い方ガイド（HTML）](https://github.com/enadorry/Awai/releases/download/v0.2.0/Awai-guide.html)　·　[リリースとハッシュ](https://github.com/enadorry/Awai/releases/tag/v0.2.0)　·　[変換の仕組みと測定結果](docs/SPEC.md)
+[**Android版 0.2.0 をダウンロード**](https://github.com/enadorry/Awai/raw/refs/heads/downloads/v0.2.0/Awai-0.2.0.apk)　·　[使い方ガイドと検証レポート（ZIP）](https://github.com/enadorry/Awai/raw/refs/heads/downloads/v0.2.0/Awai-offline.zip)　·　[SHA-256一覧](https://github.com/enadorry/Awai/blob/downloads/v0.2.0/SHA256SUMS.txt)　·　[リリースノート](https://github.com/enadorry/Awai/releases/tag/v0.2.0)
 
 <p>
   <img src="docs/images/ready.png" alt="試し書きと例文を表示したあわいのホーム" width="30%">
@@ -86,7 +86,8 @@ Android 8.0と15のエミュレーターで試しました。基本151件のう�
 
 アプリ内の **変換チェック** で基本151件を再実行できます。結果の見出しを押すと例文の内訳を確認できます。「異なる結果だけ表示」で違いを絞り込めます。画面を閉じると結果は消えます。
 
-- [検証レポート（HTML）](https://github.com/enadorry/Awai/releases/download/v0.2.0/Awai-report.html) をダウンロードし、ブラウザーで開いてください。ソース内の [同じレポート](verification/report.html) もオフラインで開けます。入力ごとの候補・確定結果・不一致を検索できます。JavaScriptを使えない場合は [比較表](verification/comparison.tsv) を参照してください。
+- [使い方と検証レポートのZIP](https://github.com/enadorry/Awai/raw/refs/heads/downloads/v0.2.0/Awai-offline.zip) を展開して、ブラウザーで `Awai-guide.html` または `Awai-report.html` を開いてください。入力ごとの候補・確定結果・不一致をオフラインで検索できます。JavaScriptを使えない場合は [比較表](verification/comparison.tsv) を参照してください。
+- [測定記録と再集計用コード（ZIP）](https://github.com/enadorry/Awai/raw/refs/heads/downloads/v0.2.0/Awai-verification.zip)、[ビルド用の対応ソース（ZIP）](https://github.com/enadorry/Awai/raw/refs/heads/downloads/v0.2.0/Awai-0.2.0-source.zip) は [配布ファイル一覧](https://github.com/enadorry/Awai/tree/downloads/v0.2.0) からも取得できます。
 - [調査した仕様と設計](docs/SPEC.md) に各判断の根拠、出典、制限をまとめました。
 - [ビルドと再検証](docs/BUILD.md) に、Android Studio、コマンドライン、自動試験、データの読み方を記載しました。
 - [変更点とライセンス](docs/CHANGES.md) に、上流の版と利用したコードを記しています。

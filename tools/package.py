@@ -71,7 +71,7 @@ def data_file(name):
                                 'editor-test/src/','tools/reference/'))
             or name.endswith(('/Replay.kt','/TypingKeys.cs','/JapaneseProductNames.cs')))
 
-def archive(dest,base,paths,readme=None):
+def archive(dest,base,paths,readme=None,*,source_dir=ROOT):
     with zipfile.ZipFile(dest,'w',compression=zipfile.ZIP_DEFLATED,compresslevel=6) as z:
         def add(name,data,mode):
             info=zipfile.ZipInfo(base+'/'+name,(2026,12,29,0,0,0))
@@ -81,7 +81,7 @@ def archive(dest,base,paths,readme=None):
         if readme: add('README.md',readme.encode(),0o644)
         for rel in paths:
             mode=0o755 if rel=='gradlew' or rel.endswith(('.sh','.py')) else 0o644
-            add(rel,(ROOT/rel).read_bytes(),mode)
+            add(rel,(source_dir/rel).read_bytes(),mode)
     with zipfile.ZipFile(dest) as z:
         ensure(z.testzip() is None,'Bad archive')
         ensure(len(set(z.namelist()))==len(z.namelist()),'Duplicate entries')
@@ -130,6 +130,10 @@ def main():
     source=sources()
     archive(new(prefix+'-source.zip'),'Awai',source)
     if not args.source_only:
+        # A raw HTML file on GitHub is served as plain text. Keep the interactive
+        # guide and report together so they can be opened locally after extraction.
+        archive(new('Awai-offline.zip'),'Awai',
+                ['Awai-guide.html','Awai-report.html','Awai-results.tsv'],source_dir=out)
         data_readme=(
             '# あわいの検証データ\n\n'
             '最初に [検証レポート](verification/report.html) をブラウザーで開いてください。'
